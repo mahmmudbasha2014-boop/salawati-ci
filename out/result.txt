@@ -1,1 +1,4 @@
-no result
+  Permission [android.permission.POST_NOTIFICATIONS] (f12f7d):
+    perm=PermissionInfo{ad77e72 android.permission.POST_NOTIFICATIONS}
+  Permission [android.permission.REVOKE_POST_NOTIFICATIONS_WITHOUT_KILL] (625b2a7):
+cat: /data/data//shared_prefs/muezzin.xml: No such file or directory
