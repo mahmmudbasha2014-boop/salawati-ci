@@ -14,7 +14,8 @@ jobs:
       - name: apk
         run: |
           curl -sL "https://drive.usercontent.google.com/download?id=1DxJNMfEeegD26rBoFXdxlxHaNsIqvelJ&export=download&confirm=t" -o app.apk
-          ls -l app.apk && sha256sum app.apk
+          ls -l app.apk
+          sha256sum app.apk
       - name: emu
         uses: reactivecircus/android-emulator-runner@v2
         with:
@@ -23,53 +24,47 @@ jobs:
           target: google_apis
           emulator-options: -no-window -gpu swiftshader_indirect -noaudio -no-boot-anim -camera-back none
           script: |
-            set +e
-            P=app.mahmoud.muezzin
-            : > result.txt
-            say() { echo "$1" | tee -a result.txt; }
+            echo "== START" > result.txt
             adb wait-for-device
-            adb root >/dev/null 2>&1
-            sleep 5
+            adb root >/dev/null 2>&1 || true
+            sleep 6
             adb wait-for-device
             adb shell setprop persist.sys.timezone Africa/Cairo
-            adb install -r app.apk
-            adb shell am start -n $P/.MainActivity
+            adb install -r app.apk >> result.txt 2>&1
+            adb shell am start -n app.mahmoud.muezzin/.MainActivity >> result.txt 2>&1
             sleep 15
-            say "== NOTIF_PERM"; adb shell dumpsys package $P 2>&1 | grep -i "POST_NOTIFICATIONS" | head -3 | tee -a result.txt
-            say "== ALARMS_AFTER_START"; adb shell dumpsys alarm 2>&1 | grep -i muezzin | head -12 | tee -a result.txt
-            say "== PREFS1"; adb shell cat /data/data/$P/shared_prefs/muezzin.xml 2>&1 | head -40 | tee -a result.txt
-            adb shell pm grant $P android.permission.POST_NOTIFICATIONS
+            echo "== NOTIF_AFTER_START" >> result.txt
+            adb shell dumpsys notification --noredact 2>&1 | grep -i muezzin | head -8 >> result.txt
+            echo "== ALARMS_AFTER_START" >> result.txt
+            adb shell dumpsys alarm 2>&1 | grep -i muezzin | head -12 >> result.txt
+            echo "== PREFS1" >> result.txt
+            adb shell cat /data/data/app.mahmoud.muezzin/shared_prefs/muezzin.xml >> result.txt 2>&1
+            adb shell pm grant app.mahmoud.muezzin android.permission.POST_NOTIFICATIONS >> result.txt 2>&1
             adb shell settings put global low_power 1
-            say "== LOW_POWER"; adb shell settings get global low_power 2>&1 | tee -a result.txt
-            tap_text() {
-              adb shell uiautomator dump /sdcard/u.xml >/dev/null 2>&1
-              adb shell cat /sdcard/u.xml > /tmp/u.xml 2>/dev/null
-              C=$(tr '>' '\n' < /tmp/u.xml | grep -F "$1" | grep -o 'bounds="[^"]*"' | head -1 | sed 's/[^0-9]/ /g' | awk '{print int(($1+$3)/2)" "int(($2+$4)/2)}')
-              if [ -n "$C" ]; then adb shell input tap $C; echo "TAPPED $1 at $C" | tee -a result.txt; else echo "NOTFOUND $1" | tee -a result.txt; fi
-            }
-            tap_text "المزيد"; sleep 2
-            tap_text "الإعدادات والأذان"; sleep 3
-            adb shell input swipe 540 1700 540 500 300; sleep 1
-            adb shell input swipe 540 1700 540 500 300; sleep 1
-            adb shell input swipe 540 1700 540 500 300; sleep 1
-            adb shell uiautomator dump /sdcard/u2.xml >/dev/null 2>&1
-            adb shell cat /sdcard/u2.xml > /tmp/u2.xml 2>/dev/null
-            say "== STATUS_LINES"; tr '>' '\n' < /tmp/u2.xml 2>&1 | grep -o 'text="[^"]*"' | grep -E "منبه|شعارات|بطارية|القادم|دقيقة" | head -12 | tee -a result.txt
+            echo "== LOW_POWER" >> result.txt
+            adb shell settings get global low_power >> result.txt 2>&1
             adb shell input keyevent KEYCODE_HOME
             sleep 2
             adb shell input keyevent KEYCODE_SLEEP
-            sleep 1
-            say "== ALARMS_AFTER_TEST_SET"; adb shell dumpsys alarm 2>&1 | grep -i muezzin | head -12 | tee -a result.txt
-            sleep 90
-            say "== NOTIF"; adb shell dumpsys notification --noredact 2>&1 | grep -i muezzin | head -12 | tee -a result.txt
-            say "== PREFS2"; adb shell cat /data/data/$P/shared_prefs/muezzin.xml 2>&1 | tr '>' '\n' | grep -E "lastFiredWall|lastSetWall|log" | head -6 | tee -a result.txt
-            say "== AUDIO"; adb shell dumpsys audio 2>&1 | grep -i muezzin | head -6 | tee -a result.txt
-            say "== LOGCAT"; adb logcat -d 2>&1 | grep -iE "muezzin|Adhan|MediaPlayer|FATAL" | tail -25 | tee -a result.txt
+            sleep 2
+            echo "== FIRE_RECEIVER" >> result.txt
+            adb shell am broadcast -n app.mahmoud.muezzin/.AdhanReceiver --es type adhan --ei prayer 1 --el time 0 >> result.txt 2>&1
+            sleep 30
+            echo "== NOTIF_AFTER_FIRE" >> result.txt
+            adb shell dumpsys notification --noredact 2>&1 | grep -i muezzin | head -12 >> result.txt
+            echo "== AUDIO" >> result.txt
+            adb shell dumpsys audio 2>&1 | grep -i muezzin | head -8 >> result.txt
+            echo "== PREFS2" >> result.txt
+            adb shell cat /data/data/app.mahmoud.muezzin/shared_prefs/muezzin.xml >> result.txt 2>&1
+            echo "== LOGCAT" >> result.txt
+            adb logcat -d 2>&1 | grep -iE "muezzin|Adhan|MediaPlayer|FATAL" | tail -30 >> result.txt
             adb shell input keyevent KEYCODE_WAKEUP
             adb shell cmd statusbar expand-notifications
-            sleep 3
+            sleep 4
             adb exec-out screencap -p > s_notif.png
-            say "== ALARMS_END"; adb shell dumpsys alarm 2>&1 | grep -i muezzin | head -8 | tee -a result.txt
+            echo "== ALARMS_END" >> result.txt
+            adb shell dumpsys alarm 2>&1 | grep -i muezzin | head -8 >> result.txt
+            echo "== DONE" >> result.txt
       - name: publish
         if: always()
         run: |
