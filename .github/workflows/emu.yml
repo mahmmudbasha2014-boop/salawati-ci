@@ -23,87 +23,61 @@ jobs:
           target: google_apis
           emulator-options: -no-window -gpu swiftshader_indirect -noaudio -no-boot-anim -camera-back none
           script: |
+            set +e
+            P=app.mahmoud.muezzin
+            : > result.txt
+            say() { echo "$1" | tee -a result.txt; }
             adb wait-for-device
-            cat > t.py <<'PY'
-            import subprocess, time, re, xml.etree.ElementTree as ET
-            P='app.mahmoud.muezzin'
-            def adb(*a):
-                return subprocess.run(['adb']+list(a), capture_output=True, text=True).stdout
-            def dump():
-                adb('shell','uiautomator','dump','/sdcard/u.xml')
-                x=adb('shell','cat','/sdcard/u.xml')
-                x=x[x.find('<?xml'):] if '<?xml' in x else x
-                try:
-                    return list(ET.fromstring(x).iter('node'))
-                except Exception:
-                    return []
-            def tap(t):
-                for n in dump():
-                    if t in (n.get('text') or ''):
-                        b=[int(v) for v in re.findall(r'\d+', n.get('bounds'))]
-                        adb('shell','input','tap',str((b[0]+b[2])//2),str((b[1]+b[3])//2))
-                        return True
-                return False
-            def shot(n):
-                open('s_%s.png'%n,'wb').write(subprocess.run(['adb','exec-out','screencap','-p'],capture_output=True).stdout)
-            L=[]
-            def say(s):
-                print(s); L.append(str(s))
-            time.sleep(5)
-            say('INSTALL ' + adb('install','-r','app.apk').strip()[-80:])
-            adb('shell','setprop','persist.sys.timezone','Africa/Cairo')
-            adb('shell','am','start','-n',P+'/.MainActivity')
-            time.sleep(10)
-            shot('01_home')
-            try:
-                say('NOTIF_PERM ' + adb('shell','dumpsys','package',P).split('POST_NOTIFICATIONS:')[1].split('\n')[0].strip())
-            except Exception as e:
-                say('NOTIF_PERM unknown ' + str(e))
-            tap('المزيد'); time.sleep(2)
-            tap('الإعدادات والأذان'); time.sleep(3)
-            shot('02_settings')
-            try:
-                txt=[(n.get('text') or '') for n in dump()]
-                say('STATUS ' + ' | '.join([t for t in txt if ('منبه' in t or 'الإشعارات' in t or 'البطارية' in t or 'الدقيقة' in t or 'القادم' in t)]))
-            except Exception as e:
-                say('STATUS err ' + str(e))
-            adb('shell','pm','grant',P,'android.permission.POST_NOTIFICATIONS')
-            adb('shell','settings','put','global','low_power','1')
-            say('LOW_POWER ' + adb('shell','settings','get','global','low_power').strip())
-            say('TAPPED_TEST ' + str(tap('اختبر المنبه')))
-            time.sleep(2)
-            adb('shell','input','keyevent','KEYCODE_HOME')
-            time.sleep(3)
-            adb('shell','input','keyevent','KEYCODE_SLEEP')
-            say('ALARMS ' + ' ;; '.join([l.strip() for l in adb('shell','dumpsys','alarm').split('\n') if 'muezzin' in l])[:900])
-            fired=False
-            for i in range(32):
-                time.sleep(5)
-                lg=adb('logcat','-d')
-                if 'وصل منبه' in lg or 'خدمة الأذان بدأت' in lg:
-                    fired=True
-                    break
-            say('FIRED ' + str(fired) + ' after ' + str((i+1)*5) + 's')
-            time.sleep(6)
-            lg=adb('logcat','-d')
-            say('LOGCAT ' + ' ;; '.join([l.strip() for l in lg.split('\n') if ('muezzin' in l or 'Adhan' in l or 'MediaPlayer' in l)][-25:]))
-            say('NOTIF ' + ' ;; '.join([l.strip() for l in adb('shell','dumpsys','notification','--noredact').split('\n') if 'muezzin' in l][:12]))
-            say('AUDIO ' + ' ;; '.join([l.strip() for l in adb('shell','dumpsys','audio').split('\n') if 'muezzin' in l][:8]))
-            adb('shell','input','keyevent','KEYCODE_WAKEUP')
-            adb('shell','cmd','statusbar','expand-notifications')
-            time.sleep(3)
-            shot('03_notif')
-            open('result.txt','w').write('\n'.join(L))
-            PY
-            python3 t.py || true
+            adb root >/dev/null 2>&1
+            sleep 5
+            adb wait-for-device
+            adb shell setprop persist.sys.timezone Africa/Cairo
+            adb install -r app.apk
+            adb shell am start -n $P/.MainActivity
+            sleep 15
+            say "== NOTIF_PERM"; adb shell dumpsys package $P 2>&1 | grep -i "POST_NOTIFICATIONS" | head -3 | tee -a result.txt
+            say "== ALARMS_AFTER_START"; adb shell dumpsys alarm 2>&1 | grep -i muezzin | head -12 | tee -a result.txt
+            say "== PREFS1"; adb shell cat /data/data/$P/shared_prefs/muezzin.xml 2>&1 | head -40 | tee -a result.txt
+            adb shell pm grant $P android.permission.POST_NOTIFICATIONS
+            adb shell settings put global low_power 1
+            say "== LOW_POWER"; adb shell settings get global low_power 2>&1 | tee -a result.txt
+            tap_text() {
+              adb shell uiautomator dump /sdcard/u.xml >/dev/null 2>&1
+              adb shell cat /sdcard/u.xml > /tmp/u.xml 2>/dev/null
+              C=$(tr '>' '\n' < /tmp/u.xml | grep -F "$1" | grep -o 'bounds="[^"]*"' | head -1 | sed 's/[^0-9]/ /g' | awk '{print int(($1+$3)/2)" "int(($2+$4)/2)}')
+              if [ -n "$C" ]; then adb shell input tap $C; echo "TAPPED $1 at $C" | tee -a result.txt; else echo "NOTFOUND $1" | tee -a result.txt; fi
+            }
+            tap_text "المزيد"; sleep 2
+            tap_text "الإعدادات والأذان"; sleep 3
+            adb shell input swipe 540 1700 540 500 300; sleep 1
+            adb shell input swipe 540 1700 540 500 300; sleep 1
+            adb shell input swipe 540 1700 540 500 300; sleep 1
+            adb shell uiautomator dump /sdcard/u2.xml >/dev/null 2>&1
+            adb shell cat /sdcard/u2.xml > /tmp/u2.xml 2>/dev/null
+            say "== STATUS_LINES"; tr '>' '\n' < /tmp/u2.xml 2>&1 | grep -o 'text="[^"]*"' | grep -E "منبه|شعارات|بطارية|القادم|دقيقة" | head -12 | tee -a result.txt
+            adb shell input keyevent KEYCODE_HOME
+            sleep 2
+            adb shell input keyevent KEYCODE_SLEEP
+            sleep 1
+            say "== ALARMS_AFTER_TEST_SET"; adb shell dumpsys alarm 2>&1 | grep -i muezzin | head -12 | tee -a result.txt
+            sleep 90
+            say "== NOTIF"; adb shell dumpsys notification --noredact 2>&1 | grep -i muezzin | head -12 | tee -a result.txt
+            say "== PREFS2"; adb shell cat /data/data/$P/shared_prefs/muezzin.xml 2>&1 | tr '>' '\n' | grep -E "lastFiredWall|lastSetWall|log" | head -6 | tee -a result.txt
+            say "== AUDIO"; adb shell dumpsys audio 2>&1 | grep -i muezzin | head -6 | tee -a result.txt
+            say "== LOGCAT"; adb logcat -d 2>&1 | grep -iE "muezzin|Adhan|MediaPlayer|FATAL" | tail -25 | tee -a result.txt
+            adb shell input keyevent KEYCODE_WAKEUP
+            adb shell cmd statusbar expand-notifications
+            sleep 3
+            adb exec-out screencap -p > s_notif.png
+            say "== ALARMS_END"; adb shell dumpsys alarm 2>&1 | grep -i muezzin | head -8 | tee -a result.txt
       - name: publish
         if: always()
         run: |
           git config user.email ci@example.com
           git config user.name ci
           mkdir -p out
-          cp -f result.txt out/ || echo "no result" > out/result.txt
-          cp -f s_*.png out/ 2>/dev/null || true
+          cp -f result.txt out/ 2>/dev/null || echo "no result" > out/result.txt
+          cp -f s_notif.png out/ 2>/dev/null || true
           git add -A out
           git commit -m "run $(date -u +%H%M)" || true
           git push || true
