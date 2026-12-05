@@ -1,0 +1,80 @@
+name: emu4
+on: workflow_dispatch
+permissions:
+  contents: write
+jobs:
+  t:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: kvm
+        run: |
+          echo 'KERNEL=="kvm", GROUP="kvm", MODE="0666", OPTIONS+="static_node=kvm"' | sudo tee /etc/udev/rules.d/99-kvm4all.rules
+          sudo udevadm control --reload-rules && sudo udevadm trigger --name-match=kvm
+      - name: apk
+        run: |
+          curl -sL "https://drive.usercontent.google.com/download?id=17ARH8QKVf0afjMbC6zgrfGprEs6BwLHD&export=download&confirm=t" -o app.apk
+          ls -l app.apk
+      - name: emu
+        uses: reactivecircus/android-emulator-runner@v2
+        with:
+          api-level: 33
+          arch: x86_64
+          target: google_apis
+          emulator-options: -no-window -gpu swiftshader_indirect -noaudio -no-boot-anim -camera-back none
+          script: |
+            set +e
+            echo "== START" > result.txt
+            adb wait-for-device
+            adb root >/dev/null 2>&1
+            sleep 6
+            adb wait-for-device
+            adb install -r app.apk >> result.txt 2>&1
+            adb shell am start -n app.mahmoud.muezzin/.MainActivity >> result.txt 2>&1
+            sleep 16
+            echo "== RUN1" >> result.txt
+            adb shell cat /data/data/app.mahmoud.muezzin/shared_prefs/muezzin.xml >> result.txt 2>&1
+            adb shell am force-stop app.mahmoud.muezzin
+            sleep 3
+            adb shell am start -n app.mahmoud.muezzin/.MainActivity >> result.txt 2>&1
+            sleep 14
+            echo "== RUN2_AFTER_RESTART" >> result.txt
+            adb shell cat /data/data/app.mahmoud.muezzin/shared_prefs/muezzin.xml >> result.txt 2>&1
+            adb shell pm grant app.mahmoud.muezzin android.permission.POST_NOTIFICATIONS >> result.txt 2>&1
+            adb shell settings put global low_power 1
+            adb shell input keyevent KEYCODE_HOME
+            sleep 2
+            adb shell input keyevent KEYCODE_SLEEP
+            sleep 2
+            echo "== PLAY minshawi" >> result.txt
+            adb shell am start-foreground-service -n app.mahmoud.muezzin/.AdhanService --es file minshawi >> result.txt 2>&1
+            sleep 20
+            adb shell cat /data/data/app.mahmoud.muezzin/shared_prefs/muezzin.xml 2>&1 | grep -oE "مدة الأذان [0-9]+ ثانية|الموضع [0-9]+ من [0-9]+ ثانية" | head -3 >> result.txt
+            echo "== NOTIF" >> result.txt
+            adb shell dumpsys notification --noredact 2>&1 | grep -i muezzin | head -3 >> result.txt
+            adb shell input keyevent KEYCODE_WAKEUP
+            adb shell cmd statusbar expand-notifications
+            sleep 4
+            adb exec-out screencap -p > s_notif.png
+            adb shell input keyevent KEYCODE_BACK
+            sleep 1
+            adb shell input keyevent KEYCODE_SLEEP
+            sleep 1
+            for F in husary abdulbasit haram madinah qatami slimane; do
+              echo "== PLAY $F" >> result.txt
+              adb shell am start-foreground-service -n app.mahmoud.muezzin/.AdhanService --es file $F >> result.txt 2>&1
+              sleep 22
+              adb shell cat /data/data/app.mahmoud.muezzin/shared_prefs/muezzin.xml 2>&1 | grep -oE "مدة الأذان [0-9]+ ثانية|الموضع [0-9]+ من [0-9]+ ثانية" | head -3 >> result.txt
+            done
+            echo "== DONE" >> result.txt
+      - name: publish
+        if: always()
+        run: |
+          git config user.email ci@example.com
+          git config user.name ci
+          mkdir -p out4
+          cp -f result.txt out4/ 2>/dev/null || echo "no result" > out4/result.txt
+          cp -f s_notif.png out4/ 2>/dev/null || true
+          git add -A out4
+          git commit -m "run $(date -u +%H%M)" || true
+          git push || true
