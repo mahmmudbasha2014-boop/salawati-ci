@@ -2,97 +2,112 @@
 Performing Streamed Install
 Success
 Starting: Intent { cmp=app.mahmoud.muezzin/.MainActivity }
-== NOTIF_AFTER_START
-      AppSettings: app.mahmoud.muezzin (10174) importance=NONE userSet=false
-      key='app.mahmoud.muezzin',
-== ALARMS_AFTER_START
-    RTC_WAKEUP #16: Alarm{9875570 type 0 origWhen 1796490067449 whenElapsed 960576 app.mahmoud.muezzin}
-      tag=*walarm*:app.mahmoud.muezzin/.WatchdogReceiver
-      operation=PendingIntent{f47b0e9: PendingIntentRecord{6a3816e app.mahmoud.muezzin broadcastIntent}}
-    RTC_WAKEUP #25: Alarm{10956f6 type 0 origWhen 1796508600449 whenElapsed 19493575 app.mahmoud.muezzin}
-      tag=*walarm*:app.mahmoud.muezzin/.AdhanReceiver
-      operation=PendingIntent{1bd2af7: PendingIntentRecord{2acbd64 app.mahmoud.muezzin broadcastIntent}}
-    RTC_WAKEUP #32: Alarm{6d8bfe7 type 0 origWhen 1796526300000 whenElapsed 37193126 app.mahmoud.muezzin}
-      tag=*walarm*:app.mahmoud.muezzin/.AdhanReceiver
-      operation=PendingIntent{86c4794: PendingIntentRecord{461c23d app.mahmoud.muezzin broadcastIntent}}
-    RTC_WAKEUP #33: Alarm{efc7a32 type 0 origWhen 1796526600000 whenElapsed 37493126 app.mahmoud.muezzin}
-      tag=*walarm*:app.mahmoud.muezzin/.AdhanReceiver
-        showIntent=PendingIntent{3677383: PendingIntentRecord{2904900 app.mahmoud.muezzin startActivity}}
-== PREFS1
+== PREFS_AFTER_START
 <?xml version='1.0' encoding='utf-8' standalone='yes' ?>
 <map>
-    <long name="lastSetWall" value="1796489167449" />
     <boolean name="asked_batt" value="true" />
-    <string name="log">5/12 18:46:07  جدولة: 10 منبه · الأذان القادم الفجر 6/12 05:10&#10;5/12 18:46:01  جدولة: 10 منبه · الأذان القادم الفجر 6/12 05:10&#10;5/12 18:46:00  جدولة: 10 منبه · الأذان القادم الفجر 6/12 05:10</string>
+    <string name="log">5/12 19:07:27  جدولة: 10 منبه · الأذان القادم الفجر 6/12 05:10&#10;5/12 19:07:12  جدولة: 10 منبه · الأذان القادم الفجر 6/12 05:10&#10;5/12 19:07:12  جدولة: 10 منبه · الأذان القادم الفجر 6/12 05:10</string>
+    <string name="adhan0">minshawi</string>
+    <string name="adhan1">minshawi</string>
+    <string name="adhan2">minshawi</string>
+    <string name="adhan3">minshawi</string>
+    <long name="lastSetWall" value="1796490447693" />
+    <string name="adhan4">minshawi</string>
+    <boolean name="adhan23" value="true" />
     <long name="lastSetAt" value="1796660460000" />
 </map>
-== LOW_POWER
-1
-== FIRE_RECEIVER
+== FIRE_DEFAULT_MIN SHAWI
 Broadcasting: Intent { flg=0x400000 cmp=app.mahmoud.muezzin/.AdhanReceiver (has extras) }
 Broadcast completed: result=0
-== NOTIF_AFTER_FIRE
-    NotificationRecord(0x00cb408b: pkg=app.mahmoud.muezzin user=UserHandle{0} id=2147483647 tag=ranker_group importance=4 key=0|app.mahmoud.muezzin|2147483647|ranker_group|10174|ranker_group: Notification(channel=alert_ch shortcut=null contentView=null vibrate=null sound=null defaults=0x0 flags=0x702 color=0xff1a7f68 groupKey=ranker_group vis=PRIVATE))
+== T8
+<?xml version='1.0' encoding='utf-8' standalone='yes' ?>
+<map>
+    <string name="log">5/12 19:07:51  بعد ثانيتين: يعمل=true الموضع=1844ms&#10;5/12 19:07:49  مدة الأذان 189 ثانية&#10;5/12 19:07:49  تشغيل (منبه) الصوت 6/7 الملف minshawi&#10;5/12 19:07:49  خدمة الأذان بدأت (صلاة 1)&#10;5/12 19:07:49  وصل منبه: adhan صلاة الظهر&#10;5/12 19:07:27  جدولة: 10 منبه · الأذان القادم الفجر 6/12 05:10&#10;5/12 19:07:12  جدولة: 10 منبه · الأذان القادم الفجر 6/12 05:10&#10;5/12 19:07:12  جدولة: 10 منبه · الأذان القادم الفجر 6/12 05:10</string>
+    <string name="adhan0">minshawi</string>
+    <string name="adhan1">minshawi</string>
+    <long name="lastSetWall" value="1796490469268" />
+    <long name="lastSetAt" value="1796660460000" />
+    <boolean name="asked_batt" value="true" />
+    <boolean name="pl0" value="true" />
+    <long name="lastFiredWall" value="1796490469249" />
+    <string name="adhan2">minshawi</string>
+    <string name="adhan3">minshawi</string>
+    <string name="adhan4">minshawi</string>
+    <boolean name="adhan23" value="true" />
+</map>
+== NOTIF_T8
+    NotificationRecord(0x055ac794: pkg=app.mahmoud.muezzin user=UserHandle{0} id=2147483647 tag=ranker_group importance=4 key=0|app.mahmoud.muezzin|2147483647|ranker_group|10174|ranker_group: Notification(channel=alert_ch shortcut=null contentView=null vibrate=null sound=null defaults=0x0 flags=0x702 color=0xff1a7f68 groupKey=ranker_group vis=PRIVATE))
       opPkg=app.mahmoud.muezzin
       icon=Icon(typ=RESOURCE pkg=app.mahmoud.muezzin id=0x7f020001)
       key=0|app.mahmoud.muezzin|2147483647|ranker_group|10174|ranker_group
       groupKey=0|app.mahmoud.muezzin|g:ranker_group
-            contentIntent=PendingIntent{ab70568: PendingIntentRecord{8d35eaf app.mahmoud.muezzin startActivity}}
-                android.appInfo=ApplicationInfo (ApplicationInfo{a032d81 app.mahmoud.muezzin})
-    NotificationRecord(0x062b5a67: pkg=app.mahmoud.muezzin user=UserHandle{0} id=201 tag=null importance=4 key=0|app.mahmoud.muezzin|201|null|10174: Notification(channel=alert_ch shortcut=null contentView=null vibrate=null sound=null defaults=0x0 flags=0x90 color=0xff1a7f68 category=alarm actions=1 vis=PUBLIC))
-      opPkg=app.mahmoud.muezzin
-      icon=Icon(typ=RESOURCE pkg=app.mahmoud.muezzin id=0x7f020001)
-      key=0|app.mahmoud.muezzin|201|null|10174
-      groupKey=0|app.mahmoud.muezzin|g:ranker_group
-== AUDIO
-== PREFS2
+            contentIntent=PendingIntent{ee423d: PendingIntentRecord{f7c90be app.mahmoud.muezzin startActivity}}
+== T60
 <?xml version='1.0' encoding='utf-8' standalone='yes' ?>
 <map>
-    <boolean name="asked_batt" value="true" />
-    <string name="log">5/12 18:46:22  انتهى الأذان&#10;5/12 18:46:21  بعد ثانيتين: يعمل=true الموضع=1798ms&#10;5/12 18:46:19  تشغيل (منبه) الصوت 6/7 الملف medina&#10;5/12 18:46:19  خدمة الأذان بدأت (صلاة 1)&#10;5/12 18:46:19  وصل منبه: adhan صلاة الظهر&#10;5/12 18:46:07  جدولة: 10 منبه · الأذان القادم الفجر 6/12 05:10&#10;5/12 18:46:01  جدولة: 10 منبه · الأذان القادم الفجر 6/12 05:10&#10;5/12 18:46:00  جدولة: 10 منبه · الأذان القادم الفجر 6/12 05:10</string>
-    <boolean name="pl0" value="true" />
-    <long name="lastFiredWall" value="1796489179176" />
-    <long name="lastSetWall" value="1796489179216" />
+    <string name="log">5/12 19:08:19  الموضع 29 من 189 ثانية&#10;5/12 19:07:51  بعد ثانيتين: يعمل=true الموضع=1844ms&#10;5/12 19:07:49  مدة الأذان 189 ثانية&#10;5/12 19:07:49  تشغيل (منبه) الصوت 6/7 الملف minshawi&#10;5/12 19:07:49  خدمة الأذان بدأت (صلاة 1)&#10;5/12 19:07:49  وصل منبه: adhan صلاة الظهر&#10;5/12 19:07:27  جدولة: 10 منبه · الأذان القادم الفجر 6/12 05:10&#10;5/12 19:07:12  جدولة: 10 منبه · الأذان القادم الفجر 6/12 05:10&#10;5/12 19:07:12  جدولة: 10 منبه · الأذان القادم الفجر 6/12 05:10</string>
+    <string name="adhan0">minshawi</string>
+    <string name="adhan1">minshawi</string>
+    <long name="lastSetWall" value="1796490469268" />
     <long name="lastSetAt" value="1796660460000" />
+    <boolean name="asked_batt" value="true" />
+    <boolean name="pl0" value="true" />
+    <long name="lastFiredWall" value="1796490469249" />
+    <string name="adhan2">minshawi</string>
+    <string name="adhan3">minshawi</string>
+    <string name="adhan4">minshawi</string>
+    <boolean name="adhan23" value="true" />
 </map>
-== LOGCAT
-12-05 18:46:20.602   958   958 D MediaPlayerList: Name of package changed: com.google.android.apps.maps
-12-05 18:46:20.607   958   958 V MediaPlayerList: mPackageChangedBroadcastReceiver: action: android.intent.action.PACKAGE_CHANGED
-12-05 18:46:20.607   958   958 D MediaPlayerList: Name of package changed: com.google.android.gms
-12-05 18:46:20.624   958   958 V MediaPlayerList: mPackageChangedBroadcastReceiver: action: android.intent.action.PACKAGE_CHANGED
-12-05 18:46:20.624   958   958 D MediaPlayerList: Name of package changed: com.google.android.apps.photos
-12-05 18:46:20.634   958   958 V MediaPlayerList: mPackageChangedBroadcastReceiver: action: android.intent.action.PACKAGE_CHANGED
-12-05 18:46:20.634   958   958 D MediaPlayerList: Name of package changed: com.google.android.settings.intelligence
-12-05 18:46:20.647   958   958 V MediaPlayerList: mPackageChangedBroadcastReceiver: action: android.intent.action.PACKAGE_CHANGED
-12-05 18:46:20.647   958   958 D MediaPlayerList: Name of package changed: com.google.android.projection.gearhead
-12-05 18:46:21.941   767  4879 V MediaPlayer: resetDrmState:  mDrmInfo=null mDrmProvisioningThread=null mPrepareDrmInProgress=false mActiveDrmScheme=false
-12-05 18:46:21.941   767  4879 V MediaPlayer: cleanDrmObj: mDrmObj=null mDrmSessionId=null
-12-05 18:46:22.649  3476  3476 V MediaPlayer: resetDrmState:  mDrmInfo=null mDrmProvisioningThread=null mPrepareDrmInProgress=false mActiveDrmScheme=false
-12-05 18:46:22.649  3476  3476 V MediaPlayer: cleanDrmObj: mDrmObj=null mDrmSessionId=null
-12-05 18:46:27.191   439  3937 D MediaPlayerService: OMX service is not available
-12-05 18:46:28.121   767  5155 V MediaPlayer: resetDrmState:  mDrmInfo=null mDrmProvisioningThread=null mPrepareDrmInProgress=false mActiveDrmScheme=false
-12-05 18:46:28.121   767  5155 V MediaPlayer: cleanDrmObj: mDrmObj=null mDrmSessionId=null
-12-05 18:46:30.984   958   958 V MediaPlayerList: mPackageChangedBroadcastReceiver: action: android.intent.action.PACKAGE_CHANGED
-12-05 18:46:30.984   958   958 D MediaPlayerList: Name of package changed: com.google.android.googlequicksearchbox
-12-05 18:46:31.054   958   958 V MediaPlayerList: mPackageChangedBroadcastReceiver: action: android.intent.action.PACKAGE_CHANGED
-12-05 18:46:31.055   958   958 D MediaPlayerList: Name of package changed: com.google.android.gms
-12-05 18:46:33.249   958   958 V MediaPlayerList: mPackageChangedBroadcastReceiver: action: android.intent.action.PACKAGE_CHANGED
-12-05 18:46:33.249   958   958 D MediaPlayerList: Name of package changed: com.google.android.as
-12-05 18:46:35.270   958   958 V MediaPlayerList: mPackageChangedBroadcastReceiver: action: android.intent.action.PACKAGE_CHANGED
-12-05 18:46:35.270   958   958 D MediaPlayerList: Name of package changed: com.google.android.settings.intelligence
-12-05 18:46:46.086   958   958 V MediaPlayerList: mPackageChangedBroadcastReceiver: action: android.intent.action.PACKAGE_CHANGED
-12-05 18:46:46.086   958   958 D MediaPlayerList: Name of package changed: com.google.android.apps.messaging
-12-05 18:46:47.423   958   958 V MediaPlayerList: mPackageChangedBroadcastReceiver: action: android.intent.action.PACKAGE_CHANGED
-12-05 18:46:47.423   958   958 D MediaPlayerList: Name of package changed: com.google.android.gms
-12-05 18:46:49.380   958   958 V MediaPlayerList: mPackageChangedBroadcastReceiver: action: android.intent.action.PACKAGE_CHANGED
-12-05 18:46:49.380   958   958 D MediaPlayerList: Name of package changed: com.google.android.gms
-== ALARMS_END
-    RTC_WAKEUP #21: Alarm{24d689b type 0 origWhen 1796490079216 whenElapsed 972342 app.mahmoud.muezzin}
-      tag=*walarm*:app.mahmoud.muezzin/.WatchdogReceiver
-      operation=PendingIntent{3b6f438: PendingIntentRecord{6a3816e app.mahmoud.muezzin broadcastIntent}}
-    RTC_WAKEUP #30: Alarm{515ae8b type 0 origWhen 1796508600216 whenElapsed 19493342 app.mahmoud.muezzin}
-      tag=*walarm*:app.mahmoud.muezzin/.AdhanReceiver
-      operation=PendingIntent{febdb68: PendingIntentRecord{2acbd64 app.mahmoud.muezzin broadcastIntent}}
-    RTC_WAKEUP #37: Alarm{b77dcb2 type 0 origWhen 1796526300000 whenElapsed 37193126 app.mahmoud.muezzin}
-      tag=*walarm*:app.mahmoud.muezzin/.AdhanReceiver
-== DONE
+== T120
+<?xml version='1.0' encoding='utf-8' standalone='yes' ?>
+<map>
+    <string name="log">5/12 19:09:19  الموضع 89 من 189 ثانية&#10;5/12 19:08:49  الموضع 59 من 189 ثانية&#10;5/12 19:08:19  الموضع 29 من 189 ثانية&#10;5/12 19:07:51  بعد ثانيتين: يعمل=true الموضع=1844ms&#10;5/12 19:07:49  مدة الأذان 189 ثانية&#10;5/12 19:07:49  تشغيل (منبه) الصوت 6/7 الملف minshawi&#10;5/12 19:07:49  خدمة الأذان بدأت (صلاة 1)&#10;5/12 19:07:49  وصل منبه: adhan صلاة الظهر&#10;5/12 19:07:27  جدولة: 10 منبه · الأذان القادم الفجر 6/12 05:10&#10;5/12 19:07:12  جدولة: 10 منبه · الأذان القادم الفجر 6/12 05:10&#10;5/12 19:07:12  جدولة: 10 منبه · الأذان القادم الفجر 6/12 05:10</string>
+    <string name="adhan0">minshawi</string>
+    <string name="adhan1">minshawi</string>
+    <long name="lastSetWall" value="1796490469268" />
+    <long name="lastSetAt" value="1796660460000" />
+    <boolean name="asked_batt" value="true" />
+    <boolean name="pl0" value="true" />
+    <long name="lastFiredWall" value="1796490469249" />
+    <string name="adhan2">minshawi</string>
+    <string name="adhan3">minshawi</string>
+    <string name="adhan4">minshawi</string>
+    <boolean name="adhan23" value="true" />
+</map>
+== T200
+<?xml version='1.0' encoding='utf-8' standalone='yes' ?>
+<map>
+    <string name="log">5/12 19:10:59  انتهى الأذان&#10;5/12 19:10:49  الموضع 179 من 189 ثانية&#10;5/12 19:10:19  الموضع 149 من 189 ثانية&#10;5/12 19:09:49  الموضع 119 من 189 ثانية&#10;5/12 19:09:19  الموضع 89 من 189 ثانية&#10;5/12 19:08:49  الموضع 59 من 189 ثانية&#10;5/12 19:08:19  الموضع 29 من 189 ثانية&#10;5/12 19:07:51  بعد ثانيتين: يعمل=true الموضع=1844ms&#10;5/12 19:07:49  مدة الأذان 189 ثانية&#10;5/12 19:07:49  تشغيل (منبه) الصوت 6/7 الملف minshawi&#10;5/12 19:07:49  خدمة الأذان بدأت (صلاة 1)&#10;5/12 19:07:49  وصل منبه: adhan صلاة الظهر&#10;5/12 19:07:27  جدولة: 10 منبه · الأذان القادم الفجر 6/12 05:10&#10;5/12 19:07:12  جدولة: 10 منبه · الأذان القادم الفجر 6/12 05:10&#10;5/12 19:07:12  جدولة: 10 منبه · الأذان القادم الفجر 6/12 05:10</string>
+    <string name="adhan0">minshawi</string>
+    <string name="adhan1">minshawi</string>
+    <long name="lastSetWall" value="1796490469268" />
+    <long name="lastSetAt" value="1796660460000" />
+    <boolean name="asked_batt" value="true" />
+    <boolean name="pl0" value="true" />
+    <long name="lastFiredWall" value="1796490469249" />
+    <string name="adhan2">minshawi</string>
+    <string name="adhan3">minshawi</string>
+    <string name="adhan4">minshawi</string>
+    <boolean name="adhan23" value="true" />
+</map>
+== PLAY_HARAM
+Starting service: Intent { cmp=app.mahmoud.muezzin/.AdhanService (has extras) }
+== T240
+<?xml version='1.0' encoding='utf-8' standalone='yes' ?>
+<map>
+    <string name="log">5/12 19:11:39  الموضع 29 من 263 ثانية&#10;5/12 19:11:11  بعد ثانيتين: يعمل=true الموضع=1887ms&#10;5/12 19:11:09  مدة الأذان 263 ثانية&#10;5/12 19:11:09  تشغيل (منبه) الصوت 6/7 الملف haram&#10;5/12 19:11:09  خدمة الأذان بدأت (صلاة -1)&#10;5/12 19:10:59  انتهى الأذان&#10;5/12 19:10:49  الموضع 179 من 189 ثانية&#10;5/12 19:10:19  الموضع 149 من 189 ثانية&#10;5/12 19:09:49  الموضع 119 من 189 ثانية&#10;5/12 19:09:19  الموضع 89 من 189 ثانية&#10;5/12 19:08:49  الموضع 59 من 189 ثانية&#10;5/12 19:08:19  الموضع 29 من 189 ثانية&#10;5/12 19:07:51  بعد ثانيتين: يعمل=true الموضع=1844ms&#10;5/12 19:07:49  مدة الأذان 189 ثانية&#10;5/12 19:07:49  تشغيل (منبه) الصوت 6/7 الملف minshawi&#10;5/12 19:07:49  خدمة الأذان بدأت (صلاة 1)&#10;5/12 19:07:49  وصل منبه: adhan صلاة الظهر&#10;5/12 19:07:27  جدولة: 10 منبه · الأذان القادم الفجر 6/12 05:10&#10;5/12 19:07:12  جدولة: 10 منبه · الأذان القادم الفجر 6/12 05:10&#10;5/12 19:07:12  جدولة: 10 منبه · الأذان القادم الفجر 6/12 05:10</string>
+    <string name="adhan0">minshawi</string>
+    <string name="adhan1">minshawi</string>
+    <long name="lastSetWall" value="1796490469268" />
+    <long name="lastSetAt" value="1796660460000" />
+    <boolean name="asked_batt" value="true" />
+    <boolean name="pl0" value="true" />
+    <long name="lastFiredWall" value="1796490469249" />
+    <string name="adhan2">minshawi</string>
+    <string name="adhan3">minshawi</string>
+    <string name="adhan4">minshawi</string>
+    <boolean name="adhan23" value="true" />
+</map>
+== PERSIST_TEST
+/system/bin/sh: /data/data/app.mahmoud.muezzin/shared_prefs/muezzin.xml: can't execute: Permission denied
+sed: bad pattern 's'@2 ( )
