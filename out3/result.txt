@@ -1,0 +1,5 @@
+== START
+Performing Streamed Install
+Success
+Starting: Intent { cmp=app.mahmoud.muezzin/.MainActivity }
+== PREFS_RUN1
