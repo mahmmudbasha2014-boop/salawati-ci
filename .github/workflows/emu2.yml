@@ -1,0 +1,90 @@
+name: emu
+on: workflow_dispatch
+permissions:
+  contents: write
+jobs:
+  t:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: kvm
+        run: |
+          echo 'KERNEL=="kvm", GROUP="kvm", MODE="0666", OPTIONS+="static_node=kvm"' | sudo tee /etc/udev/rules.d/99-kvm4all.rules
+          sudo udevadm control --reload-rules && sudo udevadm trigger --name-match=kvm
+      - name: apk
+        run: |
+          curl -sL "https://drive.usercontent.google.com/download?id=17ARH8QKVf0afjMbC6zgrfGprEs6BwLHD&export=download&confirm=t" -o app.apk
+          ls -l app.apk
+          sha256sum app.apk
+      - name: emu
+        uses: reactivecircus/android-emulator-runner@v2
+        with:
+          api-level: 33
+          arch: x86_64
+          target: google_apis
+          emulator-options: -no-window -gpu swiftshader_indirect -noaudio -no-boot-anim -camera-back none
+          script: |
+            echo "== START" > result.txt
+            adb wait-for-device
+            adb root >/dev/null 2>&1 || true
+            sleep 6
+            adb wait-for-device
+            adb shell setprop persist.sys.timezone Africa/Cairo
+            adb install -r app.apk >> result.txt 2>&1
+            adb shell am start -n app.mahmoud.muezzin/.MainActivity >> result.txt 2>&1
+            sleep 18
+            echo "== PREFS_AFTER_START" >> result.txt
+            adb shell cat /data/data/app.mahmoud.muezzin/shared_prefs/muezzin.xml >> result.txt 2>&1
+            adb shell pm grant app.mahmoud.muezzin android.permission.POST_NOTIFICATIONS >> result.txt 2>&1
+            adb shell settings put global low_power 1
+            adb shell input keyevent KEYCODE_HOME
+            sleep 2
+            adb shell input keyevent KEYCODE_SLEEP
+            sleep 2
+            echo "== FIRE_DEFAULT_MIN SHAWI" >> result.txt
+            adb shell am broadcast -n app.mahmoud.muezzin/.AdhanReceiver --es type adhan --ei prayer 1 --el time 0 >> result.txt 2>&1
+            sleep 8
+            echo "== T8" >> result.txt
+            adb shell cat /data/data/app.mahmoud.muezzin/shared_prefs/muezzin.xml >> result.txt 2>&1
+            echo "== NOTIF_T8" >> result.txt
+            adb shell dumpsys notification --noredact 2>&1 | grep -i muezzin | head -6 >> result.txt
+            sleep 52
+            echo "== T60" >> result.txt
+            adb shell cat /data/data/app.mahmoud.muezzin/shared_prefs/muezzin.xml >> result.txt 2>&1
+            sleep 60
+            echo "== T120" >> result.txt
+            adb shell cat /data/data/app.mahmoud.muezzin/shared_prefs/muezzin.xml >> result.txt 2>&1
+            sleep 80
+            echo "== T200" >> result.txt
+            adb shell cat /data/data/app.mahmoud.muezzin/shared_prefs/muezzin.xml >> result.txt 2>&1
+            echo "== PLAY_HARAM" >> result.txt
+            adb shell am start-foreground-service -n app.mahmoud.muezzin/.AdhanService --es file haram >> result.txt 2>&1
+            sleep 40
+            echo "== T240" >> result.txt
+            adb shell cat /data/data/app.mahmoud.muezzin/shared_prefs/muezzin.xml >> result.txt 2>&1
+            echo "== PERSIST_TEST" >> result.txt
+            adb shell am force-stop app.mahmoud.muezzin
+            sleep 3
+            adb shell sed -i 's|name="adhan2" value="minshawi"|name="adhan2" value="husary"|' /data/data/app.mahmoud.muezzin/shared_prefs/muezzin.xml >> result.txt 2>&1
+            adb shell am start -n app.mahmoud.muezzin/.MainActivity >> result.txt 2>&1
+            sleep 12
+            echo "== PREFS_AFTER_RESTART" >> result.txt
+            adb shell cat /data/data/app.mahmoud.muezzin/shared_prefs/muezzin.xml >> result.txt 2>&1
+            adb shell input keyevent KEYCODE_WAKEUP
+            adb shell cmd statusbar expand-notifications
+            sleep 3
+            adb exec-out screencap -p > s_notif.png
+            echo "== ALARMS_END" >> result.txt
+            adb shell dumpsys alarm 2>&1 | grep -i muezzin | head -6 >> result.txt
+            echo "== DONE" >> result.txt
+      - name: publish
+        if: always()
+        run: |
+          git config user.email ci@example.com
+          git config user.name ci
+          mkdir -p out
+          cp -f result.txt out/ 2>/dev/null || echo "no result" > out/result.txt
+          cp -f s_notif.png out/ 2>/dev/null || true
+          git add -A out
+          git commit -m "run $(date -u +%H%M)" || true
+          git push || true
