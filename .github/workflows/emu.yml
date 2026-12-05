@@ -1,0 +1,109 @@
+name: emu
+on: workflow_dispatch
+permissions:
+  contents: write
+jobs:
+  t:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: kvm
+        run: |
+          echo 'KERNEL=="kvm", GROUP="kvm", MODE="0666", OPTIONS+="static_node=kvm"' | sudo tee /etc/udev/rules.d/99-kvm4all.rules
+          sudo udevadm control --reload-rules && sudo udevadm trigger --name-match=kvm
+      - name: apk
+        run: |
+          curl -sL "https://drive.usercontent.google.com/download?id=1DxJNMfEeegD26rBoFXdxlxHaNsIqvelJ&export=download&confirm=t" -o app.apk
+          ls -l app.apk && sha256sum app.apk
+      - name: emu
+        uses: reactivecircus/android-emulator-runner@v2
+        with:
+          api-level: 33
+          arch: x86_64
+          target: google_apis
+          emulator-options: -no-window -gpu swiftshader_indirect -noaudio -no-boot-anim -camera-back none
+          script: |
+            adb wait-for-device
+            cat > t.py <<'PY'
+            import subprocess, time, re, xml.etree.ElementTree as ET
+            P='app.mahmoud.muezzin'
+            def adb(*a):
+                return subprocess.run(['adb']+list(a), capture_output=True, text=True).stdout
+            def dump():
+                adb('shell','uiautomator','dump','/sdcard/u.xml')
+                x=adb('shell','cat','/sdcard/u.xml')
+                x=x[x.find('<?xml'):] if '<?xml' in x else x
+                try:
+                    return list(ET.fromstring(x).iter('node'))
+                except Exception:
+                    return []
+            def tap(t):
+                for n in dump():
+                    if t in (n.get('text') or ''):
+                        b=[int(v) for v in re.findall(r'\d+', n.get('bounds'))]
+                        adb('shell','input','tap',str((b[0]+b[2])//2),str((b[1]+b[3])//2))
+                        return True
+                return False
+            def shot(n):
+                open('s_%s.png'%n,'wb').write(subprocess.run(['adb','exec-out','screencap','-p'],capture_output=True).stdout)
+            L=[]
+            def say(s):
+                print(s); L.append(str(s))
+            time.sleep(5)
+            say('INSTALL ' + adb('install','-r','app.apk').strip()[-80:])
+            adb('shell','setprop','persist.sys.timezone','Africa/Cairo')
+            adb('shell','am','start','-n',P+'/.MainActivity')
+            time.sleep(10)
+            shot('01_home')
+            try:
+                say('NOTIF_PERM ' + adb('shell','dumpsys','package',P).split('POST_NOTIFICATIONS:')[1].split('\n')[0].strip())
+            except Exception as e:
+                say('NOTIF_PERM unknown ' + str(e))
+            tap('المزيد'); time.sleep(2)
+            tap('الإعدادات والأذان'); time.sleep(3)
+            shot('02_settings')
+            try:
+                txt=[(n.get('text') or '') for n in dump()]
+                say('STATUS ' + ' | '.join([t for t in txt if ('منبه' in t or 'الإشعارات' in t or 'البطارية' in t or 'الدقيقة' in t or 'القادم' in t)]))
+            except Exception as e:
+                say('STATUS err ' + str(e))
+            adb('shell','pm','grant',P,'android.permission.POST_NOTIFICATIONS')
+            adb('shell','settings','put','global','low_power','1')
+            say('LOW_POWER ' + adb('shell','settings','get','global','low_power').strip())
+            say('TAPPED_TEST ' + str(tap('اختبر المنبه')))
+            time.sleep(2)
+            adb('shell','input','keyevent','KEYCODE_HOME')
+            time.sleep(3)
+            adb('shell','input','keyevent','KEYCODE_SLEEP')
+            say('ALARMS ' + ' ;; '.join([l.strip() for l in adb('shell','dumpsys','alarm').split('\n') if 'muezzin' in l])[:900])
+            fired=False
+            for i in range(32):
+                time.sleep(5)
+                lg=adb('logcat','-d')
+                if 'وصل منبه' in lg or 'خدمة الأذان بدأت' in lg:
+                    fired=True
+                    break
+            say('FIRED ' + str(fired) + ' after ' + str((i+1)*5) + 's')
+            time.sleep(6)
+            lg=adb('logcat','-d')
+            say('LOGCAT ' + ' ;; '.join([l.strip() for l in lg.split('\n') if ('muezzin' in l or 'Adhan' in l or 'MediaPlayer' in l)][-25:]))
+            say('NOTIF ' + ' ;; '.join([l.strip() for l in adb('shell','dumpsys','notification','--noredact').split('\n') if 'muezzin' in l][:12]))
+            say('AUDIO ' + ' ;; '.join([l.strip() for l in adb('shell','dumpsys','audio').split('\n') if 'muezzin' in l][:8]))
+            adb('shell','input','keyevent','KEYCODE_WAKEUP')
+            adb('shell','cmd','statusbar','expand-notifications')
+            time.sleep(3)
+            shot('03_notif')
+            open('result.txt','w').write('\n'.join(L))
+            PY
+            python3 t.py || true
+      - name: publish
+        if: always()
+        run: |
+          git config user.email ci@example.com
+          git config user.name ci
+          mkdir -p out
+          cp -f result.txt out/ || echo "no result" > out/result.txt
+          cp -f s_*.png out/ 2>/dev/null || true
+          git add -A out
+          git commit -m "run $(date -u +%H%M)" || true
+          git push || true
