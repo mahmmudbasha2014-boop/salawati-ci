@@ -1,0 +1,41 @@
+== START
+Performing Streamed Install
+Success
+Starting: Intent { cmp=app.mahmoud.muezzin/.MainActivity }
+== RUN1
+<?xml version='1.0' encoding='utf-8' standalone='yes' ?>
+<map>
+    <boolean name="asked_batt" value="true" />
+    <string name="log">5/12 17:37:53  جدولة: 10 منبه · الأذان القادم الفجر 6/12 03:10&#10;5/12 17:37:53  جدولة: 10 منبه · الأذان القادم الفجر 6/12 03:10</string>
+    <string name="adhan0">minshawi</string>
+    <string name="adhan1">minshawi</string>
+    <string name="adhan2">minshawi</string>
+    <string name="adhan3">minshawi</string>
+    <long name="lastSetWall" value="1796492273495" />
+    <string name="adhan4">minshawi</string>
+    <boolean name="adhan23" value="true" />
+    <long name="lastSetAt" value="1796660460000" />
+</map>
+Starting: Intent { cmp=app.mahmoud.muezzin/.MainActivity }
+Warning: Activity not started, intent has been delivered to currently running top-most instance.
+== RUN2_AFTER_RESTART
+<?xml version='1.0' encoding='utf-8' standalone='yes' ?>
+<map>
+    <boolean name="asked_batt" value="true" />
+    <string name="log">5/12 17:37:53  جدولة: 10 منبه · الأذان القادم الفجر 6/12 03:10&#10;5/12 17:37:53  جدولة: 10 منبه · الأذان القادم الفجر 6/12 03:10</string>
+    <string name="adhan0">minshawi</string>
+    <string name="adhan1">minshawi</string>
+    <string name="adhan2">minshawi</string>
+    <string name="adhan3">minshawi</string>
+    <long name="lastSetWall" value="1796492273495" />
+    <string name="adhan4">minshawi</string>
+    <boolean name="adhan23" value="true" />
+    <long name="lastSetAt" value="1796660460000" />
+</map>
+== PLAY minshawi
+Starting service: Intent { cmp=app.mahmoud.muezzin/.AdhanService (has extras) }
+مدة الأذان 189 ثانية
+== NOTIF
+    NotificationRecord(0x0b92889d: pkg=app.mahmoud.muezzin user=UserHandle{0} id=2147483647 tag=ranker_group importance=2 key=0|app.mahmoud.muezzin|2147483647|ranker_group|10174|ranker_group: Notification(channel=adhan_ch shortcut=null contentView=null vibrate=null sound=null defaults=0x0 flags=0x702 color=0xff1a7f68 groupKey=ranker_group vis=PRIVATE))
+      opPkg=app.mahmoud.muezzin
+      icon=Icon(typ=RESOURCE pkg=app.mahmoud.muezzin id=0x7f020001)
