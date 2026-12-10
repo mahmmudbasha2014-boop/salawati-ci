@@ -2,182 +2,69 @@
 Performing Streamed Install
 Success
 Starting: Intent { cmp=app.mahmoud.muezzin/.MainActivity }
-== BASELINE_PREFS
+== PREFS_AFTER_INSTALL
 <?xml version='1.0' encoding='utf-8' standalone='yes' ?>
 <map>
-    <string name="log">10/12 12:15:17  جدولة: 13 منبه · الأذان القادم العصر 10/12 14:39&#10;10/12 12:15:17  إعادة جدولة: android.intent.action.BOOT_COMPLETED&#10;10/12 12:15:05  بعد ثانيتين: يعمل=true الموضع=1229ms&#10;10/12 12:15:03  مدة الأذان 189 ثانية&#10;10/12 12:15:03  تشغيل (منبه) الصوت 6/7 الملف minshawi&#10;10/12 12:15:03  خدمة الأذان بدأت (صلاة 1)&#10;10/12 12:15:03  معالجة ما فات: 1&#10;10/12 12:15:03  المراقب: أذان الظهر متأخر 23 د&#10;10/12 12:15:02  إعادة جدولة: شبكة الأمان الدورية&#10;10/12 12:15:00  جدولة: 13 منبه · الأذان القادم العصر 10/12 14:39&#10;10/12 12:15:00  جدولة: 13 منبه · الأذان القادم العصر 10/12 14:39</string>
+    <string name="log">10/12 12:21:16  جدولة: 13 منبه · الأذان القادم العصر 10/12 14:39&#10;10/12 12:21:16  إعادة جدولة: android.intent.action.BOOT_COMPLETED&#10;10/12 12:21:09  إعادة جدولة: شبكة الأمان الدورية&#10;10/12 12:21:06  جدولة: 13 منبه · الأذان القادم العصر 10/12 14:39&#10;10/12 12:21:06  جدولة: 13 منبه · الأذان القادم العصر 10/12 14:39</string>
     <string name="rearmWhy">شبكة الأمان الدورية</string>
     <string name="adhan0">minshawi</string>
     <string name="adhan1">minshawi</string>
-    <long name="lastSetWall" value="1796897717679" />
-    <long name="rearmWall" value="1796897702734" />
+    <long name="lastSetWall" value="1796898076798" />
+    <long name="rearmWall" value="1796898069103" />
     <long name="lastSetAt" value="1797092520000" />
     <boolean name="asked_batt" value="true" />
-    <boolean name="pl1796896320000" value="true" />
     <string name="adhan2">minshawi</string>
     <string name="adhan3">minshawi</string>
     <string name="adhan4">minshawi</string>
-    <boolean name="catchSeen" value="true" />
     <boolean name="adhan23" value="true" />
 </map>
-== JOB_REGISTERED_7001
-  JOB #u0a174/7001: 41bd473 app.mahmoud.muezzin/.RearmJobService
-== REGISTERED_RECEIVERS
-      Action: "android.os.action.DEVICE_IDLE_MODE_CHANGED"
-      Action: "android.os.action.POWER_SAVE_MODE_CHANGED"
-      Action: "android.os.action.DEVICE_IDLE_MODE_CHANGED"
-      Action: "android.os.action.LIGHT_DEVICE_IDLE_MODE_CHANGED"
-      Action: "android.os.action.DEVICE_IDLE_MODE_CHANGED"
-      Action: "android.intent.action.USER_PRESENT"
-      Action: "android.intent.action.USER_PRESENT"
-      Action: "android.os.action.DEVICE_IDLE_MODE_CHANGED"
-      Action: "android.os.action.POWER_SAVE_MODE_CHANGED"
-      Action: "android.intent.action.USER_PRESENT"
-      Action: "android.intent.action.USER_PRESENT"
-      Action: "android.os.action.POWER_SAVE_MODE_CHANGED"
-      Action: "android.intent.action.USER_PRESENT"
-      Action: "android.os.action.DEVICE_IDLE_MODE_CHANGED"
-      Action: "android.os.action.LIGHT_DEVICE_IDLE_MODE_CHANGED"
-      Action: "android.intent.action.USER_PRESENT"
-      Action: "android.intent.action.USER_PRESENT"
-      Action: "android.intent.action.USER_PRESENT"
-      Action: "android.os.action.POWER_SAVE_MODE_CHANGED"
-      Action: "android.intent.action.USER_PRESENT"
-== POWER_STATE_BEFORE
-  mIsPowered=true
-  mIsPowered=true
-  mBatterySaverStickyBehaviourDisabled=false
-== ALARM_LINES_BASELINE
+== JOB_REGISTERED
+  JOB #u0a174/7001: 361343d app.mahmoud.muezzin/.RearmJobService
+== ALARM_LINES
 140
-== ENTER_SAVER_low_power_1
--- power state:
-  mBatterySaverStickyBehaviourDisabled=false
-<?xml version='1.0' encoding='utf-8' standalone='yes' ?>
-<map>
-    <string name="log">10/12 12:15:33  الموضع 29 من 189 ثانية&#10;10/12 12:15:17  جدولة: 13 منبه · الأذان القادم العصر 10/12 14:39&#10;10/12 12:15:17  إعادة جدولة: android.intent.action.BOOT_COMPLETED&#10;10/12 12:15:05  بعد ثانيتين: يعمل=true الموضع=1229ms&#10;10/12 12:15:03  مدة الأذان 189 ثانية&#10;10/12 12:15:03  تشغيل (منبه) الصوت 6/7 الملف minshawi&#10;10/12 12:15:03  خدمة الأذان بدأت (صلاة 1)&#10;10/12 12:15:03  معالجة ما فات: 1&#10;10/12 12:15:03  المراقب: أذان الظهر متأخر 23 د&#10;10/12 12:15:02  إعادة جدولة: شبكة الأمان الدورية&#10;10/12 12:15:00  جدولة: 13 منبه · الأذان القادم العصر 10/12 14:39&#10;10/12 12:15:00  جدولة: 13 منبه · الأذان القادم العصر 10/12 14:39</string>
-    <string name="rearmWhy">شبكة الأمان الدورية</string>
-    <string name="adhan0">minshawi</string>
-    <string name="adhan1">minshawi</string>
-    <long name="lastSetWall" value="1796897717679" />
-    <long name="rearmWall" value="1796897702734" />
-    <long name="lastSetAt" value="1797092520000" />
-    <boolean name="asked_batt" value="true" />
-    <boolean name="pl1796896320000" value="true" />
-    <string name="adhan2">minshawi</string>
-    <string name="adhan3">minshawi</string>
-    <string name="adhan4">minshawi</string>
-    <boolean name="catchSeen" value="true" />
-    <boolean name="adhan23" value="true" />
-</map>
-== SEND_POWER_SAVE_BROADCAST
-Broadcasting: Intent { act=android.os.action.POWER_SAVE_MODE_CHANGED flg=0x400000 }
-Broadcast completed: result=0
-<?xml version='1.0' encoding='utf-8' standalone='yes' ?>
-<map>
-    <string name="log">10/12 12:15:40  إعادة جدولة: خرج من وضع توفير الطاقة&#10;10/12 12:15:33  الموضع 29 من 189 ثانية&#10;10/12 12:15:17  جدولة: 13 منبه · الأذان القادم العصر 10/12 14:39&#10;10/12 12:15:17  إعادة جدولة: android.intent.action.BOOT_COMPLETED&#10;10/12 12:15:05  بعد ثانيتين: يعمل=true الموضع=1229ms&#10;10/12 12:15:03  مدة الأذان 189 ثانية&#10;10/12 12:15:03  تشغيل (منبه) الصوت 6/7 الملف minshawi&#10;10/12 12:15:03  خدمة الأذان بدأت (صلاة 1)&#10;10/12 12:15:03  معالجة ما فات: 1&#10;10/12 12:15:03  المراقب: أذان الظهر متأخر 23 د&#10;10/12 12:15:02  إعادة جدولة: شبكة الأمان الدورية&#10;10/12 12:15:00  جدولة: 13 منبه · الأذان القادم العصر 10/12 14:39&#10;10/12 12:15:00  جدولة: 13 منبه · الأذان القادم العصر 10/12 14:39</string>
-    <string name="rearmWhy">خرج من وضع توفير الطاقة</string>
-    <string name="adhan0">minshawi</string>
-    <string name="adhan1">minshawi</string>
-    <long name="lastSetWall" value="1796897740659" />
-    <long name="rearmWall" value="1796897740605" />
-    <long name="lastSetAt" value="1797092520000" />
-    <boolean name="asked_batt" value="true" />
-    <boolean name="pl1796896320000" value="true" />
-    <string name="adhan2">minshawi</string>
-    <string name="adhan3">minshawi</string>
-    <string name="adhan4">minshawi</string>
-    <boolean name="catchSeen" value="true" />
-    <boolean name="adhan23" value="true" />
-</map>
-== EXIT_SAVER_low_power_0
-Broadcasting: Intent { act=android.os.action.POWER_SAVE_MODE_CHANGED flg=0x400000 }
-Broadcast completed: result=0
-<?xml version='1.0' encoding='utf-8' standalone='yes' ?>
-<map>
-    <string name="log">10/12 12:16:05  إعادة جدولة: خرج من وضع توفير الطاقة&#10;10/12 12:16:03  الموضع 59 من 189 ثانية&#10;10/12 12:15:40  إعادة جدولة: خرج من وضع توفير الطاقة&#10;10/12 12:15:33  الموضع 29 من 189 ثانية&#10;10/12 12:15:17  جدولة: 13 منبه · الأذان القادم العصر 10/12 14:39&#10;10/12 12:15:17  إعادة جدولة: android.intent.action.BOOT_COMPLETED&#10;10/12 12:15:05  بعد ثانيتين: يعمل=true الموضع=1229ms&#10;10/12 12:15:03  مدة الأذان 189 ثانية&#10;10/12 12:15:03  تشغيل (منبه) الصوت 6/7 الملف minshawi&#10;10/12 12:15:03  خدمة الأذان بدأت (صلاة 1)&#10;10/12 12:15:03  معالجة ما فات: 1&#10;10/12 12:15:03  المراقب: أذان الظهر متأخر 23 د&#10;10/12 12:15:02  إعادة جدولة: شبكة الأمان الدورية&#10;10/12 12:15:00  جدولة: 13 منبه · الأذان القادم العصر 10/12 14:39&#10;10/12 12:15:00  جدولة: 13 منبه · الأذان القادم العصر 10/12 14:39</string>
-    <string name="rearmWhy">خرج من وضع توفير الطاقة</string>
-    <string name="adhan0">minshawi</string>
-    <string name="adhan1">minshawi</string>
-    <long name="lastSetWall" value="1796897765552" />
-    <long name="rearmWall" value="1796897765514" />
-    <long name="lastSetAt" value="1797092520000" />
-    <boolean name="asked_batt" value="true" />
-    <boolean name="pl1796896320000" value="true" />
-    <string name="adhan2">minshawi</string>
-    <string name="adhan3">minshawi</string>
-    <string name="adhan4">minshawi</string>
-    <boolean name="catchSeen" value="true" />
-    <boolean name="adhan23" value="true" />
-</map>
-== ALARM_LINES_AFTER_SAVER_OFF
-140
-== FORCE_JOB_RUN_7001
+== FORCE_JOB_RUN
 Running job [FORCED]
 <?xml version='1.0' encoding='utf-8' standalone='yes' ?>
 <map>
-    <string name="log">10/12 12:16:11  إعادة جدولة: شبكة الأمان الدورية&#10;10/12 12:16:05  إعادة جدولة: خرج من وضع توفير الطاقة&#10;10/12 12:16:03  الموضع 59 من 189 ثانية&#10;10/12 12:15:40  إعادة جدولة: خرج من وضع توفير الطاقة&#10;10/12 12:15:33  الموضع 29 من 189 ثانية&#10;10/12 12:15:17  جدولة: 13 منبه · الأذان القادم العصر 10/12 14:39&#10;10/12 12:15:17  إعادة جدولة: android.intent.action.BOOT_COMPLETED&#10;10/12 12:15:05  بعد ثانيتين: يعمل=true الموضع=1229ms&#10;10/12 12:15:03  مدة الأذان 189 ثانية&#10;10/12 12:15:03  تشغيل (منبه) الصوت 6/7 الملف minshawi&#10;10/12 12:15:03  خدمة الأذان بدأت (صلاة 1)&#10;10/12 12:15:03  معالجة ما فات: 1&#10;10/12 12:15:03  المراقب: أذان الظهر متأخر 23 د&#10;10/12 12:15:02  إعادة جدولة: شبكة الأمان الدورية&#10;10/12 12:15:00  جدولة: 13 منبه · الأذان القادم العصر 10/12 14:39&#10;10/12 12:15:00  جدولة: 13 منبه · الأذان القادم العصر 10/12 14:39</string>
+    <string name="log">10/12 12:21:32  إعادة جدولة: شبكة الأمان الدورية&#10;10/12 12:21:16  جدولة: 13 منبه · الأذان القادم العصر 10/12 14:39&#10;10/12 12:21:16  إعادة جدولة: android.intent.action.BOOT_COMPLETED&#10;10/12 12:21:09  إعادة جدولة: شبكة الأمان الدورية&#10;10/12 12:21:06  جدولة: 13 منبه · الأذان القادم العصر 10/12 14:39&#10;10/12 12:21:06  جدولة: 13 منبه · الأذان القادم العصر 10/12 14:39</string>
     <string name="rearmWhy">شبكة الأمان الدورية</string>
     <string name="adhan0">minshawi</string>
     <string name="adhan1">minshawi</string>
-    <long name="lastSetWall" value="1796897771763" />
-    <long name="rearmWall" value="1796897771724" />
+    <long name="lastSetWall" value="1796898093039" />
+    <long name="rearmWall" value="1796898092975" />
     <long name="lastSetAt" value="1797092520000" />
     <boolean name="asked_batt" value="true" />
-    <boolean name="pl1796896320000" value="true" />
     <string name="adhan2">minshawi</string>
     <string name="adhan3">minshawi</string>
     <string name="adhan4">minshawi</string>
-    <boolean name="catchSeen" value="true" />
     <boolean name="adhan23" value="true" />
 </map>
-== KILL_PROCESS_THEN_UNLOCK
-<?xml version='1.0' encoding='utf-8' standalone='yes' ?>
-<map>
-    <string name="log">10/12 12:16:11  إعادة جدولة: شبكة الأمان الدورية&#10;10/12 12:16:05  إعادة جدولة: خرج من وضع توفير الطاقة&#10;10/12 12:16:03  الموضع 59 من 189 ثانية&#10;10/12 12:15:40  إعادة جدولة: خرج من وضع توفير الطاقة&#10;10/12 12:15:33  الموضع 29 من 189 ثانية&#10;10/12 12:15:17  جدولة: 13 منبه · الأذان القادم العصر 10/12 14:39&#10;10/12 12:15:17  إعادة جدولة: android.intent.action.BOOT_COMPLETED&#10;10/12 12:15:05  بعد ثانيتين: يعمل=true الموضع=1229ms&#10;10/12 12:15:03  مدة الأذان 189 ثانية&#10;10/12 12:15:03  تشغيل (منبه) الصوت 6/7 الملف minshawi&#10;10/12 12:15:03  خدمة الأذان بدأت (صلاة 1)&#10;10/12 12:15:03  معالجة ما فات: 1&#10;10/12 12:15:03  المراقب: أذان الظهر متأخر 23 د&#10;10/12 12:15:02  إعادة جدولة: شبكة الأمان الدورية&#10;10/12 12:15:00  جدولة: 13 منبه · الأذان القادم العصر 10/12 14:39&#10;10/12 12:15:00  جدولة: 13 منبه · الأذان القادم العصر 10/12 14:39</string>
-    <string name="rearmWhy">شبكة الأمان الدورية</string>
-    <string name="adhan0">minshawi</string>
-    <string name="adhan1">minshawi</string>
-    <long name="lastSetWall" value="1796897771763" />
-    <long name="rearmWall" value="1796897771724" />
-    <long name="lastSetAt" value="1797092520000" />
-    <boolean name="asked_batt" value="true" />
-    <boolean name="pl1796896320000" value="true" />
-    <string name="adhan2">minshawi</string>
-    <string name="adhan3">minshawi</string>
-    <string name="adhan4">minshawi</string>
-    <boolean name="catchSeen" value="true" />
-    <boolean name="adhan23" value="true" />
-</map>
-== ALARM_LINES_AFTER_KILL_UNLOCK
-140
 == FIRE_ADHAN_SCREEN_OFF
 Broadcasting: Intent { flg=0x400000 cmp=app.mahmoud.muezzin/.AdhanReceiver (has extras) }
 Broadcast completed: result=0
 <?xml version='1.0' encoding='utf-8' standalone='yes' ?>
 <map>
-    <string name="log">10/12 12:16:38  بعد ثانيتين: يعمل=true الموضع=1906ms&#10;10/12 12:16:36  مدة الأذان 189 ثانية&#10;10/12 12:16:36  تشغيل (منبه) الصوت 6/7 الملف minshawi&#10;10/12 12:16:36  خدمة الأذان بدأت (صلاة 1)&#10;10/12 12:16:35  وصل منبه: adhan صلاة الظهر&#10;10/12 12:16:33  الموضع 89 من 189 ثانية&#10;10/12 12:16:11  إعادة جدولة: شبكة الأمان الدورية&#10;10/12 12:16:05  إعادة جدولة: خرج من وضع توفير الطاقة&#10;10/12 12:16:03  الموضع 59 من 189 ثانية&#10;10/12 12:15:40  إعادة جدولة: خرج من وضع توفير الطاقة&#10;10/12 12:15:33  الموضع 29 من 189 ثانية&#10;10/12 12:15:17  جدولة: 13 منبه · الأذان القادم العصر 10/12 14:39&#10;10/12 12:15:17  إعادة جدولة: android.intent.action.BOOT_COMPLETED&#10;10/12 12:15:05  بعد ثانيتين: يعمل=true الموضع=1229ms&#10;10/12 12:15:03  مدة الأذان 189 ثانية&#10;10/12 12:15:03  تشغيل (منبه) الصوت 6/7 الملف minshawi&#10;10/12 12:15:03  خدمة الأذان بدأت (صلاة 1)&#10;10/12 12:15:03  معالجة ما فات: 1&#10;10/12 12:15:03  المراقب: أذان الظهر متأخر 23 د&#10;10/12 12:15:02  إعادة جدولة: شبكة الأمان الدورية&#10;10/12 12:15:00  جدولة: 13 منبه · الأذان القادم العصر 10/12 14:39&#10;10/12 12:15:00  جدولة: 13 منبه · الأذان القادم العصر 10/12 14:39</string>
+    <string name="log">10/12 12:22:00  بعد ثانيتين: يعمل=true الموضع=1761ms&#10;10/12 12:21:58  مدة الأذان 189 ثانية&#10;10/12 12:21:58  تشغيل (منبه) الصوت 6/7 الملف minshawi&#10;10/12 12:21:58  خدمة الأذان بدأت (صلاة 4)&#10;10/12 12:21:58  وصل منبه: adhan صلاة العشاء&#10;10/12 12:21:32  إعادة جدولة: شبكة الأمان الدورية&#10;10/12 12:21:16  جدولة: 13 منبه · الأذان القادم العصر 10/12 14:39&#10;10/12 12:21:16  إعادة جدولة: android.intent.action.BOOT_COMPLETED&#10;10/12 12:21:09  إعادة جدولة: شبكة الأمان الدورية&#10;10/12 12:21:06  جدولة: 13 منبه · الأذان القادم العصر 10/12 14:39&#10;10/12 12:21:06  جدولة: 13 منبه · الأذان القادم العصر 10/12 14:39</string>
     <string name="rearmWhy">شبكة الأمان الدورية</string>
     <string name="adhan0">minshawi</string>
     <string name="adhan1">minshawi</string>
-    <long name="lastSetWall" value="1796897796009" />
-    <long name="rearmWall" value="1796897771724" />
+    <long name="lastSetWall" value="1796898118471" />
+    <long name="rearmWall" value="1796898092975" />
     <long name="lastSetAt" value="1797092520000" />
     <boolean name="asked_batt" value="true" />
     <boolean name="pl0" value="true" />
-    <boolean name="pl1796896320000" value="true" />
-    <long name="lastFiredWall" value="1796897795986" />
+    <long name="lastFiredWall" value="1796898118387" />
     <string name="adhan2">minshawi</string>
     <string name="adhan3">minshawi</string>
     <string name="adhan4">minshawi</string>
-    <boolean name="catchSeen" value="true" />
     <boolean name="adhan23" value="true" />
 </map>
 == NOTIF
-    NotificationRecord(0x084d7620: pkg=app.mahmoud.muezzin user=UserHandle{0} id=2147483647 tag=ranker_group importance=4 key=0|app.mahmoud.muezzin|2147483647|ranker_group|10174|ranker_group: Notification(channel=alert_ch shortcut=null contentView=null vibrate=null sound=null defaults=0x0 flags=0x702 color=0xff1a7f68 groupKey=ranker_group vis=PRIVATE))
+    NotificationRecord(0x0ec7e55b: pkg=app.mahmoud.muezzin user=UserHandle{0} id=2147483647 tag=ranker_group importance=2 key=0|app.mahmoud.muezzin|2147483647|ranker_group|10174|ranker_group: Notification(channel=keep_ch2 shortcut=null contentView=null vibrate=null sound=null defaults=0x0 flags=0x702 color=0xff1a7f68 groupKey=ranker_group vis=PRIVATE))
       opPkg=app.mahmoud.muezzin
       icon=Icon(typ=RESOURCE pkg=app.mahmoud.muezzin id=0x7f020001)
       key=0|app.mahmoud.muezzin|2147483647|ranker_group|10174|ranker_group
       groupKey=0|app.mahmoud.muezzin|g:ranker_group
-            contentIntent=PendingIntent{fb93bd9: PendingIntentRecord{198ce2b app.mahmoud.muezzin startActivity}}
+            contentIntent=PendingIntent{26091f8: PendingIntentRecord{a7737e6 app.mahmoud.muezzin startActivity}}
 == AUDIO
 == DONE
