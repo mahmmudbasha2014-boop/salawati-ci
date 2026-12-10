@@ -1,0 +1,37 @@
+name: emu6
+on: workflow_dispatch
+permissions:
+  contents: write
+jobs:
+  t:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: kvm
+        run: |
+          echo 'KERNEL=="kvm", GROUP="kvm", MODE="0666", OPTIONS+="static_node=kvm"' | sudo tee /etc/udev/rules.d/99-kvm4all.rules
+          sudo udevadm control --reload-rules && sudo udevadm trigger --name-match=kvm
+      - name: prep
+        run: |
+          ls -l *salawati-2.5-ci.apk *test25p.sh
+          sha256sum *salawati-2.5-ci.apk
+      - name: emu
+        uses: reactivecircus/android-emulator-runner@v2
+        with:
+          api-level: 33
+          arch: x86_64
+          target: google_apis
+          emulator-options: -no-window -gpu swiftshader_indirect -noaudio -no-boot-anim -camera-back none
+          script: |
+            bash *test25p.sh
+      - name: publish
+        if: always()
+        run: |
+          git config user.email ci@example.com
+          git config user.name ci
+          mkdir -p out6
+          cp -f result.txt out6/ 2>/dev/null || echo "no result" > out6/result.txt
+          cp -f *.png out6/ 2>/dev/null || true
+          git add -A out6
+          git commit -m "run $(date -u +%H%M)" || true
+          git push || true
