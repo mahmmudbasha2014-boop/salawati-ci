@@ -1,0 +1,39 @@
+name: emu5
+on: workflow_dispatch
+permissions:
+  contents: write
+jobs:
+  t:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: kvm
+        run: |
+          echo 'KERNEL=="kvm", GROUP="kvm", MODE="0666", OPTIONS+="static_node=kvm"' | sudo tee /etc/udev/rules.d/99-kvm4all.rules
+          sudo udevadm control --reload-rules && sudo udevadm trigger --name-match=kvm
+      - name: prep
+        run: |
+          curl -sL "https://drive.usercontent.google.com/download?id=1gnkMLAeMBkK9qpARHBMM1_Voo601yuXM&export=download&confirm=t" -o app.apk
+          curl -sL "https://drive.usercontent.google.com/download?id=1823zAD5mCDclvauqkrbLMtIKP1FHIRR4&export=download&confirm=t" -o test.sh
+          ls -l app.apk test.sh
+          sha256sum app.apk
+      - name: emu
+        uses: reactivecircus/android-emulator-runner@v2
+        with:
+          api-level: 33
+          arch: x86_64
+          target: google_apis
+          emulator-options: -no-window -gpu swiftshader_indirect -noaudio -no-boot-anim -camera-back none
+          script: |
+            bash test.sh
+      - name: publish
+        if: always()
+        run: |
+          git config user.email ci@example.com
+          git config user.name ci
+          mkdir -p out5
+          cp -f result.txt out5/ 2>/dev/null || echo "no result" > out5/result.txt
+          cp -f *.png out5/ 2>/dev/null || true
+          git add -A out5
+          git commit -m "run $(date -u +%H%M)" || true
+          git push || true
