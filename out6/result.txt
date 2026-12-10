@@ -1,0 +1,67 @@
+== START apk=4-salawati-2.5-ci.apk
+Performing Streamed Install
+Success
+Starting: Intent { cmp=app.mahmoud.muezzin/.MainActivity (has extras) }
+== DIAG_SCREENSHOT_SAVED
+== CRASH_CHECK
+== DIAG_DUMP
+text=""
+text=""
+text=""
+text=""
+text=""
+text=""
+text="Let app always run in background?"
+text=""
+text=""
+text=""
+text=""
+text="Allowing صلاوتي to always run in the background may reduce battery life. &#10;&#10;You can change this later from Settings &gt; Apps."
+text=""
+text=""
+text="Deny"
+text="Allow"
+== PREFS
+<?xml version='1.0' encoding='utf-8' standalone='yes' ?>
+<map>
+    <string name="log">10/12 15:58:21  إعادة جدولة: شبكة الأمان الدورية&#10;10/12 15:58:19  جدولة: 12 منبه · الأذان القادم المغرب 10/12 16:58&#10;10/12 15:58:18  جدولة: 12 منبه · الأذان القادم المغرب 10/12 16:58&#10;10/12 15:58:17  جدولة: 12 منبه · الأذان القادم المغرب 10/12 16:58&#10;10/12 15:58:16  جدولة: 12 منبه · الأذان القادم المغرب 10/12 16:58</string>
+    <string name="rearmWhy">شبكة الأمان الدورية</string>
+    <string name="adhan0">minshawi</string>
+    <string name="adhan1">minshawi</string>
+    <long name="lastSetWall" value="1796911102128" />
+    <long name="rearmWall" value="1796911101564" />
+    <long name="lastSetAt" value="1797092520000" />
+    <boolean name="asked_batt" value="true" />
+    <string name="adhan2">minshawi</string>
+    <string name="adhan3">minshawi</string>
+    <string name="adhan4">minshawi</string>
+    <boolean name="adhan23" value="true" />
+</map>
+== JOB
+  JOB #u0a174/7001: a69a1d6 app.mahmoud.muezzin/.RearmJobService
+== FIRE_ADHAN_SCREEN_OFF
+Broadcasting: Intent { flg=0x400000 cmp=app.mahmoud.muezzin/.AdhanReceiver (has extras) }
+Broadcast completed: result=0
+<?xml version='1.0' encoding='utf-8' standalone='yes' ?>
+<map>
+    <string name="log">10/12 15:58:38  جدولة: 12 منبه · الأذان القادم المغرب 10/12 16:58&#10;10/12 15:58:38  إعادة جدولة: android.intent.action.BOOT_COMPLETED&#10;10/12 15:58:36  بعد ثانيتين: يعمل=true الموضع=1828ms&#10;10/12 15:58:33  مدة الأذان 189 ثانية&#10;10/12 15:58:33  تشغيل (منبه) الصوت 6/7 الملف minshawi&#10;10/12 15:58:33  خدمة الأذان بدأت (صلاة 3)&#10;10/12 15:58:33  وصل منبه: adhan صلاة المغرب&#10;10/12 15:58:21  إعادة جدولة: شبكة الأمان الدورية&#10;10/12 15:58:19  جدولة: 12 منبه · الأذان القادم المغرب 10/12 16:58&#10;10/12 15:58:18  جدولة: 12 منبه · الأذان القادم المغرب 10/12 16:58&#10;10/12 15:58:17  جدولة: 12 منبه · الأذان القادم المغرب 10/12 16:58&#10;10/12 15:58:16  جدولة: 12 منبه · الأذان القادم المغرب 10/12 16:58</string>
+    <string name="rearmWhy">شبكة الأمان الدورية</string>
+    <string name="adhan0">minshawi</string>
+    <string name="adhan1">minshawi</string>
+    <long name="lastSetWall" value="1796911118947" />
+    <long name="rearmWall" value="1796911101564" />
+    <long name="lastSetAt" value="1797092520000" />
+    <boolean name="asked_batt" value="true" />
+    <boolean name="pl0" value="true" />
+    <long name="lastFiredWall" value="1796911113794" />
+    <string name="adhan2">minshawi</string>
+    <string name="adhan3">minshawi</string>
+    <string name="adhan4">minshawi</string>
+    <boolean name="adhan23" value="true" />
+</map>
+== NOTIF
+    NotificationRecord(0x01b5bcef: pkg=app.mahmoud.muezzin user=UserHandle{0} id=2147483647 tag=ranker_group importance=2 key=0|app.mahmoud.muezzin|2147483647|ranker_group|10174|ranker_group: Notification(channel=keep_ch2 shortcut=null contentView=null vibrate=null sound=null defaults=0x0 flags=0x702 color=0xff1a7f68 groupKey=ranker_group vis=PRIVATE))
+      opPkg=app.mahmoud.muezzin
+      icon=Icon(typ=RESOURCE pkg=app.mahmoud.muezzin id=0x7f020001)
+      key=0|app.mahmoud.muezzin|2147483647|ranker_group|10174|ranker_group
+== DONE
