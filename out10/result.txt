@@ -1,0 +1,18 @@
+== START apk=1-salawati-2.6.apk
+Performing Streamed Install
+Success
+Added: app.mahmoud.muezzin
+Starting: Intent { cmp=app.mahmoud.muezzin/.MainActivity }
+== DIAG_OPEN
+Starting: Intent { cmp=app.mahmoud.muezzin/.MainActivity (has extras) }
+Warning: Activity not started, its current task has been brought to the front
+== DIAG_TEXT
+ERROR: could not get idle state.
+== ALARM_CLOCK_IN_SYSTEM
+    RTC_WAKEUP #13: Alarm{e88032c type 0 origWhen 1796936137738 whenElapsed 364913 app.mahmoud.muezzin}
+    RTC_WAKEUP #22: Alarm{42f792 type 0 origWhen 1796940600738 whenElapsed 4827914 app.mahmoud.muezzin}
+    RTC_WAKEUP #34: Alarm{62ca9fd type 0 origWhen 1796958480000 whenElapsed 22707175 app.mahmoud.muezzin}
+    RTC_WAKEUP #35: Alarm{1f723c0 type 0 origWhen 1796958780000 whenElapsed 23007175 app.mahmoud.muezzin}
+    RTC_WAKEUP #36: Alarm{35c1bb5 type 0 origWhen 1796959020000 whenElapsed 23247175 app.mahmoud.muezzin}
+== CRASH_CHECK
+== DONE
