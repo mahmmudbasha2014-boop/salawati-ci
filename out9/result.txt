@@ -1,0 +1,67 @@
+== START apk=1-salawati-2.6.apk
+Performing Streamed Install
+Success
+Added: app.mahmoud.muezzin
+Starting: Intent { cmp=app.mahmoud.muezzin/.MainActivity (has extras) }
+== NEXT_ADHAN_EPOCH_MS 1797092520000
+== SYSTEM_ALARMS_BEFORE
+    RTC_WAKEUP #9: Alarm{9615e18 type 0 origWhen 1796935229265 whenElapsed 367915 app.mahmoud.muezzin}
+    RTC_WAKEUP #14: Alarm{13ab33a type 0 origWhen 1796940600265 whenElapsed 5738916 app.mahmoud.muezzin}
+    RTC_WAKEUP #23: Alarm{feaf424 type 0 origWhen 1796958480000 whenElapsed 23618650 app.mahmoud.muezzin}
+    RTC_WAKEUP #24: Alarm{9013553 type 0 origWhen 1796958780000 whenElapsed 23918650 app.mahmoud.muezzin}
+    RTC_WAKEUP #25: Alarm{426a3bc type 0 origWhen 1796959020000 whenElapsed 24158650 app.mahmoud.muezzin}
+    RTC_WAKEUP #31: Alarm{ae373b5 type 0 origWhen 1796982420000 whenElapsed 47558650 app.mahmoud.muezzin}
+    RTC_WAKEUP #32: Alarm{22ee2d8 type 0 origWhen 1796982720000 whenElapsed 47858651 app.mahmoud.muezzin}
+    RTC_WAKEUP #33: Alarm{f1b5484 type 0 origWhen 1796982960000 whenElapsed 48098650 app.mahmoud.muezzin}
+== TEST1_START (scheduled alarm 60s out, screen off, app not opened)
+Broadcasting: Intent { flg=0x400000 cmp=app.mahmoud.muezzin/.AdhanReceiver (has extras) }
+Broadcast completed: result=0
+== TEST1_AFTER
+    <string name="log">10/12 22:37:20  الموضع 29 من 189 ثانية
+    <string name="rearmWhy">إعادة تشغيل النظام: android.intent.action.BOOT_COMPLETED</string>
+    <long name="rearmWall" value="1796934966741" />
+    <long name="lastSetAt" value="1797092520000" />
+    <long name="lastFiredWall" value="1796935010315" />
+36
+== TEST1_END
+== TEST2_START (alarm set, then power-save on, process killed, power-save off)
+Broadcasting: Intent { flg=0x400000 cmp=app.mahmoud.muezzin/.AdhanReceiver (has extras) }
+Broadcast completed: result=0
+pid_before=3422 pid_after_kill=6642
+pid_after_alarm=6642
+== TEST2_AFTER
+    <string name="log">10/12 22:39:01  الموضع 29 من 189 ثانية
+    <string name="rearmWhy">إعادة تشغيل النظام: android.intent.action.BOOT_COMPLETED</string>
+    <long name="rearmWall" value="1796934966741" />
+    <long name="lastSetAt" value="1797092520000" />
+    <long name="lastFiredWall" value="1796935111333" />
+== TEST2_END
+== TEST3_START (real adhan scheduled before power-save, fires after exit, app never opened)
+clock_set_to_utc=121216192026.00 target_epoch=1797092340
+Sat Dec 12 16:19:00 UTC 2026
+Sat Dec 12 18:19:03 EET 2026
+pid_before=6642 pid_after_kill=
+power_save_off, app process=6814
+pid_after=6814
+== TEST3_AFTER
+    <string name="log">12/12 18:22:30  الموضع 29 من 189 ثانية
+    <long name="rearmWall" value="1797092340374" />
+    <long name="lastFiredWall" value="1797092520008" />
+    <string name="rearmWhy">نبضة الحماية</string>
+    <long name="lastSetAt" value="1797265380000" />
+    NotificationRecord(0x0a20a4eb: pkg=app.mahmoud.muezzin user=UserHandle{0} id=77 tag=null importance=2 key=0|app.mahmoud.muezzin|77|null|10174: Notification(channel=adhan_ch shortcut=null contentView=null vibrate=null sound=null defaults=0x0 flags=0x6a color=0xff1a7f68 actions=1 vis=PUBLIC))
+== TEST3_END
+== TEST4_START (diagnostics reads the alarm from AlarmManager)
+Starting: Intent { cmp=app.mahmoud.muezzin/.MainActivity (has extras) }
+Warning: Activity not started, intent has been delivered to currently running top-most instance.
+== SYSTEM_ALARMS_AFTER
+    RTC_WAKEUP #9: Alarm{e0e9e99 type 0 origWhen 1797092760000 whenElapsed 710516 app.mahmoud.muezzin}
+    RTC_WAKEUP #11: Alarm{4fa696a type 0 origWhen 1797092873641 whenElapsed 824157 app.mahmoud.muezzin}
+    RTC_WAKEUP #29: Alarm{7a196e9 type 0 origWhen 1797113400641 whenElapsed 21351157 app.mahmoud.muezzin}
+    RTC_WAKEUP #39: Alarm{8d83ecc type 0 origWhen 1797131400000 whenElapsed 39350517 app.mahmoud.muezzin}
+    RTC_WAKEUP #40: Alarm{f6c902a type 0 origWhen 1797131700000 whenElapsed 39650516 app.mahmoud.muezzin}
+    RTC_WAKEUP #41: Alarm{d26ed91 type 0 origWhen 1797131940000 whenElapsed 39890516 app.mahmoud.muezzin}
+    RTC_WAKEUP #44: Alarm{b7ec0f7 type 0 origWhen 1797155280000 whenElapsed 63230517 app.mahmoud.muezzin}
+    RTC_WAKEUP #45: Alarm{53bd1cd type 0 origWhen 1797155580000 whenElapsed 63530516 app.mahmoud.muezzin}
+== CRASH_CHECK
+== DONE
