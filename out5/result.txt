@@ -1,0 +1,143 @@
+== START
+Performing Streamed Install
+Success
+Starting: Intent { cmp=app.mahmoud.muezzin/.MainActivity }
+== BASELINE_PREFS
+<?xml version='1.0' encoding='utf-8' standalone='yes' ?>
+<map>
+    <string name="log">10/12 12:08:39  بعد ثانيتين: يعمل=true الموضع=1421ms&#10;10/12 12:08:37  مدة الأذان 189 ثانية&#10;10/12 12:08:36  تشغيل (منبه) الصوت 6/7 الملف minshawi&#10;10/12 12:08:36  خدمة الأذان بدأت (صلاة 1)&#10;10/12 12:08:35  معالجة ما فات: 1&#10;10/12 12:08:35  المراقب: أذان الظهر متأخر 16 د&#10;10/12 12:08:31  جدولة: 13 منبه · الأذان القادم العصر 10/12 14:39&#10;10/12 12:08:31  جدولة: 13 منبه · الأذان القادم العصر 10/12 14:39</string>
+    <string name="rearmWhy">شبكة الأمان الدورية</string>
+    <string name="adhan0">minshawi</string>
+    <string name="adhan1">minshawi</string>
+    <long name="lastSetWall" value="1796897329974" />
+    <long name="rearmWall" value="1796897329754" />
+    <long name="lastSetAt" value="1797006120000" />
+    <boolean name="asked_batt" value="true" />
+    <boolean name="pl1796896320000" value="true" />
+    <string name="adhan2">minshawi</string>
+    <string name="adhan3">minshawi</string>
+    <string name="adhan4">minshawi</string>
+    <boolean name="adhan23" value="true" />
+</map>
+== JOB_REGISTERED
+  JOB #u0a174/7001: 5338b9c app.mahmoud.muezzin/.RearmJobService
+    u0a174 tag=*job*/app.mahmoud.muezzin/.RearmJobService#7001
+    Source: uid=u0a174 user=0 pkg=app.mahmoud.muezzin
+      Service: app.mahmoud.muezzin/.RearmJobService
+  #u0a174/7001 from u0a174 active: app.mahmoud.muezzin [RUN_ANY_IN_BACKGROUND allowed] RUNNABLE
+  #u0a174/7001 from u0a174: app.mahmoud.muezzin RUNNABLE
+  Timer<REG>{<0>app.mahmoud.muezzin} NOT active, 0 running bg jobs
+  TopAppTimer{<0>app.mahmoud.muezzin} NOT active
+    <0>app.mahmoud.muezzin
+    <0>app.mahmoud.muezzin: ShrinkableDebits { debit tally: 0, bucket: 0 }
+  0-ComponentInfo{app.mahmoud.muezzin/app.mahmoud.muezzin.RearmJobService}: ServiceInfo{83173f2 app.mahmoud.muezzin.RearmJobService}
+  10174: {app.mahmoud.muezzin}
+  u0a174 / app.mahmoud.muezzin:
+           -3s941ms START-P: #u0a174/7001 app.mahmoud.muezzin/.RearmJobService
+== ALARM_LINES_BASELINE
+140
+== ENTER_SAVER_low_power_1
+<?xml version='1.0' encoding='utf-8' standalone='yes' ?>
+<map>
+    <string name="log">10/12 12:08:56  جدولة: 13 منبه · الأذان القادم العصر 10/12 14:39&#10;10/12 12:08:56  إعادة جدولة: android.intent.action.BOOT_COMPLETED&#10;10/12 12:08:39  بعد ثانيتين: يعمل=true الموضع=1421ms&#10;10/12 12:08:37  مدة الأذان 189 ثانية&#10;10/12 12:08:36  تشغيل (منبه) الصوت 6/7 الملف minshawi&#10;10/12 12:08:36  خدمة الأذان بدأت (صلاة 1)&#10;10/12 12:08:35  معالجة ما فات: 1&#10;10/12 12:08:35  المراقب: أذان الظهر متأخر 16 د&#10;10/12 12:08:31  جدولة: 13 منبه · الأذان القادم العصر 10/12 14:39&#10;10/12 12:08:31  جدولة: 13 منبه · الأذان القادم العصر 10/12 14:39</string>
+    <string name="rearmWhy">شبكة الأمان الدورية</string>
+    <string name="adhan0">minshawi</string>
+    <string name="adhan1">minshawi</string>
+    <long name="lastSetWall" value="1796897345788" />
+    <long name="rearmWall" value="1796897345719" />
+    <long name="lastSetAt" value="1797092520000" />
+    <boolean name="asked_batt" value="true" />
+    <boolean name="pl1796896320000" value="true" />
+    <string name="adhan2">minshawi</string>
+    <string name="adhan3">minshawi</string>
+    <string name="adhan4">minshawi</string>
+    <boolean name="adhan23" value="true" />
+</map>
+== ALARM_LINES_IN_SAVER
+140
+== EXIT_SAVER_low_power_0
+<?xml version='1.0' encoding='utf-8' standalone='yes' ?>
+<map>
+    <string name="log">10/12 12:09:07  الموضع 29 من 189 ثانية&#10;10/12 12:08:56  جدولة: 13 منبه · الأذان القادم العصر 10/12 14:39&#10;10/12 12:08:56  إعادة جدولة: android.intent.action.BOOT_COMPLETED&#10;10/12 12:08:39  بعد ثانيتين: يعمل=true الموضع=1421ms&#10;10/12 12:08:37  مدة الأذان 189 ثانية&#10;10/12 12:08:36  تشغيل (منبه) الصوت 6/7 الملف minshawi&#10;10/12 12:08:36  خدمة الأذان بدأت (صلاة 1)&#10;10/12 12:08:35  معالجة ما فات: 1&#10;10/12 12:08:35  المراقب: أذان الظهر متأخر 16 د&#10;10/12 12:08:31  جدولة: 13 منبه · الأذان القادم العصر 10/12 14:39&#10;10/12 12:08:31  جدولة: 13 منبه · الأذان القادم العصر 10/12 14:39</string>
+    <string name="rearmWhy">شبكة الأمان الدورية</string>
+    <string name="adhan0">minshawi</string>
+    <string name="adhan1">minshawi</string>
+    <long name="lastSetWall" value="1796897357785" />
+    <long name="rearmWall" value="1796897357612" />
+    <long name="lastSetAt" value="1797092520000" />
+    <boolean name="asked_batt" value="true" />
+    <boolean name="pl1796896320000" value="true" />
+    <string name="adhan2">minshawi</string>
+    <string name="adhan3">minshawi</string>
+    <string name="adhan4">minshawi</string>
+    <boolean name="adhan23" value="true" />
+</map>
+== ALARM_LINES_AFTER_SAVER_OFF
+140
+== FORCE_JOB_RUN_7001
+Running job [FORCED]
+<?xml version='1.0' encoding='utf-8' standalone='yes' ?>
+<map>
+    <string name="log">10/12 12:09:07  الموضع 29 من 189 ثانية&#10;10/12 12:08:56  جدولة: 13 منبه · الأذان القادم العصر 10/12 14:39&#10;10/12 12:08:56  إعادة جدولة: android.intent.action.BOOT_COMPLETED&#10;10/12 12:08:39  بعد ثانيتين: يعمل=true الموضع=1421ms&#10;10/12 12:08:37  مدة الأذان 189 ثانية&#10;10/12 12:08:36  تشغيل (منبه) الصوت 6/7 الملف minshawi&#10;10/12 12:08:36  خدمة الأذان بدأت (صلاة 1)&#10;10/12 12:08:35  معالجة ما فات: 1&#10;10/12 12:08:35  المراقب: أذان الظهر متأخر 16 د&#10;10/12 12:08:31  جدولة: 13 منبه · الأذان القادم العصر 10/12 14:39&#10;10/12 12:08:31  جدولة: 13 منبه · الأذان القادم العصر 10/12 14:39</string>
+    <string name="rearmWhy">شبكة الأمان الدورية</string>
+    <string name="adhan0">minshawi</string>
+    <string name="adhan1">minshawi</string>
+    <long name="lastSetWall" value="1796897373252" />
+    <long name="rearmWall" value="1796897373235" />
+    <long name="lastSetAt" value="1797092520000" />
+    <boolean name="asked_batt" value="true" />
+    <boolean name="pl1796896320000" value="true" />
+    <string name="adhan2">minshawi</string>
+    <string name="adhan3">minshawi</string>
+    <string name="adhan4">minshawi</string>
+    <boolean name="adhan23" value="true" />
+</map>
+== ALARM_LINES_AFTER_JOB
+140
+== SCREEN_UNLOCK
+<?xml version='1.0' encoding='utf-8' standalone='yes' ?>
+<map>
+    <string name="log">10/12 12:09:37  الموضع 59 من 189 ثانية&#10;10/12 12:09:07  الموضع 29 من 189 ثانية&#10;10/12 12:08:56  جدولة: 13 منبه · الأذان القادم العصر 10/12 14:39&#10;10/12 12:08:56  إعادة جدولة: android.intent.action.BOOT_COMPLETED&#10;10/12 12:08:39  بعد ثانيتين: يعمل=true الموضع=1421ms&#10;10/12 12:08:37  مدة الأذان 189 ثانية&#10;10/12 12:08:36  تشغيل (منبه) الصوت 6/7 الملف minshawi&#10;10/12 12:08:36  خدمة الأذان بدأت (صلاة 1)&#10;10/12 12:08:35  معالجة ما فات: 1&#10;10/12 12:08:35  المراقب: أذان الظهر متأخر 16 د&#10;10/12 12:08:31  جدولة: 13 منبه · الأذان القادم العصر 10/12 14:39&#10;10/12 12:08:31  جدولة: 13 منبه · الأذان القادم العصر 10/12 14:39</string>
+    <string name="rearmWhy">شبكة الأمان الدورية</string>
+    <string name="adhan0">minshawi</string>
+    <string name="adhan1">minshawi</string>
+    <long name="lastSetWall" value="1796897381625" />
+    <long name="rearmWall" value="1796897381603" />
+    <long name="lastSetAt" value="1797092520000" />
+    <boolean name="asked_batt" value="true" />
+    <boolean name="pl1796896320000" value="true" />
+    <string name="adhan2">minshawi</string>
+    <string name="adhan3">minshawi</string>
+    <string name="adhan4">minshawi</string>
+    <boolean name="adhan23" value="true" />
+</map>
+== FIRE_ADHAN_SCREEN_OFF_SAVER_OFF
+Broadcasting: Intent { flg=0x400000 cmp=app.mahmoud.muezzin/.AdhanReceiver (has extras) }
+Broadcast completed: result=0
+<?xml version='1.0' encoding='utf-8' standalone='yes' ?>
+<map>
+    <string name="log">10/12 12:10:29  بعد ثانيتين: يعمل=true الموضع=1801ms&#10;10/12 12:10:27  مدة الأذان 189 ثانية&#10;10/12 12:10:27  تشغيل (منبه) الصوت 6/7 الملف minshawi&#10;10/12 12:10:26  خدمة الأذان بدأت (صلاة 1)&#10;10/12 12:10:26  وصل منبه: adhan صلاة الظهر&#10;10/12 12:10:07  الموضع 89 من 189 ثانية&#10;10/12 12:09:44  إعادة جدولة: الشاشة اشتغلت&#10;10/12 12:09:43  إعادة جدولة: الشاشة اشتغلت&#10;10/12 12:09:42  إعادة جدولة: فتح الشاشة&#10;10/12 12:09:37  الموضع 59 من 189 ثانية&#10;10/12 12:09:07  الموضع 29 من 189 ثانية&#10;10/12 12:08:56  جدولة: 13 منبه · الأذان القادم العصر 10/12 14:39&#10;10/12 12:08:56  إعادة جدولة: android.intent.action.BOOT_COMPLETED&#10;10/12 12:08:39  بعد ثانيتين: يعمل=true الموضع=1421ms&#10;10/12 12:08:37  مدة الأذان 189 ثانية&#10;10/12 12:08:36  تشغيل (منبه) الصوت 6/7 الملف minshawi&#10;10/12 12:08:36  خدمة الأذان بدأت (صلاة 1)&#10;10/12 12:08:35  معالجة ما فات: 1&#10;10/12 12:08:35  المراقب: أذان الظهر متأخر 16 د&#10;10/12 12:08:31  جدولة: 13 منبه · الأذان القادم العصر 10/12 14:39&#10;10/12 12:08:31  جدولة: 13 منبه · الأذان القادم العصر 10/12 14:39</string>
+    <string name="rearmWhy">شبكة الأمان الدورية</string>
+    <string name="adhan0">minshawi</string>
+    <string name="adhan1">minshawi</string>
+    <long name="lastSetWall" value="1796897451312" />
+    <long name="rearmWall" value="1796897451232" />
+    <long name="lastSetAt" value="1797092520000" />
+    <boolean name="asked_batt" value="true" />
+    <boolean name="pl0" value="true" />
+    <boolean name="pl1796896320000" value="true" />
+    <long name="lastFiredWall" value="1796897426309" />
+    <string name="adhan2">minshawi</string>
+    <string name="adhan3">minshawi</string>
+    <string name="adhan4">minshawi</string>
+    <boolean name="adhan23" value="true" />
+</map>
+== NOTIF
+    NotificationRecord(0x0c643067: pkg=app.mahmoud.muezzin user=UserHandle{0} id=2147483647 tag=ranker_group importance=4 key=0|app.mahmoud.muezzin|2147483647|ranker_group|10174|ranker_group: Notification(channel=alert_ch shortcut=null contentView=null vibrate=null sound=null defaults=0x0 flags=0x702 color=0xff1a7f68 groupKey=ranker_group vis=PRIVATE))
+      opPkg=app.mahmoud.muezzin
+      icon=Icon(typ=RESOURCE pkg=app.mahmoud.muezzin id=0x7f020001)
+      key=0|app.mahmoud.muezzin|2147483647|ranker_group|10174|ranker_group
+      groupKey=0|app.mahmoud.muezzin|g:ranker_group
+            contentIntent=PendingIntent{1796c03: PendingIntentRecord{6d05fd0 app.mahmoud.muezzin startActivity}}
+== AUDIO
+== DONE
