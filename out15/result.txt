@@ -1,4 +1,4 @@
-== START apk=/tmp/salawati-2.7.apk size=13908452 sha=f86ed40eb97dac67
+== START apk=/tmp/salawati-2.7.apk size=13908452 sha=83d569b5d0275cf3
 Performing Streamed Install
 Success
 Added: app.mahmoud.muezzin
@@ -19,8 +19,8 @@ text="كل بطاقة تفتح إعدادها · ما تتفتحش غير لما
 text=""
 text=""
 text=""
-text="ناقص خطوة واحدة"
-text="اضغط كل بطاقة وخلّيها خضراء — بضغطة واحدة."
+text="الأذان محمي ✓"
+text="كل اللي محتاجه الأذان شغّال. لو حصل إن أذان ما رنّش، افتح التشخيص وابعت صورة."
 text=""
 text=""
 text=""
@@ -42,45 +42,45 @@ Broadcasting: Intent { flg=0x400000 cmp=app.mahmoud.muezzin/.AdhanReceiver (has 
 Broadcast completed: result=0
 -- system alarm entries for the app:
         app.mahmoud.muezzin
-    RTC_WAKEUP #8: Alarm{97896c8 type 0 origWhen 1797006105221 whenElapsed 149059 app.mahmoud.muezzin}
+    RTC_WAKEUP #9: Alarm{49aefb type 0 origWhen 1797007255145 whenElapsed 148581 app.mahmoud.muezzin}
       tag=*walarm*:app.mahmoud.muezzin/.AdhanReceiver
-        showIntent=PendingIntent{cf95361: PendingIntentRecord{b963e86 app.mahmoud.muezzin startActivity}}
-      operation=PendingIntent{7a9a347: PendingIntentRecord{2e45774 app.mahmoud.muezzin broadcastIntent}}
-    RTC_WAKEUP #10: Alarm{3a976e0 type 0 origWhen 1797006120000 whenElapsed 163837 app.mahmoud.muezzin}
-      tag=*walarm*:app.mahmoud.muezzin/.AdhanActivity
-        showIntent=PendingIntent{2a00d99: PendingIntentRecord{b963e86 app.mahmoud.muezzin startActivity}}
-      operation=PendingIntent{fa0985e: PendingIntentRecord{c81b43f app.mahmoud.muezzin startActivity}}
-    RTC_WAKEUP #11: Alarm{fdf210c type 0 origWhen 1797006120000 whenElapsed 163838 app.mahmoud.muezzin}
+        showIntent=PendingIntent{3d22b18: PendingIntentRecord{62dd971 app.mahmoud.muezzin startActivity}}
+      operation=PendingIntent{82c3356: PendingIntentRecord{cfa3fd7 app.mahmoud.muezzin broadcastIntent}}
+    RTC_WAKEUP #15: Alarm{7561e06 type 0 origWhen 1797007495183 whenElapsed 388619 app.mahmoud.muezzin}
+      tag=*walarm*:app.mahmoud.muezzin/.WatchdogReceiver
+      operation=PendingIntent{b74ccc7: PendingIntentRecord{a02f4 app.mahmoud.muezzin broadcastIntent}}
+    RTC_WAKEUP #31: Alarm{392df31 type 0 origWhen 1797027000183 whenElapsed 19893619 app.mahmoud.muezzin}
+      tag=*walarm*:app.mahmoud.muezzin/.AdhanReceiver
 -- alarmClock flags:
 0
 -- prefs after alarm:
-    <string name="log">11/12 18:22:31  الموضع 29 من 189 ثانية
-    <long name="lastFiredWall" value="1797006130755" />
-pid_after_t1=3473
+    <string name="log">11/12 18:41:25  الموضع 29 من 189 ثانية
+    <long name="lastFiredWall" value="1797007255148" />
+pid_after_t1=3598
 == T1_END
 == T2_START (alarm set, power save on, kill -9, power save off)
 Broadcasting: Intent { flg=0x400000 cmp=app.mahmoud.muezzin/.AdhanReceiver (has extras) }
 Broadcast completed: result=0
-pid_before=3473 pid_after_kill=7457
-pid_after_alarm=7457
-    <string name="log">11/12 18:24:10  الموضع 29 من 189 ثانية
-    <long name="lastFiredWall" value="1797006219946" />
+pid_before=3598 pid_after_kill=7339
+pid_after_alarm=7339
+    <string name="log">11/12 18:43:19  الموضع 29 من 189 ثانية
+    <long name="lastFiredWall" value="1797007368995" />
 == T2_END
 == T3_START (real prayer alarm scheduled, ultra saver, kill -9, exit, app never opened)
 == NEXT_ADHAN_EPOCH_MS 1797179160000
 clock_set_to_utc=121316232026.00 target_epoch=1797178980
 Sun Dec 13 16:23:00 UTC 2026
 Sun Dec 13 18:23:03 EET 2026
-pid_before=7457 pid_after_kill=
-power_save_off process=7712
+pid_before=7339 pid_after_kill=
+power_save_off process=7578
     <string name="log">13/12 18:26:00  تم تشغيل هذا الأذان مسبقاً، تجاهل المكرر
     <long name="lastFiredWall" value="1797179160003" />
 == T3_END
 == T4_START (reboot: alarms must re-arm by themselves)
 boot_completed=1
-    <long name="rearmWall" value="1797006566447" />
+    <long name="rearmWall" value="1797007698489" />
     <string name="rearmWhy">إعادة تشغيل النظام: android.intent.action.BOOT_COMPLETED</string>
-    <long name="lastSetWall" value="1797006566870" />
+    <long name="lastSetWall" value="1797007698555" />
 -- app alarm entries after boot:
 161
 text=""
@@ -96,7 +96,7 @@ text=""
 text=""
 text=""
 text="الحالة الآن"
-text="الأذان القادم: الفجر ٣:١٤ ص&#10;المنبه القادم مسجّل عند النظام: مسجّل ✓ ٣:١٤ ص&#10;نوع منبه الصلاة القادمة: منبه نظام (AlarmClock)&#10;نسخ المنبه المسجّلة عند النظام: ٣/٣&#10;إذن المنبهات الدقيقة: موجود ✓&#10;آخر إعادة جدولة: إعادة تشغيل النظام: android.intent.action.BOOT_COMPLETED · 11/12 16:29:26&#10;آخر منبه اتحط: 11/12 16:29:58&#10;آخر منبه وصل: 13/12 16:26:00&#10;الخدمة الأمامية: شغالة ✓&#10;شبكة الأمان (وظيفة كل ١٥ د): مسجّلة ✓"
+text="الأذان القادم: الفجر ٣:١٤ ص&#10;المنبه القادم مسجّل عند النظام: مسجّل ✓ ٣:١٤ ص&#10;نوع منبه الصلاة القادمة: منبه نظام (AlarmClock)&#10;نسخ المنبه المسجّلة عند النظام: ٣/٣&#10;إذن المنبهات الدقيقة: موجود ✓&#10;آخر إعادة جدولة: إعادة تشغيل النظام: android.intent.action.BOOT_COMPLETED · 11/12 16:48:18&#10;آخر منبه اتحط: 11/12 16:48:54&#10;آخر منبه وصل: 13/12 16:26:00&#10;الخدمة الأمامية: شغالة ✓&#10;شبكة الأمان (وظيفة كل ١٥ د): مسجّلة ✓"
 text=""
 text=""
 text="التصاريح والإعدادات"
@@ -125,7 +125,7 @@ text="&#127911;"
 text="التلاوات"
 == T4_END
 == T5_START (clock jump: TIME_SET must re-arm)
-Fri Dec 11 18:00:09 UTC 2026
+Fri Dec 11 18:19:04 UTC 2026
     <string name="rearmWhy">إعادة تشغيل النظام: android.intent.action.TIME_SET</string>
 -- app alarm entries after time change:
 161
@@ -144,8 +144,8 @@ text="كل بطاقة تفتح إعدادها · ما تتفتحش غير لما
 text=""
 text=""
 text=""
-text="ناقص خطوة واحدة"
-text="اضغط كل بطاقة وخلّيها خضراء — بضغطة واحدة."
+text="الأذان محمي ✓"
+text="كل اللي محتاجه الأذان شغّال. لو حصل إن أذان ما رنّش، افتح التشخيص وابعت صورة."
 text=""
 text=""
 text=""
@@ -186,7 +186,7 @@ text=""
 text=""
 text=""
 text="الحالة الآن"
-text="الأذان القادم: الفجر ٣:١٤ ص&#10;المنبه القادم مسجّل عند النظام: مسجّل ✓ ٣:١٤ ص&#10;نوع منبه الصلاة القادمة: منبه نظام (AlarmClock)&#10;نسخ المنبه المسجّلة عند النظام: ٣/٣&#10;إذن المنبهات الدقيقة: موجود ✓&#10;آخر إعادة جدولة: شبكة الأمان الدورية · 11/12 16:30:42&#10;آخر منبه اتحط: 11/12 16:30:52&#10;آخر منبه وصل: 13/12 16:26:00&#10;الخدمة الأمامية: شغالة ✓&#10;شبكة الأمان (وظيفة كل ١٥ د): مسجّلة ✓"
+text="الأذان القادم: الفجر ٣:١٤ ص&#10;المنبه القادم مسجّل عند النظام: مسجّل ✓ ٣:١٤ ص&#10;نوع منبه الصلاة القادمة: منبه نظام (AlarmClock)&#10;نسخ المنبه المسجّلة عند النظام: ٣/٣&#10;إذن المنبهات الدقيقة: موجود ✓&#10;آخر إعادة جدولة: شبكة الأمان الدورية · 11/12 16:49:36&#10;آخر منبه اتحط: 11/12 16:49:47&#10;آخر منبه وصل: 13/12 16:26:00&#10;الخدمة الأمامية: شغالة ✓&#10;شبكة الأمان (وظيفة كل ١٥ د): مسجّلة ✓"
 text=""
 text=""
 text="التصاريح والإعدادات"
