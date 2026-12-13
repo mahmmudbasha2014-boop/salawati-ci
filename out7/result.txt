@@ -1,197 +1,14 @@
-== START
-downloading the build under test from Drive
+== START broken-state run
 apk=salawati-2.9.apk size=13912548
 444ed35241a707b0b26ee81c23839403f54b80cfca24926426fa8922ac5b12bf  salawati-2.9.apk
 Performing Streamed Install
 Success
     versionCode=19 minSdk=26 targetSdk=33
-== T0_SETUP grant everything, open once, record the baseline
+== T0 grant everything, open once so the app has state to break
 Added: app.mahmoud.muezzin
-T0 alarms_after_force_stop=1
 Starting: Intent { cmp=app.mahmoud.muezzin/.MainActivity }
-T0 services=[KeepAliveService,] alarms=221 lastSet=1797352020000
-    RTC_WAKEUP #12: Alarm{9fa7e60 type 0 origWhen 1797154010136 whenElapsed 373977 app.mahmoud.muezzin}
-    RTC_WAKEUP #17: Alarm{c9dc0b5 type 0 origWhen 1797155280000 whenElapsed 1643841 app.mahmoud.muezzin}
-    RTC_WAKEUP #20: Alarm{e990f97 type 0 origWhen 1797155580000 whenElapsed 1943840 app.mahmoud.muezzin}
-    RTC_WAKEUP #21: Alarm{2014125 type 0 origWhen 1797155580000 whenElapsed 1943841 app.mahmoud.muezzin}
-    RTC_WAKEUP #22: Alarm{4a9caa1 type 0 origWhen 1797155820000 whenElapsed 2183841 app.mahmoud.muezzin}
-    RTC_WAKEUP #28: Alarm{f13669e type 0 origWhen 1797165300000 whenElapsed 11663841 app.mahmoud.muezzin}
-  JOB #u0a174/7001: 27408ce app.mahmoud.muezzin/.RearmJobService
--- LOG T0 after open
-    <string name="log">13/12 11:21:50  إعادة جدولة: إعادة تشغيل النظام: android.intent.action.BOOT_COMPLETED
-13/12 11:21:50  إعادة جدولة: android.intent.action.BOOT_COMPLETED
-13/12 11:21:39  إعادة جدولة: شبكة الأمان الدورية
-13/12 11:21:38  جدولة: 14 منبه · الأذان القادم الظهر 13/12 11:53
-13/12 11:21:37  جدولة: 14 منبه · الأذان القادم الظهر 13/12 11:53</string>
-== T1_START keep-alive: stop the service on purpose, does it come back by itself?
-Stopping service: Intent { cmp=app.mahmoud.muezzin/.KeepAliveService }
-Service stopped
-T1 services_right_after_stop=[]
-T1 t+10s services=[]
-T1 t+20s services=[]
-T1 t+30s services=[]
-T1 t+40s services=[]
-T1 t+50s services=[]
-T1 t+60s services=[]
-T1 t+70s services=[]
-T1 t+80s services=[]
-T1 t+90s services=[]
-T1 t+100s services=[]
-T1 t+110s services=[]
-T1 t+120s services=[]
-T1 not back after 120s -> sending the watchdog tick (the same code path the 15-min job and the watchdog alarm run)
-Broadcasting: Intent { flg=0x400000 cmp=app.mahmoud.muezzin/.WatchdogReceiver }
-Broadcast completed: result=0
-T1 after_watchdog t+10s services=[KeepAliveService,]
-T1_RESULT by watchdog tick at 10s
--- LOG T1
-    <string name="log">13/12 11:24:09  إعادة جدولة: نبضة الحماية
-13/12 11:21:50  إعادة جدولة: إعادة تشغيل النظام: android.intent.action.BOOT_COMPLETED
-13/12 11:21:50  إعادة جدولة: android.intent.action.BOOT_COMPLETED
-13/12 11:21:39  إعادة جدولة: شبكة الأمان الدورية
-13/12 11:21:38  جدولة: 14 منبه · الأذان القادم الظهر 13/12 11:53
-13/12 11:21:37  جدولة: 14 منبه · الأذان القادم الظهر 13/12 11:53</string>
-    <string name="rearmWhy">نبضة الحماية</string>
-== T1_END
-== T2_START force-stop (Android cancels alarms and blocks the app), then the user opens it again
-T2 services=[] alarms=1
-Broadcasting: Intent { flg=0x400000 cmp=app.mahmoud.muezzin/.WatchdogReceiver }
-Broadcast completed: result=0
-T2 t+60 after_watchdog services=[KeepAliveService,] alarms=221
-Starting: Intent { cmp=app.mahmoud.muezzin/.MainActivity }
-T2 after_open services=[KeepAliveService,] alarms=221 lastSet=1797352020000
-T2_RESULT REPAIRED_ON_OPEN alarms=221
--- LOG T2
-    <string name="log">13/12 11:25:24  جدولة: 14 منبه · الأذان القادم الظهر 13/12 11:53
-13/12 11:25:24  جدولة: 14 منبه · الأذان القادم الظهر 13/12 11:53
-13/12 11:24:24  إعادة جدولة: شبكة الأمان الدورية
-13/12 11:24:23  إعادة جدولة: نبضة الحماية
-13/12 11:24:09  إعادة جدولة: نبضة الحماية
-13/12 11:21:50  إعادة جدولة: إعادة تشغيل النظام: android.intent.action.BOOT_COMPLETED
-13/12 11:21:50  إعادة جدولة: android.intent.action.BOOT_COMPLETED
-13/12 11:21:39  إعادة جدولة: شبكة الأمان الدورية
-13/12 11:21:38  جدولة: 14 منبه · الأذان القادم الظهر 13/12 11:53
-13/12 11:21:37  جدولة: 14 منبه · الأذان القادم الظهر 13/12 11:53</string>
-    <string name="rearmWhy">شبكة الأمان الدورية</string>
-== T2_END
-== T3_START real adhan path: exact alarm 60s out, app in background, screen off
-Broadcasting: Intent { flg=0x400000 cmp=app.mahmoud.muezzin/.AdhanReceiver (has extras) }
-Broadcast completed: result=0
-T3 test_alarm_set=1797155580000
-T3 fired_wall=1797154009242
-T3 services=[AdhanService,KeepAliveService,] notifications=36
-    NotificationRecord(0x0daf683c: pkg=app.mahmoud.muezzin user=UserHandle{0} id=2147483647 tag=ranker_group importance=2 key=0|app.mahmoud.muezzin|2147483647|ranker_group|10174|ranker_group: Notification(channel=keep_ch2 shortcut=null contentView=null vibrate=null sound=null defaults=0x0 flags=0x702 color=0xff1a7f68 groupKey=ranker_group vis=PRIVATE))
-    NotificationRecord(0x09e0ea4b: pkg=app.mahmoud.muezzin user=UserHandle{0} id=201 tag=null importance=4 key=0|app.mahmoud.muezzin|201|null|10174: Notification(channel=alert_ch shortcut=null contentView=null vibrate=null sound=null defaults=0x0 flags=0x90 color=0xff1a7f68 category=alarm actions=1 vis=PUBLIC))
-                android.title=String (حان الآن موعد صلاة الظهر)
-                android.text=String (حان الآن موعد الصلاة · حيّ على الصلاة، حيّ على الفلاح)
-    NotificationRecord(0x0c5282d4: pkg=app.mahmoud.muezzin user=UserHandle{0} id=77 tag=null importance=2 key=0|app.mahmoud.muezzin|77|null|10174: Notification(channel=adhan_ch shortcut=null contentView=null vibrate=null sound=null defaults=0x0 flags=0x6a color=0xff1a7f68 actions=1 vis=PUBLIC))
-                android.title=String (أذان الظهر)
-                android.text=String (محمد صديق المنشاوي)
-    NotificationRecord(0x08b1f3db: pkg=app.mahmoud.muezzin user=UserHandle{0} id=78 tag=null importance=2 key=0|app.mahmoud.muezzin|78|null|10174: Notification(channel=keep_ch2 shortcut=null contentView=null vibrate=null sound=null defaults=0x0 flags=0x6a color=0xff1a7f68 vis=PRIVATE))
-                android.title=String (صلاوتي)
-                android.text=String (الصلاة القادمة: الظهر ١١:٥٣ ص)
-    NotificationRecord(0x0e98ad1f: pkg=android user=UserHandle{-1} id=2147483647 tag=ranker_group importance=2 key=-1|android|2147483647|ranker_group|1000|ranker_group: Notification(channel=DEVELOPER shortcut=null contentView=null vibrate=null sound=null defaults=0x0 flags=0x702 color=0x00000000 groupKey=ranker_group vis=PRIVATE))
-    NotificationRecord(0x043dbe35: pkg=android user=UserHandle{-1} id=19 tag=null importance=3 key=-1|android|19|null|1000: Notification(channel=PHYSICAL_KEYBOARD shortcut=null contentView=null vibrate=null sound=null defaults=0x0 flags=0x800 color=0x00000000 vis=PRIVATE))
--- LOG T3
-    <string name="log">13/12 11:27:34  جدولة: 14 منبه · الأذان القادم الظهر 13/12 11:53
-13/12 11:27:34  إعادة جدولة: فتح الشاشة
-13/12 11:26:49  جدولة: 14 منبه · الأذان القادم الظهر 13/12 11:53
-13/12 11:26:49  وصل منبه: adhan صلاة الظهر
-13/12 11:25:49  إصلاح تلقائي: منبه الظهر كان مش مسجّل عند النظام — اتسجل تاني (بالطريقة الاحتياطية)
-13/12 11:25:49  اختبار: منبه حقيقي بعد 60 ثانية
-13/12 11:25:24  جدولة: 14 منبه · الأذان القادم الظهر 13/12 11:53
-13/12 11:25:24  جدولة: 14 منبه · الأذان القادم الظهر 13/12 11:53
-13/12 11:24:24  إعادة جدولة: شبكة الأمان الدورية
-13/12 11:24:23  إعادة جدولة: نبضة الحماية
-13/12 11:24:09  إعادة جدولة: نبضة الحماية
-13/12 11:21:50  إعادة جدولة: إعادة تشغيل النظام: android.intent.action.BOOT_COMPLETED
-13/12 11:21:50  إعادة جدولة: android.intent.action.BOOT_COMPLETED
-13/12 11:21:39  إعادة جدولة: شبكة الأمان الدورية
-13/12 11:21:38  جدولة: 14 منبه · الأذان القادم الظهر 13/12 11:53
-13/12 11:21:37  جدولة: 14 منبه · الأذان القادم الظهر 13/12 11:53</string>
-T3_RESULT FIRED
-== T3_END
-== T4_START diagnostics screen, everything granted
-Starting: Intent { cmp=app.mahmoud.muezzin/.MainActivity (has extras) }
-التشخيص
-حالة كل تصريح · اضغط على السطر يفتح شاشته
-الحالة الآن
-الأذان القادم: الظهر ١١:٥٣ ص&#10;المنبه القادم مسجّل عند النظام: مسجّل ✓ ١١:٥٣ ص&#10;نوع منبه الصلاة القادمة: منبه نظام (AlarmClock)&#10;نسخ المنبه المسجّلة عند النظام: ٣/٣&#10;إذن المنبهات الدقيقة: موجود ✓&#10;آخر إعادة جدولة: فتح الشاشة · 13/12 11:27:34&#10;آخر منبه اتحط: 13/12 11:27:40&#10;آخر منبه وصل: 13/12 11:26:49&#10;الخدمة الأمامية: شغالة ✓&#10;شبكة الأمان (وظيفة كل ١٥ د): مسجّلة ✓
-&#128203; انسخ التقرير كامل
-التصاريح والإعدادات
-حماية الأذان (كل الخطوات في شاشة واحدة)
-›
-افتحها لو أي أذان ما رنّش: كل بطاقة تفتح إعدادها
-إذن الإشعارات (POST_NOTIFICATIONS)
-✓
-ممنوح
-&#128332;
-الرئيسية
-&#128214;
-المصحف
-&#127911;
-التلاوات
-&#128255;
-الأذكار
-&#128220;
-الأحاديث
-☰
-المزيد
-tap 'انسخ التقرير' at 160,364
--- REPORT_OK:
-    <string name="lastReport">تقرير صلاوتي
-الإصدار: 2.9 (19)
-الجهاز: Google sdk_gphone64_x86_64 · أندرويد 13 (SDK 33)
-النظام: sdk_gphone64_x86_64-userdebug 13 TE1A.240213.009 12342917 dev-keys
-الوقت: 13/12 11:28:02
-المدينة: أبو المطامير، البحيرة
-الأذان القادم: الظهر ١١:٥٣ ص
-نوع المنبه: منبه نظام (AlarmClock)
-النسخ المسجّلة عند النظام: 3/3
-المنبه القادم مسجّل عند النظام: ✓
-— الفحوصات —
-الإشعارات: ✓
-إذن POST_NOTIFICATIONS: ✓
-المنبهات الدقيقة: ✓
-استثناء البطارية: ✓
-تشغيل في الخلفية مقيّد: ✓ مش مقيّد
-التشغيل التلقائي (MIUI): غير مقروء برمجيًا
-الخدمة الدائمة: ✓ شغالة
-شبكة الأمان (وظيفة كل ١٥ د): ✓
-توفير الطاقة الآن: مقفول
-حزمة التشغيل عند النظام: 5
-— آخر الأحداث —
-آخر إعادة جدولة: شبكة الأمان الدورية · 13/12 11:27:41
-آخر منبه اتحط: 13/12 11:27:41
-آخر منبه وصل: 13/12 11:26:49
-13/12 11:27:41  إعادة جدولة: شبكة الأمان الدورية
-13/12 11:27:40  جدولة: 14 منبه · الأذان القادم الظهر 13/12 11:53
-13/12 11:27:40  جدولة: 14 منبه · الأذان القادم الظهر 13/12 11:53
-13/12 11:27:34  جدولة: 14 منبه · الأذان القادم الظهر 13/12 11:53
-13/12 11:27:34  إعادة جدولة: فتح الشاشة
-13/12 11:27:19  الموضع 29 من 189 ثانية
-13/12 11:26:51  بعد ثانيتين: يعمل=true الموضع=1940ms
-13/12 11:26:49  جدولة: 14 منبه · الأذان القادم الظهر 13/12 11:53
-13/12 11:26:49  مدة الأذان 189 ثانية
-13/12 11:26:49  تشغيل (منبه) الصوت 6/7 الملف minshawi
-13/12 11:26:49  خدمة الأذان بدأت (صلاة 1)
-13/12 11:26:49  وصل منبه: adhan صلاة الظهر
-13/12 11:25:49  إصلاح تلقائي: منبه الظهر كان مش مسجّل عند النظام — اتسجل تاني (بالطريقة الاحتياطية)
-13/12 11:25:49  اختبار: منبه حقيقي بعد 60 ثانية
-13/12 11:25:24  جدولة: 14 منبه · الأذان القادم الظهر 13/12 11:53
-13/12 11:25:24  جدولة: 14 منبه · الأذان القادم الظهر 13/12 11:53
-13/12 11:24:24  إعادة جدولة: شبكة الأمان الدورية
-13/12 11:24:23  إعادة جدولة: نبضة الحماية
-13/12 11:24:09  إعادة جدولة: نبضة الحماية
-13/12 11:21:50  إعادة جدولة: إعادة تشغيل النظام: android.intent.action.BOOT_COMPLETED
-13/12 11:21:50  إعادة جدولة: android.intent.action.BOOT_COMPLETED
-13/12 11:21:39  إعادة جدولة: شبكة الأمان الدورية
-13/12 11:21:38  جدولة: 14 منبه · الأذان القادم الظهر 13/12 11:53
-13/12 11:21:37  جدولة: 14 منبه · الأذان القادم الظهر 13/12 11:53
-    </string>
-</map>
-== T4_END
-== T5_START same screen with things switched off: every row must go red and name the right setting
+T0 alarms=221
+== T1 break it: notification permission off, exact alarms off, battery exemption removed
 Removed: app.mahmoud.muezzin
 Starting: Intent { cmp=app.mahmoud.muezzin/.MainActivity (has extras) }
 Let app always run in background?
@@ -200,65 +17,23 @@ Deny
 Allow
 TAP_NOT_FOUND 'انسخ التقرير'
 -- REPORT_BROKEN:
-    <string name="lastReport">تقرير صلاوتي
-الإصدار: 2.9 (19)
-الجهاز: Google sdk_gphone64_x86_64 · أندرويد 13 (SDK 33)
-النظام: sdk_gphone64_x86_64-userdebug 13 TE1A.240213.009 12342917 dev-keys
-الوقت: 13/12 11:28:02
-المدينة: أبو المطامير، البحيرة
-الأذان القادم: الظهر ١١:٥٣ ص
-نوع المنبه: منبه نظام (AlarmClock)
-النسخ المسجّلة عند النظام: 3/3
-المنبه القادم مسجّل عند النظام: ✓
-— الفحوصات —
-الإشعارات: ✓
-إذن POST_NOTIFICATIONS: ✓
-المنبهات الدقيقة: ✓
-استثناء البطارية: ✓
-تشغيل في الخلفية مقيّد: ✓ مش مقيّد
-التشغيل التلقائي (MIUI): غير مقروء برمجيًا
-الخدمة الدائمة: ✓ شغالة
-شبكة الأمان (وظيفة كل ١٥ د): ✓
-توفير الطاقة الآن: مقفول
-حزمة التشغيل عند النظام: 5
-— آخر الأحداث —
-آخر إعادة جدولة: شبكة الأمان الدورية · 13/12 11:27:41
-آخر منبه اتحط: 13/12 11:27:41
-آخر منبه وصل: 13/12 11:26:49
-13/12 11:27:41  إعادة جدولة: شبكة الأمان الدورية
-13/12 11:27:40  جدولة: 14 منبه · الأذان القادم الظهر 13/12 11:53
-13/12 11:27:40  جدولة: 14 منبه · الأذان القادم الظهر 13/12 11:53
-13/12 11:27:34  جدولة: 14 منبه · الأذان القادم الظهر 13/12 11:53
-13/12 11:27:34  إعادة جدولة: فتح الشاشة
-13/12 11:27:19  الموضع 29 من 189 ثانية
-13/12 11:26:51  بعد ثانيتين: يعمل=true الموضع=1940ms
-13/12 11:26:49  جدولة: 14 منبه · الأذان القادم الظهر 13/12 11:53
-13/12 11:26:49  مدة الأذان 189 ثانية
-13/12 11:26:49  تشغيل (منبه) الصوت 6/7 الملف minshawi
-13/12 11:26:49  خدمة الأذان بدأت (صلاة 1)
-13/12 11:26:49  وصل منبه: adhan صلاة الظهر
-13/12 11:25:49  إصلاح تلقائي: منبه الظهر كان مش مسجّل عند النظام — اتسجل تاني (بالطريقة الاحتياطية)
-13/12 11:25:49  اختبار: منبه حقيقي بعد 60 ثانية
-13/12 11:25:24  جدولة: 14 منبه · الأذان القادم الظهر 13/12 11:53
-13/12 11:25:24  جدولة: 14 منبه · الأذان القادم الظهر 13/12 11:53
-13/12 11:24:24  إعادة جدولة: شبكة الأمان الدورية
-13/12 11:24:23  إعادة جدولة: نبضة الحماية
-13/12 11:24:09  إعادة جدولة: نبضة الحماية
-13/12 11:21:50  إعادة جدولة: إعادة تشغيل النظام: android.intent.action.BOOT_COMPLETED
-13/12 11:21:50  إعادة جدولة: android.intent.action.BOOT_COMPLETED
-13/12 11:21:39  إعادة جدولة: شبكة الأمان الدورية
-13/12 11:21:38  جدولة: 14 منبه · الأذان القادم الظهر 13/12 11:53
-13/12 11:21:37  جدولة: 14 منبه · الأذان القادم الظهر 13/12 11:53
-    </string>
-</map>
-== T5_END
-== T6_START protection screen in the broken state (each card must open its own setting)
-Starting: Intent { cmp=app.mahmoud.muezzin/.MainActivity (has extras) }
-Warning: Activity not started, intent has been delivered to currently running top-most instance.
+== T1_END
+== T2 tapping a red row must open the right settings screen
+TAP_NOT_FOUND 'المنبهات الدقيقة'
 Let app always run in background?
 Allowing صلاوتي to always run in the background may reduce battery life. &#10;&#10;You can change this later from Settings &gt; Apps.
 Deny
 Allow
-== T6_END
+TAP_NOT_FOUND 'استثناء من توفير البطارية'
+Allow ‎‫صلاوتي‬‎ to send you notifications?
+Allow
+Don’t allow
+== T2_END
+== T3 protection screen in the broken state
+Starting: Intent { cmp=app.mahmoud.muezzin/.MainActivity (has extras) }
+Allow ‎‫صلاوتي‬‎ to send you notifications?
+Allow
+Don’t allow
+== T3_END
 == CRASH_CHECK
 == DONE
