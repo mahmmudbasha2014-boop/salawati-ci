@@ -1,33 +1,52 @@
 == START saver-on -> saver-off -> adhan
-175e832d074362a468d662b014273e4f2f6d41d3289eb35b286f1fbba1227172  salawati-2.9.apk
-Performing Incremental Install
+444ed35241a707b0b26ee81c23839403f54b80cfca24926426fa8922ac5b12bf  2-salawati-2.9-draft.apk
 Performing Streamed Install
-adb: failed to install salawati-2.9.apk: Failure [INSTALL_PARSE_FAILED_NOT_APK: Failed to parse /data/app/vmdl1724403786.tmp/base.apk: Failed to load asset path /data/app/vmdl1724403786.tmp/base.apk]
-
-Error: No UID for app.mahmoud.muezzin in user 0
-Unknown package: app.mahmoud.muezzin
-Error: No UID for app.mahmoud.muezzin in user 0
+Success
+    versionCode=19 minSdk=26 targetSdk=33
+Added: app.mahmoud.muezzin
 == T0 open once so the app schedules and registers its watcher
 Starting: Intent { cmp=app.mahmoud.muezzin/.MainActivity }
-Error type 3
-Error: Activity class {app.mahmoud.muezzin/app.mahmoud.muezzin.MainActivity} does not exist.
-T0 services=[] alarms=0
+T0 services=[KeepAliveService,] alarms=203
 == T1 saver ON, real alarm 90s out, then the app is killed and the screen goes off
 T1 saver=1   mSettingBatterySaverEnabled=true
 Broadcasting: Intent { flg=0x400000 cmp=app.mahmoud.muezzin/.AdhanReceiver (has extras) }
 Broadcast completed: result=0
-T1 alarm_for= now_ms=1797250911122
-kill: missing argument (see "kill --help")
-T1 killed= alive_now=[] saver=1
+T1 alarm_for=1797438420000 now_ms=1797251849261
+T1 killed=3961 alive_now=[] saver=1
 == T2 saver OFF 40 seconds later, app still dead, screen still off
-T2 saver=0   mSettingBatterySaverEnabled=false app_alive=[]
+T2 saver=0   mSettingBatterySaverEnabled=false app_alive=[6411]
 -- LOG T2 right after saver off
+    <string name="log">14/12 14:37:26  اختبار: منبه حقيقي بعد 59 ثانية
+14/12 14:37:03  إعادة جدولة: إعادة تشغيل النظام: android.intent.action.BOOT_COMPLETED
+14/12 14:37:03  إعادة جدولة: android.intent.action.BOOT_COMPLETED
+14/12 14:36:51  إعادة جدولة: شبكة الأمان الدورية
+14/12 14:36:50  جدولة: 13 منبه · الأذان القادم العصر 14/12 14:40
+14/12 14:36:50  جدولة: 13 منبه · الأذان القادم العصر 14/12 14:40</string>
+    <string name="rearmWhy">إعادة تشغيل النظام: android.intent.action.BOOT_COMPLETED</string>
 == T3 wait for the alarm time and see what happened
-T3 fired_wall=
-T3 app_alive=[] services=[]
-                android.title=String (Configure physical keyboard)
-                android.title=String (Serial console enabled)
+T3 fired_wall=1797252000018
+T3 app_alive=[6411] services=[AdhanService,KeepAliveService,]
+                android.title=String (حان الآن موعد صلاة العصر)
+                android.title=String (حان الآن موعد صلاة الظهر)
+                android.title=String (أذان العصر)
+                android.title=String (صلاوتي)
 -- LOG T3 after the alarm time
-RESULT DID_NOT_FIRE
+14/12 14:40:00  وصل منبه: adhan صلاة العصر
+14/12 14:39:56  الموضع 89 من 189 ثانية
+14/12 14:39:26  الموضع 59 من 189 ثانية
+14/12 14:38:56  الموضع 29 من 189 ثانية
+14/12 14:38:28  بعد ثانيتين: يعمل=true الموضع=1867ms
+14/12 14:38:26  جدولة: 13 منبه · الأذان القادم العصر 14/12 14:40
+14/12 14:38:26  جدولة: 13 منبه · الأذان القادم العصر 14/12 14:40
+14/12 14:38:26  تشغيل (منبه) الصوت 6/7 الملف minshawi
+14/12 14:38:26  خدمة الأذان بدأت (صلاة 1)
+14/12 14:38:26  وصل منبه: adhan صلاة الظهر
+14/12 14:37:26  اختبار: منبه حقيقي بعد 59 ثانية
+14/12 14:37:03  إعادة جدولة: إعادة تشغيل النظام: android.intent.action.BOOT_COMPLETED
+14/12 14:37:03  إعادة جدولة: android.intent.action.BOOT_COMPLETED
+14/12 14:36:51  إعادة جدولة: شبكة الأمان الدورية
+14/12 14:36:50  جدولة: 13 منبه · الأذان القادم العصر 14/12 14:40
+14/12 14:36:50  جدولة: 13 منبه · الأذان القادم العصر 14/12 14:40</string>
+RESULT FIRED_AFTER_SAVER_OFF
 == CRASH_CHECK
 == DONE
