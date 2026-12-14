@@ -12,15 +12,13 @@ T1 bar=0
 Broadcasting: Intent { flg=0x400000 cmp=app.mahmoud.muezzin/.AdhanReceiver (has extras) }
 Broadcast completed: result=0
 -- LOG repair
-14/12 18:56:25  وصل منبه: adhan صلاة الظهر
-14/12 18:55:25  إصلاح تلقائي: منبه الفجر كان مش مسجّل عند النظام — اتسجل تاني (بالطريقة الاحتياطية)
-T2 repair_pending=name="repairPending" value="1797267325129"
+14/12 19:14:55  وصل منبه: adhan صلاة الظهر
+14/12 19:13:55  إصلاح تلقائي: منبه الفجر كان مش مسجّل عند النظام — اتسجل تاني (بالطريقة الاحتياطية)
+T2 repair_pending=name="repairPending" value="1797268435822"
 Starting: Intent { cmp=app.mahmoud.muezzin/.MainActivity }
-Warning: Activity not started, its current task has been brought to the front
 T2 bar=0
 == T3 open again: the same gap must not show the bar twice
 Starting: Intent { cmp=app.mahmoud.muezzin/.MainActivity }
-Warning: Activity not started, its current task has been brought to the front
 T3 bar=0
 == T4 diagnostics, everything granted: one card that says it is all good
 Starting: Intent { cmp=app.mahmoud.muezzin/.MainActivity (has extras) }
@@ -33,27 +31,8 @@ Don’t allow
 == T6 the protection screen draws the three steps
 Starting: Intent { cmp=app.mahmoud.muezzin/.MainActivity (has extras) }
 Warning: Activity not started, intent has been delivered to currently running top-most instance.
-التشخيص
-حالة كل تصريح · اضغط على السطر يفتح شاشته
-الحالة الآن
-الأذان القادم: الفجر ٥:١٦ ص&#10;المنبه القادم مسجّل عند النظام: مسجّل ✓ ٥:١٦ ص&#10;نوع منبه الصلاة القادمة: منبه نظام (AlarmClock)&#10;نسخ المنبه المسجّلة عند النظام: ٣/٣&#10;إذن المنبهات الدقيقة: موجود ✓&#10;آخر إعادة جدولة: إعادة تشغيل النظام: android.intent.action.BOOT_COMPLETED · 14/12 18:54:44&#10;آخر منبه اتحط: 14/12 18:58:27&#10;آخر منبه وصل: 14/12 18:56:25&#10;الخدمة الأمامية: شغالة ✓&#10;شبكة الأمان (وظيفة كل ١٥ د): مسجّلة ✓
-&#128203; انسخ التقرير كامل
-التصاريح والإعدادات
-الخطوة الجاية
-اسمح بالإشعارات
-من غير الإشعارات مفيش تنبيه للصلاة خالص. دي أهم خطوة.
-اسمح دلوقتي
-&#128332;
-الرئيسية
-&#128214;
-المصحف
-&#127911;
-التلاوات
-&#128255;
-الأذكار
-&#128220;
-الأحاديث
-☰
-المزيد
+Allow ‎‫صلاوتي‬‎ to send you notifications?
+Allow
+Don’t allow
 == CRASH_CHECK
 == DONE
