@@ -1,169 +1,42 @@
-== START 2.10 banner + next-step
+== START 2.10 bar + next-step
 apk=salawati-2.10.apk size=13916644
-2f6e73fdb5fb29ad6b6e181a0b15190b5298e1079b818613eb3cd1dd57c51ca9  salawati-2.10.apk
+d4e80d0794a228c823eb1db9df6987da0bbba8285b801db8fbf57ca9461190eb  salawati-2.10.apk
 Performing Streamed Install
 Success
     versionCode=20 minSdk=26 targetSdk=33
 Added: app.mahmoud.muezzin
-== T1 open once: no gap yet, so NO banner
+== T1 first open: the protection screen, and NO bar (no gap yet)
 Starting: Intent { cmp=app.mahmoud.muezzin/.MainActivity }
-حماية الأذان
-كل بطاقة تفتح إعدادها · ما تتفتحش غير لما تبقى خضراء
-الأذان محمي ✓
-كل اللي محتاجه الأذان شغّال. لو حصل إن أذان ما رنّش، افتح التشخيص وابعت صورة.
-١
-&#128276;
-الإشعارات
-←
-٢
-&#128640;
-التشغيل التلقائي
-←
-٣
-&#128274;
-قفل التطبيق
-&#128276;
-الإشعارات
-مسموحة
-✓
-⏰
-المنبهات الدقيقة
-مسموحة
-✓
-&#128267;
-البطارية: بدون قيود
-التطبيق مستثنى
-✓
-⛔
-مش مقيّد في الخلفية
-&#128332;
-الرئيسية
-&#128214;
-المصحف
-&#127911;
-التلاوات
-&#128255;
-الأذكار
-&#128220;
-الأحاديث
-☰
-المزيد
-T1 banner_present=0
-== T2 create a gap: a test alarm becomes the next alarm, so the prayer alarm is 'missing' and gets repaired
+T1 bar=0
+== T2 make a real gap: a test alarm becomes the next alarm, so the prayer alarm is missing and gets repaired
 Broadcasting: Intent { flg=0x400000 cmp=app.mahmoud.muezzin/.AdhanReceiver (has extras) }
 Broadcast completed: result=0
-Starting: Intent { cmp=app.mahmoud.muezzin/.MainActivity }
-Warning: Activity not started, intent has been delivered to currently running top-most instance.
 -- LOG repair
-    <string name="log">14/12 18:36:45  إصلاح تلقائي: منبه الفجر كان مش مسجّل عند النظام — اتسجل تاني (بالطريقة الاحتياطية)
-14/12 18:36:34  إعادة جدولة: إعادة تشغيل النظام: android.intent.action.BOOT_COMPLETED
-14/12 18:36:34  إعادة جدولة: android.intent.action.BOOT_COMPLETED
-14/12 18:36:07  إعادة جدولة: شبكة الأمان الدورية
-14/12 18:36:06  جدولة: 10 منبه · الأذان القادم الفجر 15/12 05:16
-14/12 18:36:06  جدولة: 10 منبه · الأذان القادم الفجر 15/12 05:16</string>
-T2 repair_pending=name="repairPending" value="1797266205020"
-حماية الأذان
-كل بطاقة تفتح إعدادها · ما تتفتحش غير لما تبقى خضراء
-الأذان محمي ✓
-كل اللي محتاجه الأذان شغّال. لو حصل إن أذان ما رنّش، افتح التشخيص وابعت صورة.
-١
-&#128276;
-الإشعارات
-←
-٢
-&#128640;
-التشغيل التلقائي
-←
-٣
-&#128274;
-قفل التطبيق
-&#128276;
-الإشعارات
-مسموحة
-✓
-⏰
-المنبهات الدقيقة
-مسموحة
-✓
-&#128267;
-البطارية: بدون قيود
-التطبيق مستثنى
-✓
-⛔
-مش مقيّد في الخلفية
-&#128332;
-الرئيسية
-&#128214;
-المصحف
-&#127911;
-التلاوات
-&#128255;
-الأذكار
-&#128220;
-الأحاديث
-☰
-المزيد
-T2 banner_present=0
-== T3 open again: the same gap must NOT show the banner twice
+14/12 18:56:25  وصل منبه: adhan صلاة الظهر
+14/12 18:55:25  إصلاح تلقائي: منبه الفجر كان مش مسجّل عند النظام — اتسجل تاني (بالطريقة الاحتياطية)
+T2 repair_pending=name="repairPending" value="1797267325129"
 Starting: Intent { cmp=app.mahmoud.muezzin/.MainActivity }
 Warning: Activity not started, its current task has been brought to the front
-T3 banner_present=0
-== T4 diagnostics: everything granted -> one card saying it is all good
+T2 bar=0
+== T3 open again: the same gap must not show the bar twice
+Starting: Intent { cmp=app.mahmoud.muezzin/.MainActivity }
+Warning: Activity not started, its current task has been brought to the front
+T3 bar=0
+== T4 diagnostics, everything granted: one card that says it is all good
 Starting: Intent { cmp=app.mahmoud.muezzin/.MainActivity (has extras) }
 Warning: Activity not started, intent has been delivered to currently running top-most instance.
-حماية الأذان
-كل بطاقة تفتح إعدادها · ما تتفتحش غير لما تبقى خضراء
-الأذان محمي ✓
-كل اللي محتاجه الأذان شغّال. لو حصل إن أذان ما رنّش، افتح التشخيص وابعت صورة.
-١
-&#128276;
-الإشعارات
-←
-٢
-&#128640;
-التشغيل التلقائي
-←
-٣
-&#128274;
-قفل التطبيق
-&#128276;
-الإشعارات
-مسموحة
-✓
-⏰
-المنبهات الدقيقة
-مسموحة
-✓
-&#128267;
-البطارية: بدون قيود
-التطبيق مستثنى
-✓
-⛔
-مش مقيّد في الخلفية
-&#128332;
-الرئيسية
-&#128214;
-المصحف
-&#127911;
-التلاوات
-&#128255;
-الأذكار
-&#128220;
-الأحاديث
-☰
-المزيد
-== T5 diagnostics with notifications revoked -> the one card must say: allow notifications
+== T5 notifications revoked: the one card must say «اسمح بالإشعارات»
 Starting: Intent { cmp=app.mahmoud.muezzin/.MainActivity (has extras) }
 Allow ‎‫صلاوتي‬‎ to send you notifications?
 Allow
 Don’t allow
-== T6 the protection screen shows the three steps as pictures
+== T6 the protection screen draws the three steps
 Starting: Intent { cmp=app.mahmoud.muezzin/.MainActivity (has extras) }
 Warning: Activity not started, intent has been delivered to currently running top-most instance.
 التشخيص
 حالة كل تصريح · اضغط على السطر يفتح شاشته
 الحالة الآن
-الأذان القادم: الفجر ٥:١٦ ص&#10;المنبه القادم مسجّل عند النظام: مسجّل ✓ ٥:١٦ ص&#10;نوع منبه الصلاة القادمة: منبه نظام (AlarmClock)&#10;نسخ المنبه المسجّلة عند النظام: ٣/٣&#10;إذن المنبهات الدقيقة: موجود ✓&#10;آخر إعادة جدولة: إعادة تشغيل النظام: android.intent.action.BOOT_COMPLETED · 14/12 18:36:34&#10;آخر منبه اتحط: 14/12 18:38:31&#10;آخر منبه وصل: 14/12 18:37:44&#10;الخدمة الأمامية: شغالة ✓&#10;شبكة الأمان (وظيفة كل ١٥ د): مسجّلة ✓
+الأذان القادم: الفجر ٥:١٦ ص&#10;المنبه القادم مسجّل عند النظام: مسجّل ✓ ٥:١٦ ص&#10;نوع منبه الصلاة القادمة: منبه نظام (AlarmClock)&#10;نسخ المنبه المسجّلة عند النظام: ٣/٣&#10;إذن المنبهات الدقيقة: موجود ✓&#10;آخر إعادة جدولة: إعادة تشغيل النظام: android.intent.action.BOOT_COMPLETED · 14/12 18:54:44&#10;آخر منبه اتحط: 14/12 18:58:27&#10;آخر منبه وصل: 14/12 18:56:25&#10;الخدمة الأمامية: شغالة ✓&#10;شبكة الأمان (وظيفة كل ١٥ د): مسجّلة ✓
 &#128203; انسخ التقرير كامل
 التصاريح والإعدادات
 الخطوة الجاية
