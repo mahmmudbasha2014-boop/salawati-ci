@@ -52,19 +52,20 @@ sleep 75
 echo "-- LOG repair" >> result.txt
 prefs | sed 's/&#10;/\n/g' | grep -E 'إصلاح تلقائي|وصل منبه' | tail -5 >> result.txt
 echo "T2 repair_pending=$(prefs | grep -o 'name=\"repairPending\" value=\"[0-9]*\"' | head -1)" >> result.txt
-adb shell input keyevent KEYCODE_BACK
+adb shell am force-stop $PKG
 sleep 4
 adb shell am start -n $PKG/.MainActivity >> result.txt 2>&1
-sleep 18
+sleep 20
 dumpui >> result.txt
 echo "T2 bar=$(banner)" >> result.txt
 adb exec-out screencap -p > t2_home_bar.png
 
 echo "== T3 open again: the same gap must not show the bar twice" >> result.txt
-adb shell input keyevent KEYCODE_BACK
+adb shell am force-stop $PKG
 sleep 4
 adb shell am start -n $PKG/.MainActivity >> result.txt 2>&1
-sleep 15
+sleep 18
+dumpui >> result.txt
 echo "T3 bar=$(banner)" >> result.txt
 adb exec-out screencap -p > t3_home_again.png
 
@@ -77,16 +78,16 @@ adb exec-out screencap -p > t4_diag_ok.png
 echo "== T5 notifications revoked: the one card must say «اسمح بالإشعارات»" >> result.txt
 adb shell pm revoke $PKG android.permission.POST_NOTIFICATIONS >> result.txt 2>&1
 adb shell cmd appops set $PKG POST_NOTIFICATION ignore >> result.txt 2>&1
-adb shell input keyevent KEYCODE_BACK
-sleep 4
+adb shell am force-stop $PKG
+sleep 3
 adb shell am start -n $PKG/.MainActivity --ez diag true >> result.txt 2>&1
 sleep 14
 dumpui >> result.txt
 adb exec-out screencap -p > t5_diag_next_step.png
 
 echo "== T6 the protection screen draws the three steps" >> result.txt
-adb shell input keyevent KEYCODE_BACK
-sleep 4
+adb shell am force-stop $PKG
+sleep 3
 adb shell am start -n $PKG/.MainActivity --es screen guard >> result.txt 2>&1
 sleep 14
 dumpui >> result.txt
