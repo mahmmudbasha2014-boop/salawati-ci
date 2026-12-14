@@ -1,10 +1,11 @@
 #!/bin/bash
-# Salawati 2.10: the repair bar (once per gap), the single next-step card, the drawn steps strip.
+# Salawati 2.10 v4: the repair bar. uiautomator can't dump a screen that ticks every second,
+# so the app's own flag (repairPending) plus screenshots are the evidence.
 set +e
 P=/data/data/app.mahmoud.muezzin/shared_prefs/muezzin.xml
 PKG=app.mahmoud.muezzin
 APK=$(ls *salawati-2.10*.apk 2>/dev/null | head -1)
-echo "== START 2.10 bar + next-step" > result.txt
+echo "== START 2.10 v4 bar" > result.txt
 if [ -z "$APK" ]; then
   APK=salawati-2.10.apk
   curl -sSL -o "$APK" "https://drive.usercontent.google.com/download?id=1fsKZUbbor8L1oo8Z2w-2-EQMI0r--eqM&export=download&confirm=t"
@@ -29,68 +30,58 @@ adb shell cmd appops set $PKG POST_NOTIFICATION allow >> result.txt 2>&1
 adb shell dumpsys deviceidle whitelist +$PKG >> result.txt 2>&1
 adb shell cmd appops set $PKG SCHEDULE_EXACT_ALARM allow >> result.txt 2>&1
 prefs() { adb shell cat $P 2>/dev/null; }
-dumpui() {
-  adb shell uiautomator dump --compressed /sdcard/u.xml >/dev/null 2>&1
-  adb shell cat /sdcard/u.xml 2>/dev/null | tr '>' '\n' | grep -o 'text="[^"]*"' | sed 's/text=//' | tr -d '"' | grep -v '^$' | head -45
-}
-banner() { dumpui | grep -c 'الأذان كان ممكن يفوتك'; }
+pending() { prefs | grep -o 'name="repairPending" value="[0-9]*"' | head -1 | grep -o '[0-9]*'; }
 
-echo "== T1 first open: the protection screen, and NO bar (no gap yet)" >> result.txt
+echo "== T1 first open: no gap yet, so nothing pending and no bar" >> result.txt
 adb shell am force-stop $PKG
 sleep 3
 adb shell am start -n $PKG/.MainActivity >> result.txt 2>&1
-sleep 22
-adb shell input keyevent KEYCODE_BACK
-sleep 4
-dumpui >> result.txt
-echo "T1 bar=$(banner)" >> result.txt
+sleep 24
+echo "T1 pending=[$(pending)]" >> result.txt
 adb exec-out screencap -p > t1_home_no_bar.png
 
-echo "== T2 make a real gap: a test alarm becomes the next alarm, so the prayer alarm is missing and gets repaired" >> result.txt
+echo "== T2 create a real gap, then open the app fresh" >> result.txt
 adb shell am broadcast -n $PKG/.AdhanReceiver --es type selftest >> result.txt 2>&1
 sleep 75
-echo "-- LOG repair" >> result.txt
-prefs | sed 's/&#10;/\n/g' | grep -E 'إصلاح تلقائي|وصل منبه' | tail -5 >> result.txt
-echo "T2 repair_pending=$(prefs | grep -o 'name=\"repairPending\" value=\"[0-9]*\"' | head -1)" >> result.txt
+echo "-- repair log" >> result.txt
+prefs | sed 's/&#10;/\n/g' | grep -E 'إصلاح تلقائي' | tail -2 >> result.txt
+echo "T2 pending_before_open=[$(pending)]" >> result.txt
 adb shell am force-stop $PKG
 sleep 4
 adb shell am start -n $PKG/.MainActivity >> result.txt 2>&1
-sleep 20
-dumpui >> result.txt
-echo "T2 bar=$(banner)" >> result.txt
+sleep 22
+echo "T2 pending_after_open=[$(pending)]" >> result.txt
 adb exec-out screencap -p > t2_home_bar.png
 
 echo "== T3 open again: the same gap must not show the bar twice" >> result.txt
 adb shell am force-stop $PKG
 sleep 4
 adb shell am start -n $PKG/.MainActivity >> result.txt 2>&1
-sleep 18
-dumpui >> result.txt
-echo "T3 bar=$(banner)" >> result.txt
+sleep 20
+echo "T3 pending_after_open=[$(pending)]" >> result.txt
 adb exec-out screencap -p > t3_home_again.png
 
-echo "== T4 diagnostics, everything granted: one card that says it is all good" >> result.txt
+echo "== T4 diagnostics, everything granted" >> result.txt
+adb shell am force-stop $PKG
+sleep 3
 adb shell am start -n $PKG/.MainActivity --ez diag true >> result.txt 2>&1
-sleep 14
-dumpui >> result.txt
+sleep 16
 adb exec-out screencap -p > t4_diag_ok.png
 
-echo "== T5 notifications revoked: the one card must say «اسمح بالإشعارات»" >> result.txt
+echo "== T5 diagnostics with notifications revoked: the single card must say «اسمح بالإشعارات»" >> result.txt
 adb shell pm revoke $PKG android.permission.POST_NOTIFICATIONS >> result.txt 2>&1
 adb shell cmd appops set $PKG POST_NOTIFICATION ignore >> result.txt 2>&1
 adb shell am force-stop $PKG
 sleep 3
 adb shell am start -n $PKG/.MainActivity --ez diag true >> result.txt 2>&1
-sleep 14
-dumpui >> result.txt
+sleep 16
 adb exec-out screencap -p > t5_diag_next_step.png
 
-echo "== T6 the protection screen draws the three steps" >> result.txt
+echo "== T6 the protection screen with the three drawn steps" >> result.txt
 adb shell am force-stop $PKG
 sleep 3
 adb shell am start -n $PKG/.MainActivity --es screen guard >> result.txt 2>&1
-sleep 14
-dumpui >> result.txt
+sleep 16
 adb exec-out screencap -p > t6_guard_steps.png
 
 echo "== CRASH_CHECK" >> result.txt
