@@ -1,38 +1,30 @@
-== START 2.10 bar + next-step
+== START 2.10 v4 bar
 apk=salawati-2.10.apk size=13916644
 d4e80d0794a228c823eb1db9df6987da0bbba8285b801db8fbf57ca9461190eb  salawati-2.10.apk
 Performing Streamed Install
 Success
     versionCode=20 minSdk=26 targetSdk=33
 Added: app.mahmoud.muezzin
-== T1 first open: the protection screen, and NO bar (no gap yet)
+== T1 first open: no gap yet, so nothing pending and no bar
 Starting: Intent { cmp=app.mahmoud.muezzin/.MainActivity }
-T1 bar=0
-== T2 make a real gap: a test alarm becomes the next alarm, so the prayer alarm is missing and gets repaired
+T1 pending=[]
+== T2 create a real gap, then open the app fresh
 Broadcasting: Intent { flg=0x400000 cmp=app.mahmoud.muezzin/.AdhanReceiver (has extras) }
 Broadcast completed: result=0
--- LOG repair
-14/12 19:14:55  وصل منبه: adhan صلاة الظهر
-14/12 19:13:55  إصلاح تلقائي: منبه الفجر كان مش مسجّل عند النظام — اتسجل تاني (بالطريقة الاحتياطية)
-T2 repair_pending=name="repairPending" value="1797268435822"
+-- repair log
+14/12 19:29:35  إصلاح تلقائي: منبه الفجر كان مش مسجّل عند النظام — اتسجل تاني (بالطريقة الاحتياطية)
+T2 pending_before_open=[1797269375972]
 Starting: Intent { cmp=app.mahmoud.muezzin/.MainActivity }
-T2 bar=0
+T2 pending_after_open=[]
 == T3 open again: the same gap must not show the bar twice
 Starting: Intent { cmp=app.mahmoud.muezzin/.MainActivity }
-T3 bar=0
-== T4 diagnostics, everything granted: one card that says it is all good
+T3 pending_after_open=[]
+== T4 diagnostics, everything granted
+Starting: Intent { cmp=app.mahmoud.muezzin/.MainActivity (has extras) }
+== T5 diagnostics with notifications revoked: the single card must say «اسمح بالإشعارات»
+Starting: Intent { cmp=app.mahmoud.muezzin/.MainActivity (has extras) }
+== T6 the protection screen with the three drawn steps
 Starting: Intent { cmp=app.mahmoud.muezzin/.MainActivity (has extras) }
 Warning: Activity not started, intent has been delivered to currently running top-most instance.
-== T5 notifications revoked: the one card must say «اسمح بالإشعارات»
-Starting: Intent { cmp=app.mahmoud.muezzin/.MainActivity (has extras) }
-Allow ‎‫صلاوتي‬‎ to send you notifications?
-Allow
-Don’t allow
-== T6 the protection screen draws the three steps
-Starting: Intent { cmp=app.mahmoud.muezzin/.MainActivity (has extras) }
-Warning: Activity not started, intent has been delivered to currently running top-most instance.
-Allow ‎‫صلاوتي‬‎ to send you notifications?
-Allow
-Don’t allow
 == CRASH_CHECK
 == DONE
