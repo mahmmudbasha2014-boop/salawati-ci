@@ -1,0 +1,82 @@
+name: emu-211
+on: workflow_dispatch
+permissions:
+  contents: write
+jobs:
+  t:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: kvm
+        run: |
+          echo 'KERNEL=="kvm", GROUP="kvm", MODE="0666", OPTIONS+="static_node=kvm"' | sudo tee /etc/udev/rules.d/99-kvm4all.rules
+          sudo udevadm control --reload-rules && sudo udevadm trigger --name-match=kvm
+      - name: apk
+        run: |
+          curl -sL "https://drive.usercontent.google.com/download?id=1X8Y2dsIckeqab-TEut4mblkphDCgjp2i&export=download&confirm=t" -o app.apk
+          ls -l app.apk
+          sha256sum app.apk
+      - name: emu
+        uses: reactivecircus/android-emulator-runner@v2
+        with:
+          api-level: 33
+          arch: x86_64
+          target: google_apis
+          emulator-options: -no-window -gpu swiftshader_indirect -noaudio -no-boot-anim -camera-back none
+          script: |
+            echo "== START" > result211.txt
+            adb wait-for-device
+            adb root >/dev/null 2>&1 || true
+            sleep 6
+            adb wait-for-device
+            adb shell setprop persist.sys.timezone Africa/Cairo
+            adb install -r app.apk >> result211.txt 2>&1
+            echo "== VERSION" >> result211.txt
+            adb shell dumpsys package app.mahmoud.muezzin | grep -E "versionCode|versionName" | head -3 >> result211.txt
+            adb shell pm grant app.mahmoud.muezzin android.permission.POST_NOTIFICATIONS >> result211.txt 2>&1
+            adb shell am start -n app.mahmoud.muezzin/.MainActivity >> result211.txt 2>&1
+            sleep 20
+            echo "== SERVICES_AFTER_OPEN" >> result211.txt
+            adb shell dumpsys activity services app.mahmoud.muezzin 2>&1 | grep -iE "KeepAlive|ServiceRecord" | head -6 >> result211.txt
+            adb shell am force-stop app.mahmoud.muezzin
+            sleep 3
+            echo "== SERVICES_AFTER_FORCESTOP" >> result211.txt
+            adb shell dumpsys activity services app.mahmoud.muezzin 2>&1 | grep -iE "KeepAlive|ServiceRecord" | head -6 >> result211.txt
+            echo "== REBOOT" >> result211.txt
+            adb reboot
+            adb wait-for-device
+            sleep 60
+            adb shell dumpsys package app.mahmoud.muezzin | grep -E "versionCode" | head -1 >> result211.txt
+            echo "== SERVICES_AFTER_BOOT" >> result211.txt
+            adb shell dumpsys activity services app.mahmoud.muezzin 2>&1 | grep -iE "KeepAlive|ServiceRecord" | head -8 >> result211.txt
+            echo "== ALARMS_AFTER_BOOT" >> result211.txt
+            adb shell dumpsys alarm 2>&1 | grep -i muezzin | head -10 >> result211.txt
+            adb shell settings put global low_power 1
+            adb shell input keyevent KEYCODE_HOME
+            sleep 2
+            adb shell input keyevent KEYCODE_SLEEP
+            sleep 2
+            echo "== FIRE_RECEIVER" >> result211.txt
+            adb shell am broadcast -n app.mahmoud.muezzin/.AdhanReceiver --es type adhan --ei prayer 1 --el time 0 >> result211.txt 2>&1
+            sleep 30
+            echo "== NOTIF_AFTER_FIRE" >> result211.txt
+            adb shell dumpsys notification --noredact 2>&1 | grep -i muezzin | head -12 >> result211.txt
+            echo "== AUDIO" >> result211.txt
+            adb shell dumpsys audio 2>&1 | grep -i muezzin | head -8 >> result211.txt
+            echo "== LOG" >> result211.txt
+            adb shell cat /data/data/app.mahmoud.muezzin/files/log.txt >> result211.txt 2>&1
+            echo "== LOGCAT" >> result211.txt
+            adb logcat -d 2>&1 | grep -iE "muezzin|Adhan|MediaPlayer|FATAL" | tail -40 >> result211.txt
+      - name: save
+        if: always()
+        run: |
+          git config user.email ci@local
+          git config user.name ci
+          git add result211.txt || true
+          git commit -m "emu-211 result" || true
+          git push || true
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: result211
+          path: result211.txt
