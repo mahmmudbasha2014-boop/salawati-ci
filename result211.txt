@@ -6,105 +6,43 @@ Success
     versionName=2.11
 Starting: Intent { cmp=app.mahmoud.muezzin/.MainActivity }
 == SERVICES_AFTER_OPEN
-  * ServiceRecord{3ed5b44 u0 app.mahmoud.muezzin/.KeepAliveService}
+  * ServiceRecord{21a7627 u0 app.mahmoud.muezzin/.KeepAliveService}
     intent={cmp=app.mahmoud.muezzin/.KeepAliveService}
     infoAllowStartForeground=[callingPackage: app.mahmoud.muezzin; callingUid: 10174; uidState: TOP ; intent: Intent { cmp=app.mahmoud.muezzin/.KeepAliveService }; code:PROC_STATE_TOP; tempAllowListReason:<null>; targetSdkVersion:33; callerTargetSdkVersion:33; startForegroundCount:0; bindFromPackage:null]
 == SERVICES_AFTER_FORCESTOP
 == REBOOT
     versionCode=21 minSdk=26 targetSdk=33
 == SERVICES_AFTER_BOOT
-  * ServiceRecord{c74cd42 u0 app.mahmoud.muezzin/.KeepAliveService}
+  * ServiceRecord{37f8021 u0 app.mahmoud.muezzin/.KeepAliveService}
     intent={cmp=app.mahmoud.muezzin/.KeepAliveService}
     infoAllowStartForeground=[callingPackage: app.mahmoud.muezzin; callingUid: 10174; uidState: TRNB; intent: Intent { cmp=app.mahmoud.muezzin/.KeepAliveService }; code:BOOT_COMPLETED; tempAllowListReason:<broadcast:1000:android.intent.action.BOOT_COMPLETED,reason:,reasonCode:BOOT_COMPLETED,duration:20000,callingUid:1000>; targetSdkVersion:33; callerTargetSdkVersion:33; startForegroundCount:0; bindFromPackage:null]
 == ALARMS_AFTER_BOOT
-    RTC_WAKEUP #14: Alarm{b783fd4 type 0 origWhen 1797430049747 whenElapsed 335109 app.mahmoud.muezzin}
+    RTC_WAKEUP #11: Alarm{7d7e87d type 0 origWhen 1797430375623 whenElapsed 343417 app.mahmoud.muezzin}
       tag=*walarm*:app.mahmoud.muezzin/.WatchdogReceiver
-      operation=PendingIntent{79df57d: PendingIntentRecord{abbcc72 app.mahmoud.muezzin broadcastIntent}}
-    RTC_WAKEUP #21: Alarm{86d98b3 type 0 origWhen 1797432840000 whenElapsed 3125363 app.mahmoud.muezzin}
+      operation=PendingIntent{d724372: PendingIntentRecord{65fa3c3 app.mahmoud.muezzin broadcastIntent}}
+    RTC_WAKEUP #20: Alarm{5547e7a type 0 origWhen 1797432840000 whenElapsed 2807795 app.mahmoud.muezzin}
       tag=*walarm*:app.mahmoud.muezzin/.AdhanReceiver
-      operation=PendingIntent{8a2be70: PendingIntentRecord{df165e9 app.mahmoud.muezzin broadcastIntent}}
-    RTC_WAKEUP #22: Alarm{80b926e type 0 origWhen 1797433140000 whenElapsed 3425363 app.mahmoud.muezzin}
+      operation=PendingIntent{fdf362b: PendingIntentRecord{4cd5a88 app.mahmoud.muezzin broadcastIntent}}
+    RTC_WAKEUP #21: Alarm{a352c21 type 0 origWhen 1797433140000 whenElapsed 3107794 app.mahmoud.muezzin}
       tag=*walarm*:app.mahmoud.muezzin/.AdhanReceiver
-        showIntent=PendingIntent{29f0d0f: PendingIntentRecord{c4d519c app.mahmoud.muezzin startActivity}}
-      operation=PendingIntent{67177a5: PendingIntentRecord{f62677a app.mahmoud.muezzin broadcastIntent}}
+        showIntent=PendingIntent{e9c0846: PendingIntentRecord{f190a07 app.mahmoud.muezzin startActivity}}
+      operation=PendingIntent{7219734: PendingIntentRecord{b97695d app.mahmoud.muezzin broadcastIntent}}
 == FIRE_RECEIVER
-Broadcasting: Intent { flg=0x400000 cmp=app.mahmoud.muezzin/.AdhanReceiver (has extras) }
-Broadcast completed: result=0
-== NOTIF_AFTER_FIRE
-    NotificationRecord(0x0e410cce: pkg=app.mahmoud.muezzin user=UserHandle{0} id=78 tag=null importance=2 key=0|app.mahmoud.muezzin|78|null|10174: Notification(channel=keep_ch2 shortcut=null contentView=null vibrate=null sound=null defaults=0x0 flags=0x6a color=0xff1a7f68 vis=PRIVATE))
-      opPkg=app.mahmoud.muezzin
-      icon=Icon(typ=RESOURCE pkg=app.mahmoud.muezzin id=0x7f020001)
-      key=0|app.mahmoud.muezzin|78|null|10174
-      groupKey=0|app.mahmoud.muezzin|78|null|10174
-            contentIntent=PendingIntent{8ed67ef: PendingIntentRecord{9c3f7cb app.mahmoud.muezzin startActivity (allowlist: 60c041d:+30s0ms/0/NOTIFICATION_SERVICE/NotificationManagerService)}}
-                android.appInfo=ApplicationInfo (ApplicationInfo{49a42fc app.mahmoud.muezzin})
-      AppSettings: app.mahmoud.muezzin (10174) importance=DEFAULT userSet=false
-      key='app.mahmoud.muezzin',
-== AUDIO
-== LOGCAT
-12-16 14:02:19.742   998   998 V MediaPlayerList: onActiveSessionsChanged: number of controllers: 1
-12-16 14:02:19.742   998   998 D MediaPlayerList: onActiveSessionsChanged: controller: com.google.android.googlequicksearchbox
-12-16 14:02:19.742   998   998 D MediaPlayerList: Already have a controller for the player: com.google.android.googlequicksearchbox, updating instead
-12-16 14:02:24.575  1239  3277 I DialerTaskExecutor: com.android.voicemail.impl.scheduling.TaskExecutor$WorkerThreadHandler.handleMessage:221 executing task com.android.voicemail.impl.ActivationTask@5a18a4c [CONTEXT enable_persistent_logger=true ]
-12-16 14:02:25.904   998   998 I MediaPlayerList: init: Browsable Player list size is 0
-12-16 14:02:25.904   998   998 D MediaPlayerList: Initializing list of current media players
-12-16 14:02:25.904   998   998 D MediaPlayerList: Already have a controller for the player: com.google.android.googlequicksearchbox, updating instead
-12-16 14:02:25.905   998   998 I MediaPlayerList: Set active player to first default
-12-16 14:02:25.907   998   998 D MediaPlayerList: setActivePlayer(): setting player to com.google.android.googlequicksearchbox
-12-16 14:02:25.907   998   998 D MediaPlayerList: sendMediaUpdate
-12-16 14:02:25.907   998   998 I MediaPlayerList: sendMediaUpdate: Creating a one item queue for a player with no queue
-12-16 14:02:25.909   998   998 D MediaPlayerList: sendMediaUpdate state=PlaybackState {state=0, position=0, buffered position=0, speed=0.0, updated=22994, actions=2409991, custom actions=[Action:mName='Rewind 10 seconds, mIcon=2131234345, mExtras=null, Action:mName='Fast forward 30 second, mIcon=2131234125, mExtras=null, Action:mName='Skip to next episode, mIcon=2131234405, mExtras=null], active item id=-1, error=null}
-12-16 14:02:26.543   998   998 V MediaPlayerList: mPackageChangedBroadcastReceiver: action: android.intent.action.PACKAGE_CHANGED
-12-16 14:02:26.543   998   998 D MediaPlayerList: Name of package changed: com.google.android.googlequicksearchbox
-12-16 14:02:26.555   998   998 V MediaPlayerList: mPackageChangedBroadcastReceiver: action: android.intent.action.PACKAGE_CHANGED
-12-16 14:02:26.555   998   998 D MediaPlayerList: Name of package changed: com.google.android.apps.docs
-12-16 14:02:26.562   998   998 V MediaPlayerList: mPackageChangedBroadcastReceiver: action: android.intent.action.PACKAGE_CHANGED
-12-16 14:02:26.562   998   998 D MediaPlayerList: Name of package changed: com.google.android.contacts
-12-16 14:02:26.566   998   998 V MediaPlayerList: mPackageChangedBroadcastReceiver: action: android.intent.action.PACKAGE_CHANGED
-12-16 14:02:26.566   998   998 D MediaPlayerList: Name of package changed: com.google.android.gms
-12-16 14:02:29.037   998   998 V MediaPlayerList: mPackageChangedBroadcastReceiver: action: android.intent.action.PACKAGE_CHANGED
-12-16 14:02:29.037   998   998 D MediaPlayerList: Name of package changed: com.google.android.settings.intelligence
-12-16 14:02:29.344   473   688 I ActivityManager: Start proc 3815:app.mahmoud.muezzin/u0a174 for broadcast {app.mahmoud.muezzin/app.mahmoud.muezzin.BootReceiver}
-12-16 14:02:29.344  3815  3815 I mahmoud.muezzin: Using CollectorTypeCC GC.
-12-16 14:02:29.344  3815  3815 W mahmoud.muezzin: Unexpected CPU variant for x86: x86_64.
-12-16 14:02:29.344  3815  3815 W mahmoud.muezzin: Known variants: atom, sandybridge, silvermont, kabylake, default
-12-16 14:02:29.408  3815  3815 D nativeloader: Configuring classloader-namespace for other apk /data/app/~~48UNU8MFOcl3UcPOxq2Z_Q==/app.mahmoud.muezzin-bVDJjZ7u8W80R0jgrTVsAg==/base.apk. target_sdk_version=33, uses_libraries=, library_path=/data/app/~~48UNU8MFOcl3UcPOxq2Z_Q==/app.mahmoud.muezzin-bVDJjZ7u8W80R0jgrTVsAg==/lib/x86_64, permitted_path=/data:/mnt/expand:/data/user/0/app.mahmoud.muezzin
-12-16 14:02:29.425  3815  3815 V GraphicsEnvironment: ANGLE Developer option for 'app.mahmoud.muezzin' set to: 'default'
-12-16 14:02:29.425  3815  3815 V GraphicsEnvironment: ANGLE GameManagerService for app.mahmoud.muezzin: false
-12-16 14:02:29.598   473   673 E JobScheduler.JobStatus: App app.mahmoud.muezzin became active but still in NEVER bucket
-12-16 14:02:29.634   473  2258 I ActivityManager: Background started FGS: Allowed [callingPackage: app.mahmoud.muezzin; callingUid: 10174; uidState: TRNB; intent: Intent { cmp=app.mahmoud.muezzin/.KeepAliveService }; code:BOOT_COMPLETED; tempAllowListReason:<broadcast:1000:android.intent.action.BOOT_COMPLETED,reason:,reasonCode:BOOT_COMPLETED,duration:20000,callingUid:1000>; targetSdkVersion:33; callerTargetSdkVersion:33; startForegroundCount:0; bindFromPackage:null]
-12-16 14:02:29.654   473   837 W ActivityManager: Foreground service started from background can not have location/camera/microphone access: service app.mahmoud.muezzin/.KeepAliveService
-12-16 14:02:29.656   473  1597 W ActivityManager: Foreground service started from background can not have location/camera/microphone access: service app.mahmoud.muezzin/.KeepAliveService
-12-16 14:02:29.758   473  2258 W ActivityManager: Foreground service started from background can not have location/camera/microphone access: service app.mahmoud.muezzin/.KeepAliveService
-12-16 14:02:29.759   473   837 W ActivityManager: Foreground service started from background can not have location/camera/microphone access: service app.mahmoud.muezzin/.KeepAliveService
-12-16 14:02:29.762   473  1597 W ActivityManager: Foreground service started from background can not have location/camera/microphone access: service app.mahmoud.muezzin/.KeepAliveService
-12-16 14:02:37.813   998   998 V MediaPlayerList: mPackageChangedBroadcastReceiver: action: android.intent.action.PACKAGE_CHANGED
-12-16 14:02:37.813   998   998 D MediaPlayerList: Name of package changed: com.google.android.as
-12-16 14:02:37.855   998   998 V MediaPlayerList: mPackageChangedBroadcastReceiver: action: android.intent.action.PACKAGE_CHANGED
-12-16 14:02:37.855   998   998 D MediaPlayerList: Name of package changed: com.google.android.gm
-12-16 14:02:37.875   998   998 V MediaPlayerList: mPackageChangedBroadcastReceiver: action: android.intent.action.PACKAGE_CHANGED
-12-16 14:02:37.875   998   998 D MediaPlayerList: Name of package changed: com.google.android.gms
-12-16 14:02:39.955   843   843 D nativeloader: Configuring classloader-namespace for other apk . target_sdk_version=33, uses_libraries=, library_path=/data/app/~~48UNU8MFOcl3UcPOxq2Z_Q==/app.mahmoud.muezzin-bVDJjZ7u8W80R0jgrTVsAg==/lib/x86_64, permitted_path=/data:/mnt/expand
-12-16 14:02:41.046   998   998 V MediaPlayerList: mPackageChangedBroadcastReceiver: action: android.intent.action.PACKAGE_CHANGED
-12-16 14:02:41.046   998   998 D MediaPlayerList: Name of package changed: com.google.android.settings.intelligence
-12-16 14:02:50.286   998   998 V MediaPlayerList: mPackageChangedBroadcastReceiver: action: android.intent.action.PACKAGE_CHANGED
-12-16 14:02:50.286   998   998 D MediaPlayerList: Name of package changed: com.google.android.apps.messaging
-12-16 14:02:50.296   998   998 V MediaPlayerList: mPackageChangedBroadcastReceiver: action: android.intent.action.PACKAGE_CHANGED
-12-16 14:02:50.296   998   998 D MediaPlayerList: Name of package changed: com.google.android.as
-12-16 14:02:50.301   998   998 V MediaPlayerList: mPackageChangedBroadcastReceiver: action: android.intent.action.PACKAGE_CHANGED
-12-16 14:02:50.301   998   998 D MediaPlayerList: Name of package changed: com.google.android.gms
-12-16 14:03:07.821   417   439 D MediaPlayerService: OMX service is not available
-12-16 14:03:08.500   417  4989 D AudioTrack: getTimestamp_l(15): device stall time corrected using current time 73863440046
-12-16 14:03:09.183   473   687 W BroadcastQueue: Permission Denial: broadcasting Intent { flg=0x400010 cmp=app.mahmoud.muezzin/.AdhanReceiver (has extras) } from null (pid=5007, uid=2000) to app.mahmoud.muezzin/.AdhanReceiver is not exported from uid 10174
-12-16 14:03:09.778   417  4989 D AudioTrack: stop(15): called with 82980 frames delivered
-12-16 14:03:10.254   843  4981 V MediaPlayer: resetDrmState:  mDrmInfo=null mDrmProvisioningThread=null mPrepareDrmInProgress=false mActiveDrmScheme=false
-12-16 14:03:10.254   843  4981 V MediaPlayer: cleanDrmObj: mDrmObj=null mDrmSessionId=null
-12-16 14:03:28.974   998   998 V MediaPlayerList: mPackageChangedBroadcastReceiver: action: android.intent.action.PACKAGE_CHANGED
-12-16 14:03:28.977   998   998 D MediaPlayerList: Name of package changed: com.google.android.googlequicksearchbox
-12-16 14:03:29.740  1239  3277 I DialerTaskExecutor: com.android.voicemail.impl.scheduling.TaskExecutor$WorkerThreadHandler.handleMessage:221 executing task com.android.voicemail.impl.ActivationTask@721bb8 [CONTEXT enable_persistent_logger=true ]
-== AUDIO2
-(not logged)  AudioPlaybackConfiguration piid:79 deviceId:0 type:android.media.SoundPool u/pid:1000/473 state:idle attr:AudioAttributes: usage=USAGE_ASSISTANCE_SONIFICATION content=CONTENT_TYPE_SONIFICATION flags=0x800 tags= bundle=null sessionId:0
-  AudioPlaybackConfiguration piid:87 deviceId:0 type:android.media.SoundPool u/pid:10157/843 state:idle attr:AudioAttributes: usage=USAGE_ASSISTANCE_SONIFICATION content=CONTENT_TYPE_SONIFICATION flags=0x800 tags= bundle=null sessionId:0
-  AudioPlaybackConfiguration piid:95 deviceId:0 type:android.media.MediaPlayer u/pid:10110/1239 state:idle attr:AudioAttributes: usage=USAGE_UNKNOWN content=CONTENT_TYPE_UNKNOWN flags=0x800 tags= bundle=null sessionId:0
-== LOG
-cat: /data/data/app.mahmoud.muezzin/files/log.txt: No such file or directory
+firing with time=
+
+Exception occurred while executing 'broadcast':
+java.lang.IllegalArgumentException: Argument expected after "time"
+	at com.android.modules.utils.BasicShellCommandHandler.getNextArgRequired(BasicShellCommandHandler.java:295)
+	at android.content.Intent.parseCommandArgs(Intent.java:8095)
+	at com.android.server.am.ActivityManagerShellCommand.makeIntent(ActivityManagerShellCommand.java:381)
+	at com.android.server.am.ActivityManagerShellCommand.runSendBroadcast(ActivityManagerShellCommand.java:797)
+	at com.android.server.am.ActivityManagerShellCommand.onCommand(ActivityManagerShellCommand.java:221)
+	at com.android.modules.utils.BasicShellCommandHandler.exec(BasicShellCommandHandler.java:97)
+	at android.os.ShellCommand.exec(ShellCommand.java:38)
+	at com.android.server.am.ActivityManagerService.onShellCommand(ActivityManagerService.java:9285)
+	at android.os.Binder.shellCommand(Binder.java:1049)
+	at android.os.Binder.onTransact(Binder.java:877)
+	at android.app.IActivityManager$Stub.onTransact(IActivityManager.java:4731)
+	at com.android.server.am.ActivityManagerService.onTransact(ActivityManagerService.java:2628)
+	at android.os.Binder.execTransactInternal(Binder.java:1285)
+	at android.os.Binder.execTransact(Binder.java:1244)
