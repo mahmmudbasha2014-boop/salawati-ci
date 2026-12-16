@@ -58,9 +58,7 @@ jobs:
             adb shell input keyevent KEYCODE_SLEEP
             sleep 2
             echo "== FIRE_RECEIVER" >> result211.txt
-            NOWMS=1797433140000
-            echo "firing with time=$NOWMS" >> result211.txt
-            adb shell am broadcast -n app.mahmoud.muezzin/.AdhanReceiver --es type adhan --ei prayer 1 --el time $NOWMS >> result211.txt 2>&1
+            adb shell am broadcast -n app.mahmoud.muezzin/.AdhanReceiver --es type adhan --ei prayer 1 --el time 1797433140000 >> result211.txt 2>&1
             sleep 30
             echo "== NOTIF_AFTER_FIRE" >> result211.txt
             adb shell dumpsys notification --noredact 2>&1 | grep -iE "muezzin|alert_ch" | head -20 >> result211.txt || true
