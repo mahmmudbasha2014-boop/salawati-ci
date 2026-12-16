@@ -24,6 +24,7 @@ jobs:
           target: google_apis
           emulator-options: -no-window -gpu swiftshader_indirect -noaudio -no-boot-anim -camera-back none
           script: |
+            set +e
             echo "== START" > result211.txt
             adb wait-for-device
             adb root >/dev/null 2>&1 || true
@@ -63,10 +64,12 @@ jobs:
             adb shell dumpsys notification --noredact 2>&1 | grep -i muezzin | head -12 >> result211.txt
             echo "== AUDIO" >> result211.txt
             adb shell dumpsys audio 2>&1 | grep -i muezzin | head -8 >> result211.txt
-            echo "== LOG" >> result211.txt
-            adb shell cat /data/data/app.mahmoud.muezzin/files/log.txt >> result211.txt 2>&1
             echo "== LOGCAT" >> result211.txt
-            adb logcat -d 2>&1 | grep -iE "muezzin|Adhan|MediaPlayer|FATAL" | tail -40 >> result211.txt
+            adb logcat -d 2>&1 | grep -iE "muezzin|Adhan|MediaPlayer|AudioTrack|FATAL" | tail -60 >> result211.txt || true
+            echo "== AUDIO2" >> result211.txt
+            adb shell dumpsys audio 2>&1 | grep -iE "muezzin|AudioPlaybackConfiguration" | head -10 >> result211.txt || true
+            echo "== LOG" >> result211.txt
+            adb shell su 0 cat /data/data/app.mahmoud.muezzin/files/log.txt >> result211.txt 2>&1 || true
       - name: save
         if: always()
         run: |
