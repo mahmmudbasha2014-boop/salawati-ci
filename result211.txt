@@ -6,27 +6,28 @@ Success
     versionName=2.11
 Starting: Intent { cmp=app.mahmoud.muezzin/.MainActivity }
 == SERVICES_AFTER_OPEN
-  * ServiceRecord{8001f10 u0 app.mahmoud.muezzin/.KeepAliveService}
+  * ServiceRecord{25b7258 u0 app.mahmoud.muezzin/.AdhanService}
+  * ServiceRecord{8786471 u0 app.mahmoud.muezzin/.KeepAliveService}
     intent={cmp=app.mahmoud.muezzin/.KeepAliveService}
     infoAllowStartForeground=[callingPackage: app.mahmoud.muezzin; callingUid: 10174; uidState: TOP ; intent: Intent { cmp=app.mahmoud.muezzin/.KeepAliveService }; code:PROC_STATE_TOP; tempAllowListReason:<null>; targetSdkVersion:33; callerTargetSdkVersion:33; startForegroundCount:0; bindFromPackage:null]
 == SERVICES_AFTER_FORCESTOP
 == REBOOT
     versionCode=21 minSdk=26 targetSdk=33
 == SERVICES_AFTER_BOOT
-  * ServiceRecord{cc78802 u0 app.mahmoud.muezzin/.KeepAliveService}
+  * ServiceRecord{abe40ba u0 app.mahmoud.muezzin/.KeepAliveService}
     intent={cmp=app.mahmoud.muezzin/.KeepAliveService}
     infoAllowStartForeground=[callingPackage: app.mahmoud.muezzin; callingUid: 10174; uidState: RCVR; intent: Intent { cmp=app.mahmoud.muezzin/.KeepAliveService }; code:BOOT_COMPLETED; tempAllowListReason:<broadcast:1000:android.intent.action.BOOT_COMPLETED,reason:,reasonCode:BOOT_COMPLETED,duration:20000,callingUid:1000>; targetSdkVersion:33; callerTargetSdkVersion:33; startForegroundCount:0; bindFromPackage:null]
 == ALARMS_AFTER_BOOT
-    RTC_WAKEUP #13: Alarm{735e946 type 0 origWhen 1797430988653 whenElapsed 334874 app.mahmoud.muezzin}
+    RTC_WAKEUP #10: Alarm{3c79ebb type 0 origWhen 1797438787504 whenElapsed 347070 app.mahmoud.muezzin}
       tag=*walarm*:app.mahmoud.muezzin/.WatchdogReceiver
-      operation=PendingIntent{12bd707: PendingIntentRecord{198e034 app.mahmoud.muezzin broadcastIntent}}
-    RTC_WAKEUP #20: Alarm{ee1b8cd type 0 origWhen 1797432840000 whenElapsed 2186221 app.mahmoud.muezzin}
+      operation=PendingIntent{dfdbfd8: PendingIntentRecord{e8eaf31 app.mahmoud.muezzin broadcastIntent}}
+    RTC_WAKEUP #33: Alarm{f17fe7b type 0 origWhen 1797466200502 whenElapsed 27760068 app.mahmoud.muezzin}
       tag=*walarm*:app.mahmoud.muezzin/.AdhanReceiver
-      operation=PendingIntent{7f85582: PendingIntentRecord{3563493 app.mahmoud.muezzin broadcastIntent}}
-    RTC_WAKEUP #21: Alarm{c6b5cd0 type 0 origWhen 1797433140000 whenElapsed 2486220 app.mahmoud.muezzin}
+      operation=PendingIntent{ae30498: PendingIntentRecord{39f74f1 app.mahmoud.muezzin broadcastIntent}}
+    RTC_WAKEUP #34: Alarm{3ec68d6 type 0 origWhen 1797477120000 whenElapsed 38679566 app.mahmoud.muezzin}
       tag=*walarm*:app.mahmoud.muezzin/.AdhanReceiver
-        showIntent=PendingIntent{8de14c9: PendingIntentRecord{d5a47ce app.mahmoud.muezzin startActivity}}
-      operation=PendingIntent{8a586ef: PendingIntentRecord{97175fc app.mahmoud.muezzin broadcastIntent}}
+      operation=PendingIntent{f1e0757: PendingIntentRecord{a4fd244 app.mahmoud.muezzin broadcastIntent}}
+    RTC_WAKEUP #35: Alarm{aa56f2d type 0 origWhen 1797477420000 whenElapsed 38979565 app.mahmoud.muezzin}
 == FIRE_RECEIVER
 firing with time=
 
