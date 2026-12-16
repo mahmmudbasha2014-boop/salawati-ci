@@ -13,7 +13,7 @@ jobs:
           sudo udevadm control --reload-rules && sudo udevadm trigger --name-match=kvm
       - name: apk
         run: |
-          curl -sL "https://drive.usercontent.google.com/download?id=1X8Y2dsIckeqab-TEut4mblkphDCgjp2i&export=download&confirm=t" -o app.apk
+          curl -sL "https://drive.usercontent.google.com/download?id=1LFmfoHU10xeenvOgC2AFUEQCNMk8JBov&export=download&confirm=t" -o app.apk
           ls -l app.apk
           sha256sum app.apk
       - name: emu
