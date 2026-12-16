@@ -68,8 +68,13 @@ jobs:
             adb logcat -d 2>&1 | grep -iE "muezzin|Adhan|MediaPlayer|AudioTrack|FATAL" | tail -60 >> result211.txt || true
             echo "== AUDIO2" >> result211.txt
             adb shell dumpsys audio 2>&1 | grep -iE "muezzin|AudioPlaybackConfiguration" | head -10 >> result211.txt || true
-            echo "== LOG" >> result211.txt
-            adb shell su 0 cat /data/data/app.mahmoud.muezzin/files/log.txt >> result211.txt 2>&1 || true
+            echo "== FILES" >> result211.txt
+            adb shell su 0 ls -la /data/data/app.mahmoud.muezzin/files/ >> result211.txt 2>&1 || true
+            adb shell su 0 ls -la /data/data/app.mahmoud.muezzin/shared_prefs/ >> result211.txt 2>&1 || true
+            echo "== APPLOG" >> result211.txt
+            for f in log.txt diag.txt log diag.txt.txt; do adb shell su 0 cat /data/data/app.mahmoud.muezzin/files/$f >> result211.txt 2>&1 || true; done
+            echo "== PREFS" >> result211.txt
+            adb shell su 0 cat /data/data/app.mahmoud.muezzin/shared_prefs/muezzin.xml >> result211.txt 2>&1 || true
       - name: save
         if: always()
         run: |
