@@ -58,9 +58,7 @@ jobs:
             adb shell input keyevent KEYCODE_SLEEP
             sleep 2
             echo "== FIRE_RECEIVER" >> result211.txt
-            REAL=$(adb shell su 0 cat /data/data/app.mahmoud.muezzin/shared_prefs/muezzin.xml | grep -o 'name="ty[0-9]*"' | head -1 | grep -o '[0-9]\{10,\}' | head -1)
-            echo "using scheduled slot: $REAL" >> result211.txt
-            adb shell am broadcast -n app.mahmoud.muezzin/.AdhanReceiver --es type adhan --ei prayer 1 --el time $REAL >> result211.txt 2>&1
+            adb shell su 0 cat /data/data/app.mahmoud.muezzin/shared_prefs/muezzin.xml | grep -o 'ty[0-9]\{13\}' | head -1 | sed 's/ty//' | xargs -I{} sh -c 'echo "using slot {}" >> result211.txt; adb shell am broadcast -n app.mahmoud.muezzin/.AdhanReceiver --es type adhan --ei prayer 1 --el time {} >> result211.txt 2>&1'
             sleep 30
             echo "== NOTIF_AFTER_FIRE" >> result211.txt
             adb shell dumpsys notification --noredact 2>&1 | grep -iE "muezzin|alert_ch" | head -20 >> result211.txt || true
