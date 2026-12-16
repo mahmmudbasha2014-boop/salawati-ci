@@ -1,0 +1,45 @@
+== START
+Performing Streamed Install
+Success
+== VERSION
+    versionCode=21 minSdk=26 targetSdk=33
+    versionName=2.11
+Starting: Intent { cmp=app.mahmoud.muezzin/.MainActivity }
+== SERVICES_AFTER_OPEN
+  * ServiceRecord{ef01b7 u0 app.mahmoud.muezzin/.KeepAliveService}
+    intent={cmp=app.mahmoud.muezzin/.KeepAliveService}
+    infoAllowStartForeground=[callingPackage: app.mahmoud.muezzin; callingUid: 10174; uidState: TOP ; intent: Intent { cmp=app.mahmoud.muezzin/.KeepAliveService }; code:PROC_STATE_TOP; tempAllowListReason:<null>; targetSdkVersion:33; callerTargetSdkVersion:33; startForegroundCount:0; bindFromPackage:null]
+== SERVICES_AFTER_FORCESTOP
+== REBOOT
+    versionCode=21 minSdk=26 targetSdk=33
+== SERVICES_AFTER_BOOT
+  * ServiceRecord{f9d55ec u0 app.mahmoud.muezzin/.KeepAliveService}
+    intent={cmp=app.mahmoud.muezzin/.KeepAliveService}
+    infoAllowStartForeground=[callingPackage: app.mahmoud.muezzin; callingUid: 10174; uidState: TRNB; intent: Intent { cmp=app.mahmoud.muezzin/.KeepAliveService }; code:BOOT_COMPLETED; tempAllowListReason:<broadcast:1000:android.intent.action.BOOT_COMPLETED,reason:,reasonCode:BOOT_COMPLETED,duration:20000,callingUid:1000>; targetSdkVersion:33; callerTargetSdkVersion:33; startForegroundCount:0; bindFromPackage:null]
+== ALARMS_AFTER_BOOT
+    RTC_WAKEUP #14: Alarm{3b8172e type 0 origWhen 1797429633990 whenElapsed 331412 app.mahmoud.muezzin}
+      tag=*walarm*:app.mahmoud.muezzin/.WatchdogReceiver
+      operation=PendingIntent{80612cf: PendingIntentRecord{f6b445c app.mahmoud.muezzin broadcastIntent}}
+    RTC_WAKEUP #21: Alarm{8eddfd5 type 0 origWhen 1797432840000 whenElapsed 3537423 app.mahmoud.muezzin}
+      tag=*walarm*:app.mahmoud.muezzin/.AdhanReceiver
+      operation=PendingIntent{b3963ea: PendingIntentRecord{4dd06db app.mahmoud.muezzin broadcastIntent}}
+    RTC_WAKEUP #22: Alarm{294d578 type 0 origWhen 1797433140000 whenElapsed 3837422 app.mahmoud.muezzin}
+      tag=*walarm*:app.mahmoud.muezzin/.AdhanReceiver
+        showIntent=PendingIntent{539a451: PendingIntentRecord{141d4b6 app.mahmoud.muezzin startActivity}}
+      operation=PendingIntent{29b35b7: PendingIntentRecord{8fdd124 app.mahmoud.muezzin broadcastIntent}}
+== FIRE_RECEIVER
+Broadcasting: Intent { flg=0x400000 cmp=app.mahmoud.muezzin/.AdhanReceiver (has extras) }
+Broadcast completed: result=0
+== NOTIF_AFTER_FIRE
+    NotificationRecord(0x06c1f3f9: pkg=app.mahmoud.muezzin user=UserHandle{0} id=78 tag=null importance=2 key=0|app.mahmoud.muezzin|78|null|10174: Notification(channel=keep_ch2 shortcut=null contentView=null vibrate=null sound=null defaults=0x0 flags=0x6a color=0xff1a7f68 vis=PRIVATE))
+      opPkg=app.mahmoud.muezzin
+      icon=Icon(typ=RESOURCE pkg=app.mahmoud.muezzin id=0x7f020001)
+      key=0|app.mahmoud.muezzin|78|null|10174
+      groupKey=0|app.mahmoud.muezzin|78|null|10174
+            contentIntent=PendingIntent{480ef3e: PendingIntentRecord{b6a1aa2 app.mahmoud.muezzin startActivity (allowlist: f02371a:+30s0ms/0/NOTIFICATION_SERVICE/NotificationManagerService)}}
+                android.appInfo=ApplicationInfo (ApplicationInfo{bbef19f app.mahmoud.muezzin})
+      AppSettings: app.mahmoud.muezzin (10174) importance=DEFAULT userSet=false
+      key='app.mahmoud.muezzin',
+== AUDIO
+== LOG
+cat: /data/data/app.mahmoud.muezzin/files/log.txt: Permission denied
