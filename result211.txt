@@ -6,114 +6,125 @@ Success
     versionName=2.11
 Starting: Intent { cmp=app.mahmoud.muezzin/.MainActivity }
 == SERVICES_AFTER_OPEN
-  * ServiceRecord{a0762f3 u0 app.mahmoud.muezzin/.KeepAliveService}
+  * ServiceRecord{d22f5db u0 app.mahmoud.muezzin/.KeepAliveService}
     intent={cmp=app.mahmoud.muezzin/.KeepAliveService}
     infoAllowStartForeground=[callingPackage: app.mahmoud.muezzin; callingUid: 10174; uidState: TOP ; intent: Intent { cmp=app.mahmoud.muezzin/.KeepAliveService }; code:PROC_STATE_TOP; tempAllowListReason:<null>; targetSdkVersion:33; callerTargetSdkVersion:33; startForegroundCount:0; bindFromPackage:null]
 == SERVICES_AFTER_FORCESTOP
 == REBOOT
     versionCode=21 minSdk=26 targetSdk=33
 == SERVICES_AFTER_BOOT
-  * ServiceRecord{8d66f80 u0 app.mahmoud.muezzin/.KeepAliveService}
+  * ServiceRecord{61b7a82 u0 app.mahmoud.muezzin/.KeepAliveService}
     intent={cmp=app.mahmoud.muezzin/.KeepAliveService}
     infoAllowStartForeground=[callingPackage: app.mahmoud.muezzin; callingUid: 10174; uidState: RCVR; intent: Intent { cmp=app.mahmoud.muezzin/.KeepAliveService }; code:BOOT_COMPLETED; tempAllowListReason:<broadcast:1000:android.intent.action.BOOT_COMPLETED,reason:,reasonCode:BOOT_COMPLETED,duration:20000,callingUid:1000>; targetSdkVersion:33; callerTargetSdkVersion:33; startForegroundCount:0; bindFromPackage:null]
 == ALARMS_AFTER_BOOT
-    RTC_WAKEUP #10: Alarm{8254031 type 0 origWhen 1797440996308 whenElapsed 346429 app.mahmoud.muezzin}
+    RTC_WAKEUP #11: Alarm{dc4cd60 type 0 origWhen 1797441485956 whenElapsed 350578 app.mahmoud.muezzin}
       tag=*walarm*:app.mahmoud.muezzin/.WatchdogReceiver
-      operation=PendingIntent{8517316: PendingIntentRecord{4c2e497 app.mahmoud.muezzin broadcastIntent}}
-    RTC_WAKEUP #34: Alarm{dbb25d6 type 0 origWhen 1797466200308 whenElapsed 25550429 app.mahmoud.muezzin}
+      operation=PendingIntent{b9ee219: PendingIntentRecord{3e012de app.mahmoud.muezzin broadcastIntent}}
+    RTC_WAKEUP #33: Alarm{b738787 type 0 origWhen 1797466200931 whenElapsed 25065553 app.mahmoud.muezzin}
       tag=*walarm*:app.mahmoud.muezzin/.AdhanReceiver
-      operation=PendingIntent{7ba8057: PendingIntentRecord{7cd5744 app.mahmoud.muezzin broadcastIntent}}
-    RTC_WAKEUP #35: Alarm{59d102d type 0 origWhen 1797477120000 whenElapsed 36470120 app.mahmoud.muezzin}
+      operation=PendingIntent{ce606b4: PendingIntentRecord{733e2dd app.mahmoud.muezzin broadcastIntent}}
+    RTC_WAKEUP #34: Alarm{4251e52 type 0 origWhen 1797477120000 whenElapsed 35984622 app.mahmoud.muezzin}
       tag=*walarm*:app.mahmoud.muezzin/.AdhanReceiver
-      operation=PendingIntent{e9bc962: PendingIntentRecord{37ccaf3 app.mahmoud.muezzin broadcastIntent}}
-    RTC_WAKEUP #36: Alarm{ceaa3b0 type 0 origWhen 1797477420000 whenElapsed 36770120 app.mahmoud.muezzin}
+      operation=PendingIntent{8771523: PendingIntentRecord{f36da20 app.mahmoud.muezzin broadcastIntent}}
+    RTC_WAKEUP #35: Alarm{590cfd9 type 0 origWhen 1797477420000 whenElapsed 36284622 app.mahmoud.muezzin}
 == FIRE_RECEIVER
 using slot 1797501300000
 Broadcasting: Intent { flg=0x400000 cmp=app.mahmoud.muezzin/.AdhanReceiver (has extras) }
 Broadcast completed: result=0
 == NOTIF_AFTER_FIRE
-    NotificationRecord(0x046dd4b7: pkg=app.mahmoud.muezzin user=UserHandle{0} id=78 tag=null importance=2 key=0|app.mahmoud.muezzin|78|null|10174: Notification(channel=keep_ch2 shortcut=null contentView=null vibrate=null sound=null defaults=0x0 flags=0x6a color=0xff1a7f68 vis=PRIVATE))
+    NotificationRecord(0x0cf3ad27: pkg=app.mahmoud.muezzin user=UserHandle{0} id=2147483647 tag=ranker_group importance=2 key=0|app.mahmoud.muezzin|2147483647|ranker_group|10174|ranker_group: Notification(channel=keep_ch2 shortcut=null contentView=null vibrate=null sound=null defaults=0x0 flags=0x702 color=0xff1a7f68 groupKey=ranker_group vis=PRIVATE))
       opPkg=app.mahmoud.muezzin
       icon=Icon(typ=RESOURCE pkg=app.mahmoud.muezzin id=0x7f020001)
-      key=0|app.mahmoud.muezzin|78|null|10174
-      groupKey=0|app.mahmoud.muezzin|78|null|10174
-            contentIntent=PendingIntent{61d8424: PendingIntentRecord{e24b8b0 app.mahmoud.muezzin startActivity (allowlist: 9a7c3b2:+30s0ms/0/NOTIFICATION_SERVICE/NotificationManagerService)}}
-                android.appInfo=ApplicationInfo (ApplicationInfo{ac6b8d app.mahmoud.muezzin})
-        NotificationChannel{mId='native_transcode_alert_channel', mName=Native Transcode Alerts, mDescription=, mImportance=4, mBypassDnd=false, mLockscreenVisibility=-1000, mSound=content://settings/system/notification_sound, mLights=false, mLightColor=0, mVibration=null, mUserLockedFields=0, mFgServiceShown=false, mVibrationEnabled=false, mShowBadge=true, mDeleted=false, mDeletedTimeMs=-1, mGroup='null', mAudioAttributes=AudioAttributes: usage=USAGE_NOTIFICATION content=CONTENT_TYPE_SONIFICATION flags=0x800 tags= bundle=null, mBlockableSystem=false, mAllowBubbles=-1, mImportanceLockedDefaultApp=true, mOriginalImp=4, mParent=null, mConversationId=null, mDemoted=false, mImportantConvo=false}
-      AppSettings: app.mahmoud.muezzin (10174) importance=DEFAULT userSet=false
-      key='app.mahmoud.muezzin',
+      key=0|app.mahmoud.muezzin|2147483647|ranker_group|10174|ranker_group
+      groupKey=0|app.mahmoud.muezzin|g:ranker_group
+            contentIntent=PendingIntent{aa5917d: PendingIntentRecord{4cfb83e app.mahmoud.muezzin startActivity}}
+                android.appInfo=ApplicationInfo (ApplicationInfo{e813872 app.mahmoud.muezzin})
+    NotificationRecord(0x0663f4c3: pkg=app.mahmoud.muezzin user=UserHandle{0} id=201 tag=null importance=4 key=0|app.mahmoud.muezzin|201|null|10174: Notification(channel=alert_ch shortcut=null contentView=null vibrate=null sound=null defaults=0x0 flags=0x90 color=0xff1a7f68 category=alarm actions=1 vis=PUBLIC))
+      opPkg=app.mahmoud.muezzin
+      icon=Icon(typ=RESOURCE pkg=app.mahmoud.muezzin id=0x7f020001)
+      key=0|app.mahmoud.muezzin|201|null|10174
+      groupKey=0|app.mahmoud.muezzin|g:ranker_group
+            fullscreenIntent=PendingIntent{ef4d140: PendingIntentRecord{6a0b618 app.mahmoud.muezzin startActivity (allowlist: a8947b4:+30s0ms/0/NOTIFICATION_SERVICE/NotificationManagerService)}}
+            contentIntent=PendingIntent{d7ec879: PendingIntentRecord{6a0b618 app.mahmoud.muezzin startActivity (allowlist: a8947b4:+30s0ms/0/NOTIFICATION_SERVICE/NotificationManagerService)}}
+                [0] "إيقاف" -> PendingIntent{6a669be: PendingIntentRecord{8f335dc app.mahmoud.muezzin startService (allowlist: a8947b4:+30s0ms/0/NOTIFICATION_SERVICE/NotificationManagerService)}}
+                android.appInfo=ApplicationInfo (ApplicationInfo{71a1f app.mahmoud.muezzin})
+      effectiveNotificationChannel=NotificationChannel{mId='alert_ch', mName=تنبيهات الصلاة, mDescription=, mImportance=4, mBypassDnd=false, mLockscreenVisibility=-1000, mSound=content://settings/system/notification_sound, mLights=false, mLightColor=0, mVibration=[0, 400, 200, 400], mUserLockedFields=0, mFgServiceShown=false, mVibrationEnabled=true, mShowBadge=true, mDeleted=false, mDeletedTimeMs=-1, mGroup='null', mAudioAttributes=AudioAttributes: usage=USAGE_NOTIFICATION content=CONTENT_TYPE_SONIFICATION flags=0x800 tags= bundle=null, mBlockableSystem=false, mAllowBubbles=-1, mImportanceLockedDefaultApp=false, mOriginalImp=4, mParent=null, mConversationId=null, mDemoted=false, mImportantConvo=false}
+    NotificationRecord(0x0ff5c16c: pkg=app.mahmoud.muezzin user=UserHandle{0} id=77 tag=null importance=2 key=0|app.mahmoud.muezzin|77|null|10174: Notification(channel=adhan_ch shortcut=null contentView=null vibrate=null sound=null defaults=0x0 flags=0x6a color=0xff1a7f68 actions=1 vis=PUBLIC))
+      opPkg=app.mahmoud.muezzin
+      icon=Icon(typ=RESOURCE pkg=app.mahmoud.muezzin id=0x7f020001)
 == AUDIO
 == LOGCAT
-12-16 17:04:55.517   824   824 V MediaPlayerList: mPackageChangedBroadcastReceiver: action: android.intent.action.PACKAGE_CHANGED
-12-16 17:04:55.517   824   824 D MediaPlayerList: Name of package changed: com.google.android.setupwizard
-12-16 17:04:55.563   824   824 V MediaPlayerList: mPackageChangedBroadcastReceiver: action: android.intent.action.PACKAGE_CHANGED
-12-16 17:04:55.563   824   824 D MediaPlayerList: Name of package changed: com.google.android.apps.docs
-12-16 17:04:55.605   824   824 V MediaPlayerList: mPackageChangedBroadcastReceiver: action: android.intent.action.PACKAGE_CHANGED
-12-16 17:04:55.605   824   824 D MediaPlayerList: Name of package changed: com.google.android.gms
-12-16 17:04:55.628   824   824 V MediaPlayerList: mPackageChangedBroadcastReceiver: action: android.intent.action.PACKAGE_CHANGED
-12-16 17:04:55.629   824   824 D MediaPlayerList: Name of package changed: com.google.android.projection.gearhead
-12-16 17:04:55.909   473  1941 E JobScheduler.JobStatus: App app.mahmoud.muezzin became active but still in NEVER bucket
-12-16 17:04:55.914   473  1941 I ActivityManager: Background started FGS: Allowed [callingPackage: app.mahmoud.muezzin; callingUid: 10174; uidState: RCVR; intent: Intent { cmp=app.mahmoud.muezzin/.KeepAliveService }; code:BOOT_COMPLETED; tempAllowListReason:<broadcast:1000:android.intent.action.BOOT_COMPLETED,reason:,reasonCode:BOOT_COMPLETED,duration:20000,callingUid:1000>; targetSdkVersion:33; callerTargetSdkVersion:33; startForegroundCount:0; bindFromPackage:null]
-12-16 17:04:56.021   473  1789 W ActivityManager: Foreground service started from background can not have location/camera/microphone access: service app.mahmoud.muezzin/.KeepAliveService
-12-16 17:04:56.032   473  1236 W ActivityManager: Foreground service started from background can not have location/camera/microphone access: service app.mahmoud.muezzin/.KeepAliveService
-12-16 17:04:56.040   473  1789 W ActivityManager: Foreground service started from background can not have location/camera/microphone access: service app.mahmoud.muezzin/.KeepAliveService
-12-16 17:04:56.320   473  1941 W ActivityManager: Foreground service started from background can not have location/camera/microphone access: service app.mahmoud.muezzin/.KeepAliveService
-12-16 17:04:56.376   473  1941 W ActivityManager: Foreground service started from background can not have location/camera/microphone access: service app.mahmoud.muezzin/.KeepAliveService
-12-16 17:05:02.777   430   471 E MediaPlayerService: Couldn't open fd for content://settings/system/notification_sound
-12-16 17:05:02.777   657  3929 E MediaPlayerNative: Unable to create media player
-12-16 17:05:02.779   657  3929 V MediaPlayer: resetDrmState:  mDrmInfo=null mDrmProvisioningThread=null mPrepareDrmInProgress=false mActiveDrmScheme=false
-12-16 17:05:02.779   657  3929 V MediaPlayer: cleanDrmObj: mDrmObj=null mDrmSessionId=null
-12-16 17:05:02.781   657  3929 W RingtonePlayer: 	at android.media.MediaPlayer.nativeSetDataSource(Native Method)
-12-16 17:05:02.781   657  3929 W RingtonePlayer: 	at android.media.MediaPlayer.setDataSource(MediaPlayer.java:1200)
-12-16 17:05:02.781   657  3929 W RingtonePlayer: 	at android.media.MediaPlayer.setDataSource(MediaPlayer.java:1187)
-12-16 17:05:02.781   657  3929 W RingtonePlayer: 	at android.media.MediaPlayer.setDataSource(MediaPlayer.java:1091)
-12-16 17:05:02.781   657  3929 W RingtonePlayer: 	at android.media.MediaPlayer.setDataSource(MediaPlayer.java:1023)
-12-16 17:05:06.257   657   657 D nativeloader: Configuring classloader-namespace for other apk . target_sdk_version=33, uses_libraries=, library_path=/data/app/~~JukZXn7uqTPm7bQqwIBYBQ==/app.mahmoud.muezzin-rxlVQ3n1zjn3a6JTv4Hm_w==/lib/x86_64, permitted_path=/data:/mnt/expand
-12-16 17:05:08.629   824   824 V MediaPlayerList: mPackageChangedBroadcastReceiver: action: android.intent.action.PACKAGE_CHANGED
-12-16 17:05:08.629   824   824 D MediaPlayerList: Name of package changed: com.google.android.googlequicksearchbox
-12-16 17:05:08.641   824   824 V MediaPlayerList: mPackageChangedBroadcastReceiver: action: android.intent.action.PACKAGE_CHANGED
-12-16 17:05:08.642   824   824 D MediaPlayerList: Name of package changed: com.google.android.as
-12-16 17:05:08.646   824   824 V MediaPlayerList: mPackageChangedBroadcastReceiver: action: android.intent.action.PACKAGE_CHANGED
-12-16 17:05:08.646   824   824 D MediaPlayerList: Name of package changed: com.google.android.gms
-12-16 17:05:18.243   824   824 V MediaPlayerList: mPackageChangedBroadcastReceiver: action: android.intent.action.PACKAGE_CHANGED
-12-16 17:05:18.244   824   824 D MediaPlayerList: Name of package changed: com.google.android.settings.intelligence
-12-16 17:05:23.916   430  2660 D MediaPlayerService: OMX service is not available
-12-16 17:05:26.200   430  4700 D AudioTrack: stop(15): called with 82980 frames delivered
-12-16 17:05:26.655   657  4681 V MediaPlayer: resetDrmState:  mDrmInfo=null mDrmProvisioningThread=null mPrepareDrmInProgress=false mActiveDrmScheme=false
-12-16 17:05:26.655   657  4681 V MediaPlayer: cleanDrmObj: mDrmObj=null mDrmSessionId=null
-12-16 17:05:26.935   824   824 V MediaPlayerList: mPackageChangedBroadcastReceiver: action: android.intent.action.PACKAGE_CHANGED
-12-16 17:05:26.935   824   824 D MediaPlayerList: Name of package changed: com.google.android.as
-12-16 17:05:28.552   824   824 V MediaPlayerList: mPackageChangedBroadcastReceiver: action: android.intent.action.PACKAGE_CHANGED
-12-16 17:05:28.552   824   824 D MediaPlayerList: Name of package changed: com.google.android.gms
-12-16 17:05:31.977   824   824 V MediaPlayerList: mPackageChangedBroadcastReceiver: action: android.intent.action.PACKAGE_CHANGED
-12-16 17:05:31.977   824   824 D MediaPlayerList: Name of package changed: com.google.android.apps.messaging
-12-16 17:05:32.046   824   824 V MediaPlayerList: mPackageChangedBroadcastReceiver: action: android.intent.action.PACKAGE_CHANGED
-12-16 17:05:32.046   824   824 D MediaPlayerList: Name of package changed: com.google.android.gms
-12-16 17:05:32.943   824   824 V MediaPlayerList: mPackageChangedBroadcastReceiver: action: android.intent.action.PACKAGE_CHANGED
-12-16 17:05:32.946   824   824 D MediaPlayerList: Name of package changed: com.google.android.gms
-12-16 17:05:37.987   824   824 V MediaPlayerList: mPackageChangedBroadcastReceiver: action: android.intent.action.PACKAGE_CHANGED
-12-16 17:05:37.987   824   824 D MediaPlayerList: Name of package changed: com.google.android.gms
-12-16 17:05:39.031   473   643 W BroadcastQueue: Permission Denial: broadcasting Intent { flg=0x400010 cmp=app.mahmoud.muezzin/.AdhanReceiver (has extras) } from null (pid=4699, uid=2000) to app.mahmoud.muezzin/.AdhanReceiver is not exported from uid 10174
-12-16 17:05:40.197   824   824 V MediaPlayerList: mPackageChangedBroadcastReceiver: action: android.intent.action.PACKAGE_CHANGED
-12-16 17:05:40.198   824   824 D MediaPlayerList: Name of package changed: com.google.android.gms
-12-16 17:05:52.044   824   824 V MediaPlayerList: mPackageChangedBroadcastReceiver: action: android.intent.action.PACKAGE_CHANGED
-12-16 17:05:52.044   824   824 D MediaPlayerList: Name of package changed: com.google.android.gms
-12-16 17:05:53.370   824   824 V MediaPlayerList: mPackageChangedBroadcastReceiver: action: android.intent.action.PACKAGE_CHANGED
-12-16 17:05:53.370   824   824 D MediaPlayerList: Name of package changed: com.google.android.gms
-12-16 17:05:54.933   824   824 V MediaPlayerList: mPackageChangedBroadcastReceiver: action: android.intent.action.PACKAGE_CHANGED
-12-16 17:05:54.933   824   824 D MediaPlayerList: Name of package changed: com.google.android.googlequicksearchbox
-12-16 17:06:02.976   824   824 V MediaPlayerList: mPackageChangedBroadcastReceiver: action: android.intent.action.PACKAGE_CHANGED
-12-16 17:06:02.976   824   824 D MediaPlayerList: Name of package changed: com.google.android.gms
+12-16 17:13:14.754   825   825 D MediaPlayerList: Name of package changed: com.google.android.setupwizard
+12-16 17:13:14.757   825   825 V MediaPlayerList: mPackageChangedBroadcastReceiver: action: android.intent.action.PACKAGE_CHANGED
+12-16 17:13:14.757   825   825 D MediaPlayerList: Name of package changed: com.google.android.gms
+12-16 17:13:14.762   825   825 V MediaPlayerList: mPackageChangedBroadcastReceiver: action: android.intent.action.PACKAGE_CHANGED
+12-16 17:13:14.762   825   825 D MediaPlayerList: Name of package changed: com.google.android.projection.gearhead
+12-16 17:13:14.779   650  3975 V MediaPlayer: resetDrmState:  mDrmInfo=null mDrmProvisioningThread=null mPrepareDrmInProgress=false mActiveDrmScheme=false
+12-16 17:13:14.779   650  3975 V MediaPlayer: cleanDrmObj: mDrmObj=null mDrmSessionId=null
+12-16 17:13:14.779   650  3976 E MediaPlayerNative: invoke failed: wrong state 40, mPlayer(0x0)
+12-16 17:13:14.780   650  3976 W MediaPlayer: mediaplayer went away with unhandled events
+12-16 17:13:24.901   825   825 V MediaPlayerList: mPackageChangedBroadcastReceiver: action: android.intent.action.PACKAGE_CHANGED
+12-16 17:13:24.901   825   825 D MediaPlayerList: Name of package changed: com.google.android.gms
+12-16 17:13:29.301   422  2591 D MediaPlayerService: OMX service is not available
+12-16 17:13:31.011   825   825 V MediaPlayerList: mPackageChangedBroadcastReceiver: action: android.intent.action.PACKAGE_CHANGED
+12-16 17:13:31.011   825   825 D MediaPlayerList: Name of package changed: com.google.android.settings.intelligence
+12-16 17:13:31.348   825   825 V MediaPlayerList: mPackageChangedBroadcastReceiver: action: android.intent.action.PACKAGE_CHANGED
+12-16 17:13:31.348   825   825 D MediaPlayerList: Name of package changed: com.google.android.as
+12-16 17:13:31.610   422  4503 D AudioTrack: stop(15): called with 82980 frames delivered
+12-16 17:13:32.089   650  4494 V MediaPlayer: resetDrmState:  mDrmInfo=null mDrmProvisioningThread=null mPrepareDrmInProgress=false mActiveDrmScheme=false
+12-16 17:13:32.089   650  4494 V MediaPlayer: cleanDrmObj: mDrmObj=null mDrmSessionId=null
+12-16 17:13:39.205   470  2259 I ActivityManager: Background started FGS: Allowed [callingPackage: app.mahmoud.muezzin; callingUid: 10174; uidState: FGS ; intent: Intent { cmp=app.mahmoud.muezzin/.AdhanService (has extras) }; code:PROC_STATE_FGS; tempAllowListReason:<null>; targetSdkVersion:33; callerTargetSdkVersion:33; startForegroundCount:0; bindFromPackage:null]
+12-16 17:13:39.238   470  2259 W ActivityManager: Foreground service started from background can not have location/camera/microphone access: service app.mahmoud.muezzin/.AdhanService
+12-16 17:13:39.257   422  2591 D MediaPlayerService: OMX service is not available
+12-16 17:13:39.341   470  2259 W ActivityManager: Foreground service started from background can not have location/camera/microphone access: service app.mahmoud.muezzin/.KeepAliveService
+12-16 17:13:39.346   470  1713 W ActivityManager: Foreground service started from background can not have location/camera/microphone access: service app.mahmoud.muezzin/.KeepAliveService
+12-16 17:13:39.372   422  4838 D AudioTrack: getTimestamp_l(16): device stall time corrected using current time 83994731107
+12-16 17:13:39.468   825   825 V MediaPlayerList: mPackageChangedBroadcastReceiver: action: android.intent.action.PACKAGE_CHANGED
+12-16 17:13:39.468   825   825 D MediaPlayerList: Name of package changed: com.google.android.apps.messaging
+12-16 17:13:39.525   470  2259 I ActivityTaskManager: START u0 {cmp=app.mahmoud.muezzin/.MainActivity} from uid 10174
+12-16 17:13:39.555   470  2259 W ActivityTaskManager: startActivity called from non-Activity context; forcing Intent.FLAG_ACTIVITY_NEW_TASK for: Intent { cmp=app.mahmoud.muezzin/.MainActivity }
+12-16 17:13:39.621   422   734 D MediaPlayerService: OMX service is not available
+12-16 17:13:39.694   825   825 V MediaPlayerList: mPackageChangedBroadcastReceiver: action: android.intent.action.PACKAGE_CHANGED
+12-16 17:13:39.694   825   825 D MediaPlayerList: Name of package changed: com.google.android.gms
+12-16 17:13:40.079   470   490 W ActivityTaskManager: Activity top resumed state loss timeout for ActivityRecord{11abd0f u0 app.mahmoud.muezzin/.MainActivity} t11}
+12-16 17:13:40.080   470   490 W ActivityTaskManager: Activity pause timeout for ActivityRecord{11abd0f u0 app.mahmoud.muezzin/.MainActivity} t11}
+12-16 17:13:40.197  3724  3732 I mahmoud.muezzin: Background young concurrent copying GC freed 12696(606KB) AllocSpace objects, 8(576KB) LOS objects, 0% free, 6523KB/6523KB, paused 74us,8us total 112.708ms
+12-16 17:13:40.919   422  4935 D AudioTrack: getTimestamp_l(17): device stall time corrected using current time 85541645692
+12-16 17:13:41.022   470  2300 D CoreBackPreview: Window{f74054 u0 app.mahmoud.muezzin/app.mahmoud.muezzin.MainActivity}: Setting back callback OnBackInvokedCallbackInfo{mCallback=android.window.IOnBackInvokedCallback$Stub$Proxy@da93a3e, mPriority=0}
+12-16 17:13:41.182   825   825 V MediaPlayerList: mPackageChangedBroadcastReceiver: action: android.intent.action.PACKAGE_CHANGED
+12-16 17:13:41.182   825   825 D MediaPlayerList: Name of package changed: com.google.android.gms
+12-16 17:13:42.376   422  4935 D AudioTrack: stop(17): called with 82980 frames delivered
+12-16 17:13:42.573   825   825 V MediaPlayerList: mPackageChangedBroadcastReceiver: action: android.intent.action.PACKAGE_CHANGED
+12-16 17:13:42.573   825   825 D MediaPlayerList: Name of package changed: com.google.android.gms
+12-16 17:13:42.877   650  4858 V MediaPlayer: resetDrmState:  mDrmInfo=null mDrmProvisioningThread=null mPrepareDrmInProgress=false mActiveDrmScheme=false
+12-16 17:13:42.877   650  4858 V MediaPlayer: cleanDrmObj: mDrmObj=null mDrmSessionId=null
+12-16 17:13:49.503   825   825 V MediaPlayerList: mPackageChangedBroadcastReceiver: action: android.intent.action.PACKAGE_CHANGED
+12-16 17:13:49.503   825   825 D MediaPlayerList: Name of package changed: com.google.android.gms
+12-16 17:13:56.264   825   825 V MediaPlayerList: mPackageChangedBroadcastReceiver: action: android.intent.action.PACKAGE_CHANGED
+12-16 17:13:56.264   825   825 D MediaPlayerList: Name of package changed: com.google.android.gms
+12-16 17:13:57.366   825   825 V MediaPlayerList: mPackageChangedBroadcastReceiver: action: android.intent.action.PACKAGE_CHANGED
+12-16 17:13:57.366   825   825 D MediaPlayerList: Name of package changed: com.google.android.gms
+12-16 17:13:59.075   825   825 V MediaPlayerList: mPackageChangedBroadcastReceiver: action: android.intent.action.PACKAGE_CHANGED
+12-16 17:13:59.076   825   825 D MediaPlayerList: Name of package changed: com.google.android.gms
+12-16 17:14:00.195   825   825 V MediaPlayerList: mPackageChangedBroadcastReceiver: action: android.intent.action.PACKAGE_CHANGED
+12-16 17:14:00.195   825   825 D MediaPlayerList: Name of package changed: com.google.android.gms
+12-16 17:14:02.253   825   825 V MediaPlayerList: mPackageChangedBroadcastReceiver: action: android.intent.action.PACKAGE_CHANGED
+12-16 17:14:02.253   825   825 D MediaPlayerList: Name of package changed: com.google.android.gms
+12-16 17:14:04.110   825   825 V MediaPlayerList: mPackageChangedBroadcastReceiver: action: android.intent.action.PACKAGE_CHANGED
+12-16 17:14:04.110   825   825 D MediaPlayerList: Name of package changed: com.google.android.googlequicksearchbox
+12-16 17:14:08.957   825   825 V MediaPlayerList: mPackageChangedBroadcastReceiver: action: android.intent.action.PACKAGE_CHANGED
+12-16 17:14:08.958   825   825 D MediaPlayerList: Name of package changed: com.google.android.gms
 == AUDIO2
-(not logged)  AudioPlaybackConfiguration piid:79 deviceId:0 type:android.media.SoundPool u/pid:1000/473 state:idle attr:AudioAttributes: usage=USAGE_ASSISTANCE_SONIFICATION content=CONTENT_TYPE_SONIFICATION flags=0x800 tags= bundle=null sessionId:0
-  AudioPlaybackConfiguration piid:87 deviceId:0 type:android.media.SoundPool u/pid:10157/657 state:idle attr:AudioAttributes: usage=USAGE_ASSISTANCE_SONIFICATION content=CONTENT_TYPE_SONIFICATION flags=0x800 tags= bundle=null sessionId:0
-  AudioPlaybackConfiguration piid:95 deviceId:0 type:android.media.MediaPlayer u/pid:10112/1088 state:idle attr:AudioAttributes: usage=USAGE_UNKNOWN content=CONTENT_TYPE_UNKNOWN flags=0x800 tags= bundle=null sessionId:0
+(not logged)  AudioPlaybackConfiguration piid:79 deviceId:0 type:android.media.SoundPool u/pid:1000/470 state:idle attr:AudioAttributes: usage=USAGE_ASSISTANCE_SONIFICATION content=CONTENT_TYPE_SONIFICATION flags=0x800 tags= bundle=null sessionId:0
+  AudioPlaybackConfiguration piid:87 deviceId:0 type:android.media.SoundPool u/pid:10157/650 state:idle attr:AudioAttributes: usage=USAGE_ASSISTANCE_SONIFICATION content=CONTENT_TYPE_SONIFICATION flags=0x800 tags= bundle=null sessionId:0
+  AudioPlaybackConfiguration piid:95 deviceId:0 type:android.media.MediaPlayer u/pid:10111/1082 state:idle attr:AudioAttributes: usage=USAGE_UNKNOWN content=CONTENT_TYPE_UNKNOWN flags=0x800 tags= bundle=null sessionId:0
+  AudioPlaybackConfiguration piid:119 deviceId:2 type:android.media.MediaPlayer u/pid:10174/3724 state:started attr:AudioAttributes: usage=USAGE_ALARM content=CONTENT_TYPE_MUSIC flags=0x800 tags= bundle=null sessionId:0
 == FILES
 ls: /data/data/app.mahmoud.muezzin/files/: No such file or directory
 total 24
-drwxrwx--x 2 u0_a174 u0_a174 4096 2026-12-16 17:04 .
-drwx------ 5 u0_a174 u0_a174 4096 2026-12-16 17:03 ..
--rw-rw---- 1 u0_a174 u0_a174 2179 2026-12-16 17:04 muezzin.xml
+drwxrwx--x 2 u0_a174 u0_a174 4096 2026-12-16 17:14 .
+drwx------ 5 u0_a174 u0_a174 4096 2026-12-16 17:11 ..
+-rw-rw---- 1 u0_a174 u0_a174 2772 2026-12-16 17:14 muezzin.xml
 == APPLOG
 cat: /data/data/app.mahmoud.muezzin/files/log.txt: No such file or directory
 cat: /data/data/app.mahmoud.muezzin/files/diag.txt: No such file or directory
@@ -123,26 +134,30 @@ cat: /data/data/app.mahmoud.muezzin/files/diag.txt.txt: No such file or director
 <?xml version='1.0' encoding='utf-8' standalone='yes' ?>
 <map>
     <string name="ty1797501300000">منبه نظام (AlarmClock)</string>
-    <string name="log">16/12 17:04:56  إعادة جدولة: شبكة الأمان الدورية&#10;16/12 17:04:55  إعادة جدولة: إعادة تشغيل النظام: android.intent.action.BOOT_COMPLETED&#10;16/12 17:04:55  إعادة جدولة: android.intent.action.BOOT_COMPLETED&#10;16/12 19:03:53  إعادة جدولة: إعادة تشغيل النظام: android.intent.action.BOOT_COMPLETED&#10;16/12 19:03:53  إعادة جدولة: android.intent.action.BOOT_COMPLETED&#10;16/12 19:03:47  إعادة جدولة: شبكة الأمان الدورية&#10;16/12 19:03:43  جدولة: 10 منبه · الأذان القادم الفجر 17/12 05:17&#10;16/12 19:03:43  جدولة: 10 منبه · الأذان القادم الفجر 17/12 05:17</string>
-    <string name="rearmWhy">شبكة الأمان الدورية</string>
-    <string name="adhan0">minshawi</string>
-    <string name="adhan1">minshawi</string>
-    <long name="lastSetWall" value="1797440696307" />
-    <string name="ty1797477420000">منبه نظام (AlarmClock)</string>
-    <string name="ty1797597720000">منبه نظام (AlarmClock)</string>
-    <long name="rearmWall" value="1797440696088" />
-    <long name="lastSetAt" value="1797611280000" />
-    <string name="ty1797519600000">منبه نظام (AlarmClock)</string>
+    <string name="log">16/12 17:14:09  الموضع 29 من 189 ثانية&#10;16/12 17:13:41  بعد ثانيتين: يعمل=true الموضع=1918ms&#10;16/12 17:13:40  جدولة: 10 منبه · الأذان القادم الفجر 17/12 03:17&#10;16/12 17:13:39  جدولة: 10 منبه · الأذان القادم الفجر 17/12 03:17&#10;16/12 17:13:39  مدة الأذان 189 ثانية&#10;16/12 17:13:39  تشغيل (منبه) الصوت 6/7 الملف minshawi&#10;16/12 17:13:39  خدمة الأذان بدأت (صلاة 1)&#10;16/12 17:13:39  وصل منبه: adhan صلاة الظهر&#10;16/12 17:13:05  إعادة جدولة: شبكة الأمان الدورية&#10;16/12 17:13:05  إعادة جدولة: إعادة تشغيل النظام: android.intent.action.BOOT_COMPLETED&#10;16/12 17:13:05  إعادة جدولة: android.intent.action.BOOT_COMPLETED&#10;16/12 19:11:53  إعادة جدولة: شبكة الأمان الدورية&#10;16/12 19:11:50  جدولة: 10 منبه · الأذان القادم الفجر 17/12 05:17&#10;16/12 19:11:49  جدولة: 10 منبه · الأذان القادم الفجر 17/12 05:17</string>
+    <long name="lastSetWall" value="1797441220670" />
+    <long name="rearmWall" value="1797441185773" />
+    <int name="pa1797501300000" value="1" />
+    <boolean name="pd1797501300000" value="true" />
     <boolean name="asked_batt" value="true" />
     <string name="ty1797587760000">منبه نظام (AlarmClock)</string>
+    <long name="lastFiredWall" value="1797441219195" />
     <string name="adhan2">minshawi</string>
     <string name="adhan3">minshawi</string>
-    <string name="ty1797524640000">منبه نظام (AlarmClock)</string>
     <string name="ty1797611040000">منبه نظام (AlarmClock)</string>
     <string name="adhan4">minshawi</string>
     <string name="ty1797511260000">منبه نظام (AlarmClock)</string>
     <boolean name="adhan23" value="true" />
-    <string name="ty1797563880000">منبه نظام (AlarmClock)</string>
     <string name="ty1797606000000">منبه نظام (AlarmClock)</string>
+    <string name="rearmWhy">شبكة الأمان الدورية</string>
+    <string name="adhan0">minshawi</string>
+    <string name="adhan1">minshawi</string>
+    <string name="ty1797477420000">منبه نظام (AlarmClock)</string>
+    <boolean name="pl1797501300000" value="true" />
+    <string name="ty1797597720000">منبه نظام (AlarmClock)</string>
+    <long name="lastSetAt" value="1797611280000" />
+    <string name="ty1797519600000">منبه نظام (AlarmClock)</string>
+    <string name="ty1797524640000">منبه نظام (AlarmClock)</string>
+    <string name="ty1797563880000">منبه نظام (AlarmClock)</string>
     <boolean name="guard27" value="true" />
 </map>
