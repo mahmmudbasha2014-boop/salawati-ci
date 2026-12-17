@@ -7,7 +7,20 @@ mkdir -p $OUT
 LOG=$OUT/result.txt
 : > $LOG
 say() { echo "$@" >> $LOG; }
+dismiss() { # close any "isn't responding" system dialog
+  for i in 1 2 3; do
+    adb shell uiautomator dump /sdcard/a.xml >/dev/null 2>&1
+    if adb exec-out cat /sdcard/a.xml 2>/dev/null | grep -q "isn't responding"; then
+      say "dismiss: ANR dialog found, pressing BACK"
+      adb shell input keyevent KEYCODE_BACK; sleep 3
+      adb shell am force-stop com.google.android.apps.nexuslauncher >/dev/null 2>&1
+    else
+      return 0
+    fi
+  done
+}
 dump() { # dump <name>
+  dismiss
   for i in 1 2 3; do
     adb shell uiautomator dump /sdcard/d.xml >/dev/null 2>&1
     adb exec-out cat /sdcard/d.xml > "$OUT/$1.xml" 2>/dev/null
@@ -38,11 +51,13 @@ run_mode() { # run_mode <tag> <night yes|no>
   adb shell am force-stop $PKG
   sleep 1
   adb shell am start -W -n $PKG/.MainActivity >> $LOG 2>&1
-  sleep 7
+  sleep 12
+  dismiss
   adb exec-out screencap -p > $OUT/${TAG}_1_main.png
   say "screen_${TAG}: $(adb shell wm size | tr -d '\r' | tr '\n' ' ') png=$(pngdims $OUT/${TAG}_1_main.png)"
   dump ${TAG}_1_main
   say "main_texts: $(texts ${TAG}_1_main)"
+  dismiss
   say "$(python3 ci-masrofi/tap.py $OUT/${TAG}_1_main.xml 'حاسبة')"
   sleep 4
   adb exec-out screencap -p > $OUT/${TAG}_2_calc.png
